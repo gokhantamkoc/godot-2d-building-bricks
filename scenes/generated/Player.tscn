@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://hgxno0hftohx"]
+
+[ext_resource type="Script" uid="uid://b3uufyqs2p6mb" path="res://scenes/generated/Player.gd" id="1_xxehm"]
+[ext_resource type="Script" uid="uid://bgyimi0fh4jmk" path="res://features/scripts/movement/TopDownMover.gd" id="2_epiku"]
+
+[node name="Player" type="CharacterBody2D" unique_id=59157223]
+script = ExtResource("1_xxehm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1950202174]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1919779202]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1972502751]
+
+[node name="Components" type="Node" parent="." unique_id=499898591]
+
+[node name="TopDownMover" type="Node" parent="Components" unique_id=47494772]
+script = ExtResource("2_epiku")
+move_speed = 180.0

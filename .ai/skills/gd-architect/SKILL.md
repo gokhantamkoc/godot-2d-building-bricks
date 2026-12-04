@@ -1,0 +1,59 @@
+---
+name: gd-architect
+description: Master orchestrator for scaffolding 2D Godot games from modular brick components. Always invoke this skill first when asked to build or prototype a game.
+---
+
+# Godot 2D Brick Architect
+
+## 1. Context Optimization Rules (Strict)
+1. **Never** scan `features/scripts/` directly.
+2. Read `.ai/CATALOG.md` first to identify which bricks match the user's game genre and mechanics.
+3. Read **only** the `SKILL.md` (in `.ai/skills/<brick-name>/`) and `.gd` files (in `features/scripts/<category>/`) for the specific bricks selected from `CATALOG.md`.
+4. Do **not** recreate core systems (`SignalBus`, `SettingsManager`, `GameState`, `scenes/ui_core/`, `default_bus_layout.tres`). Assume they are already autoloaded and functional.
+
+## 2. Standard Player Scene Contract (`scenes/generated/Player.tscn`)
+When generating a playable character, always build this exact Godot node hierarchy:
+- `Player` (`CharacterBody2D`) — attached script: `res://scenes/generated/Player.gd`
+  - `AnimatedSprite2D` — **MUST remain empty** (`sprite_frames = null`). Never generate placeholder textures or `ColorRect` nodes.
+  - `CollisionShape2D` — **MUST remain empty** (`shape = null`).
+  - `Camera2D` — optional; include it when the world is larger than the screen (e.g., mazes, scrolling levels).
+  - `Components` (`Node`) — attach selected mechanic nodes (e.g., `SideScrollerMover`, `TopDownMover`, `ProgressionComponent`) as children here.
+
+### `Player.gd` Wiring Rules
+- Connect `state_changed(new_state: StringName)` and `facing_changed(dir: Vector2)` from any child node under `$Components` to `$AnimatedSprite2D`.
+- Always guard animation playback with:
+  ```gdscript
+  if anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation(new_state):
+      anim_sprite.play(new_state)
+  ```
+
+## 3. World & UI Rules
+- Use native Godot 4 nodes (`TileMapLayer`, `Node2D`, `Marker2D`, `Camera2D`, `Area2D`).
+- Leave `TileSet` resources on `TileMapLayer` nodes empty (`tile_set = null`) and `CollisionShape2D` shapes empty (`shape = null`) so the developer can assign custom art and shapes in the editor.
+- Always instance `PauseOverlay.tscn`, `GameOverOverlay.tscn`, and `BasicHud.tscn` (from `res://scenes/ui_core/`) inside a `CanvasLayer` named `UILayer` in `Main.tscn`.
+- Emit global events (`SignalBus.game_over`, `SignalBus.score_changed`, `SignalBus.level_completed`) rather than coupling gameplay scripts directly to UI scenes.
+- Restarting is owned by `GameState`: emit `SignalBus.restart_requested` (resets score and level, then reloads the scene). Do not reset score in gameplay scripts.
+
+## 4. Execution Steps
+1. Read `.ai/CATALOG.md` and select required bricks.
+2. Generate `scenes/generated/Player.tscn` and `scenes/generated/Player.gd` following Section 2.
+3. Generate `scenes/generated/Main.tscn` and `scenes/generated/Main.gd` following Section 3.
+4. Run the Post-Scaffold Cleanup (Section 5).
+5. Write `ACTIVE_FEATURES.md` in the cloned project root (Section 6).
+6. Output a brief confirmation pointing the developer to `ACTIVE_FEATURES.md` for their art and animation polish pass.
+
+## 5. Post-Scaffold Cleanup (Prevent Export Bloat)
+- **Safety Check (mandatory, run first):** Skip the whole cleanup if **either** is true:
+  - `project.godot` still has `config/name="Godot 2D Building Bricks"`, or
+  - the project root folder is named `godot-2d-building-bricks`.
+
+  That is the master template and must never be pruned. If a clone still carries the template name, stop and ask the developer to rename the project (`config/name`) before cleaning up.
+- In a cloned game project, delete the unused brick scripts (each `.gd` together with its `.gd.uid`) inside the mechanic folders of `features/scripts/` (`movement/`, `world/`, `rpg/`, `combat/`, `vfx/`, ...) that were **not** selected from `.ai/CATALOG.md`, then delete any mechanic folder left empty.
+- **Never delete** `features/scripts/core/` or `features/scripts/ui/BasicHud.gd`; they back the autoloads and `scenes/ui_core/`.
+- Delete unused skill folders inside `.ai/skills/` (keep only `gd-architect` and the active game's skills) and remove their entries from `.ai/CATALOG.md`, so the cloned repository contains zero dead code or unused mechanics.
+
+## 6. Human Blueprint (`ACTIVE_FEATURES.md`)
+- In a cloned game project, generate `ACTIVE_FEATURES.md` in the project root containing:
+  1. **Active Bricks:** List of kept mechanics, their script paths (`features/scripts/...`), and which scene nodes they are attached to.
+  2. **Art & Animation Checklist:** Markdown checkboxes (`- [ ]`) listing every empty `AnimatedSprite2D` (with exact expected animation names like `idle`, `walk`, `dash`), empty `CollisionShape2D` (with recommended dimensions), and empty `TileMapLayer` awaiting assets.
+  3. **Juice & VFX Signal Hooks:** List of active `SignalBus` signals emitted by the game for attaching particles, screen shake, and sound effects.

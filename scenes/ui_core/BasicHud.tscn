@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://coech418lh8vi"]
+
+[ext_resource type="Script" uid="uid://d21ic6yt1x6bb" path="res://features/scripts/ui/BasicHud.gd" id="1_26e0y"]
+
+[node name="BasicHud" type="Control" unique_id=567720317 node_paths=PackedStringArray("level_label", "score_label", "high_score_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_26e0y")
+level_label = NodePath("MarginContainer/HBoxContainer/LevelLabel")
+score_label = NodePath("MarginContainer/HBoxContainer/ScoreLabel")
+high_score_label = NodePath("MarginContainer/HBoxContainer/HighScoreLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1477963290]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1030720871]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=696536123]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=714049470]
+layout_mode = 2
+
+[node name="HighScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=539171209]
+layout_mode = 2

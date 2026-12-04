@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://spfg8ymu1sns"]
+
+[ext_resource type="Script" uid="uid://t6y5cq2rqy0q" path="res://scenes/generated/Main.gd" id="1_q2egi"]
+[ext_resource type="PackedScene" uid="uid://hgxno0hftohx" path="res://scenes/generated/Player.tscn" id="2_rfegc"]
+[ext_resource type="PackedScene" uid="uid://bjm6breekd11d" path="res://scenes/ui_core/PauseOverlay.tscn" id="3_bgwdt"]
+[ext_resource type="PackedScene" uid="uid://uxtxafmco8qp" path="res://scenes/ui_core/GameOverOverlay.tscn" id="4_pl0ti"]
+[ext_resource type="Script" uid="uid://dyr1sqda4ou2d" path="res://features/scripts/world/MazeGenerator.gd" id="5_d5wu5"]
+[ext_resource type="PackedScene" uid="uid://coech418lh8vi" path="res://scenes/ui_core/BasicHud.tscn" id="6_1n2sr"]
+
+[node name="Main" type="Node2D" unique_id=344388615]
+script = ExtResource("1_q2egi")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=336823877]
+
+[node name="MazeGenerator" type="Node" parent="." unique_id=410495537 node_paths=PackedStringArray("target_tilemap")]
+script = ExtResource("5_d5wu5")
+target_tilemap = NodePath("../TileMapLayer")
+
+[node name="Player" parent="." unique_id=59157223 instance=ExtResource("2_rfegc")]
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=2028696624]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ExitZone" unique_id=289486962]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=801381179]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1494955744]
+
+[node name="PauseOverlay" parent="UILayer" unique_id=190337509 instance=ExtResource("3_bgwdt")]
+
+[node name="GameOverOverlay" parent="UILayer" unique_id=773342599 instance=ExtResource("4_pl0ti")]
+
+[node name="BasicHud" parent="UILayer" unique_id=567720317 instance=ExtResource("6_1n2sr")]

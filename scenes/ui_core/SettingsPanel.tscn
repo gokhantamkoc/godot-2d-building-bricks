@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cw447ck3tdxwo"]
+
+[ext_resource type="Script" uid="uid://t6txlyk1y0cd" path="res://scenes/ui_core/SettingsPanel.gd" id="1_u8jh6"]
+
+[node name="SettingsPanel" type="Control" unique_id=1380435761 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "fullscreen_check", "vsync_check", "fps_option", "quality_option", "msaa_option", "close_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u8jh6")
+master_slider = NodePath("CenterContainer/VBoxContainer/MasterSlider")
+music_slider = NodePath("CenterContainer/VBoxContainer/MusicSlider")
+sfx_slider = NodePath("CenterContainer/VBoxContainer/SfxSlider")
+fullscreen_check = NodePath("CenterContainer/VBoxContainer/FullScreenCheck")
+vsync_check = NodePath("CenterContainer/VBoxContainer/VsyncCheck")
+fps_option = NodePath("CenterContainer/VBoxContainer/FpsOption")
+quality_option = NodePath("CenterContainer/VBoxContainer/QualityOption")
+msaa_option = NodePath("CenterContainer/VBoxContainer/MsaaOption")
+close_button = NodePath("CenterContainer/VBoxContainer/CloseButton")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1362319335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2138050040]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1387838343]
+layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1370832858]
+layout_mode = 2
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1348067372]
+layout_mode = 2
+
+[node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/VBoxContainer" unique_id=1749565730]
+layout_mode = 2
+
+[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/VBoxContainer" unique_id=2106805947]
+layout_mode = 2
+
+[node name="FpsOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1881662430]
+layout_mode = 2
+
+[node name="QualityOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1271660035]
+layout_mode = 2
+
+[node name="MsaaOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=45539572]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1667015350]
+layout_mode = 2
+text = "Close"

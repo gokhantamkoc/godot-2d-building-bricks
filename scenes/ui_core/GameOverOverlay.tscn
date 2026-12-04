@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://uxtxafmco8qp"]
+
+[ext_resource type="Script" uid="uid://x8eejrr1x0cm" path="res://scenes/ui_core/GameOverOverlay.gd" id="1_vwyxf"]
+
+[node name="GameOverOverlay" type="Control" unique_id=773342599 node_paths=PackedStringArray("final_score_label", "high_score_label", "retry_button", "main_menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vwyxf")
+final_score_label = NodePath("CenterContainer/VBoxContainer/FinalScoreLabel")
+high_score_label = NodePath("CenterContainer/VBoxContainer/HighScoreLabel")
+retry_button = NodePath("CenterContainer/VBoxContainer/RetryButton")
+main_menu_button = NodePath("CenterContainer/VBoxContainer/MainMenuButton")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2029050068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23921569, 0.23921569, 0.23921569, 0.5019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1127574639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1704920222]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1823073825]
+layout_mode = 2
+text = "Game Over"
+
+[node name="FinalScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1093328922]
+layout_mode = 2
+
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1209801712]
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=815193865]
+layout_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1078316813]
+layout_mode = 2
