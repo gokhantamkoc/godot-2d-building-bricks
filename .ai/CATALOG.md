@@ -6,6 +6,8 @@
 > - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, pause toggle (`ui_cancel`), and run restart.
 > - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
 > - `UiTheme.tres` (`scenes/ui_core/`, project theme via `gui/theme/custom`): One Theme for all UI 2D art (fonts, 9-slice button/panel/slider textures, icons) with variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`. See skill `gd-core-ui-theme`.
+>
+> **Planned core system:** *(Planned)* **`gd-core-save`** (`SaveManager` Autoload, `features/scripts/core/SaveManager.gd`): Save slots in `user://` for run and world state; nodes opt in through a group and save/load their own data.
 > - `SceneLoader` (Autoload, `features/scripts/core/SceneLoader.gd`): All scene changes; low-pressure loading screen (old scene freed first, threaded loading, progress, tips, FPS cap), optional preloading of extra resources. See skill `gd-core-scene-loader`.
 > - `AudioManager` (Autoload, `features/scripts/core/AudioManager.gd`): Non-positional SFX (`sfx_requested`), runtime sound manipulation of any bus, `set_tension()`. See skill `gd-core-audio`.
 > - `MusicManager` (Autoload, `features/scripts/core/MusicManager.gd`): Crossfading music across scenes, pitch/tempo, synchronized layers, interactive clips. See skill `gd-core-audio`.
@@ -21,6 +23,11 @@
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
+- *(Planned)* **`gd-world-pickup`** (`Pickup.gd`): Area2D collectible (coins, keys, health, ammo) that emits `SignalBus.item_collected` and optional score, with optional magnet pull toward the player.
+- *(Planned)* **`gd-world-spawner`** (`Spawner.gd`): Timed or wave-based spawning of scenes at markers or areas, for arena, survivors-like, and tower defense games.
+
+## Camera (`features/scripts/camera/`)
+- *(Planned)* **`gd-camera-follow`** (`CameraFollow.gd`): Camera2D follow with smoothing, look-ahead, dead zone, and per-room limits. Shake stays in the core `JuiceManager`.
 
 ## Audio (`features/scripts/audio/`)
 - **`gd-audio-sound-component`** (`SoundComponent.gd`): Positional, polyphonic sounds for any entity, driven by `state_changed` / `action_triggered` like animations; hearing range presets NEAR / LOCAL / FAR; realistic distance (inverse-distance loudness, air absorption) and echo in AcousticZones.
@@ -33,10 +40,16 @@
 - *(Planned)* **`gd-rpg-skill-tree`** (`SkillTreeComponent.gd`): Resource-driven unlockable passives and abilities.
 
 ## UI (`features/scripts/ui/`)
-- *(Planned)* **`gd-ui-rpg-hud`** (`RpgHudLayer.gd`): CanvasLayer binding `SignalBus` stats to health/XP bars and skill popups.
+- *(Planned)* **`gd-ui-advanced-hud`** (`AdvancedHud.gd`, extends `BasicHud`): Configurable HUD built from Godot Control nodes, where the developer lays out health, mana, energy, and status (buff/debuff) bars; listens to `SignalBus`. Replaces the earlier RpgHud plan.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
 - *(Planned)* **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback, and death triggers.
+- *(Planned)* **`gd-combat-hitbox`** (`combat/Hitbox.gd` + `combat/Hurtbox.gd`): Area2D pair carrying damage, team, and knockback; the hurtbox forwards hits to `HealthComponent`.
+- *(Planned)* **`gd-combat-projectile`** (`combat/ProjectileShooter.gd`): Fire rate, spread, pierce, lifetime, and pooled projectiles for shooters and ranged enemies.
 - **`gd-vfx-shatter`** (`vfx/ShatterComponent.gd`): Splits a sprite or TileMapLayer tile into 2..10 random UV-mapped polygon pieces that fly apart (no particles), for mining rocks/ore, breaking walls, cracking ice.
 - **`gd-vfx-particles`** (`vfx/GenericParticles2D.gd`): GPUParticles2D with one-click presets (rain, snow, waterfall, leaves, tornado, fireflies, fire, neon, magic, trail, explosion, sparks, dust, smoke), quick knobs (area, size, tint, glow, density, wind), emission along any Line2D/Path2D/Polygon2D outline, self-freeing `burst()` copies, and `action_triggered` / `state_changed` wiring.
 - *(Planned)* **`gd-vfx-squash-stretch`** (`vfx/SquashStretch.gd`): Squash-and-stretch scale punches on a sprite, triggered by `action_triggered` / `state_changed` (jump, land, hit). Screen shake and hitstop are in the core `JuiceManager`.
+
+## AI & Behaviour (`features/scripts/ai/`)
+- *(Planned)* **`gd-ai-state-machine`** (`StateMachine.gd`): Generic finite state machine for players, enemies, and bosses; states emit `state_changed` so animations and sounds follow.
+- *(Planned)* **`gd-ai-enemy`** (`EnemyAI.gd`): Perception-driven enemy/NPC brain. Hearing: ray-traced check of footsteps and noises (blocked by walls). Vision: ray-traced sight while patrolling, spotting the player or other NPCs. Tracking: shortest-path pursuit. Engages by catching or hitting from distance; when the target leaves range it returns to its previous task or position. Difficulty modifiers scale perception, reaction, and aggression. For Stealth and 2D RTS games.
