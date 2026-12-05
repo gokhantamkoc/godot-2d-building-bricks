@@ -40,3 +40,4 @@ description: Splits a Sprite2D, AnimatedSprite2D frame, or TileMapLayer tile int
 
 ## Test / Blueprint
 `tests/shatter/ShatterTest.tscn`: click art to split it, R = reset. Shows a top-down Rock, a side-view Ore (rotated and scaled), a Wall entity freed on shatter, and TileMapLayer cells.
+With particles (dust, sparks, explosion, ember trails per piece): `tests/integration/shatter_particle/ShatterParticleTest.tscn` (see `gd-vfx-particles`).

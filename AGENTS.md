@@ -16,6 +16,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 | `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `LoadingScreen`. |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
 | `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |
+| `tests/integration/<combo>/` | Integration tests: scenes combining two or more bricks, showing how they wire together (e.g. `tests/integration/shatter_particle/` = `ShatterComponent` + `GenericParticles2D`). |
 | `tests/<area>/samples/` | Sample assets (sounds, music, sprites) used only by the tests. Test scenes are the one place where art/audio slots and shapes are filled in. |
 | `default_bus_layout.tres` | Audio buses: `Master`, `Music`, `SFX`, `Dialog` (volume sliders) and `Ambience`, `Cave`, `Hall`, `Muffled` (world buses routed through `SFX`). |
 
