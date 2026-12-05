@@ -4,6 +4,8 @@ extends Node
 ## `target` (default: this node's parent). Put one UiFeel in each menu and point it at a UiFeelProfile.
 ## Works with any BaseButton (Button, TextureButton, Art* controls, CheckButton, OptionButton) and Slider.
 ## A sub-tree that has its own UiFeel (e.g. a SettingsPanel inside a menu) is left to that one.
+## UI sounds always play once (a looping file gets a non-looping copy and a warning), and each kind
+## (hover, press, toggle, slide) keeps a single voice: a new one cuts the previous, so nothing piles up.
 ## Controls are collected once, when the menu is ready.
 
 const NAVIGATION_ACTIONS: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"]
@@ -15,6 +17,8 @@ const NAVIGATION_ACTIONS: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left",
 
 var _state: Dictionary = {}   # Control -> {hover, focus, down: bool, tween: Tween}
 var _last_slide_msec: int = 0
+var _voices: Dictionary = {}     # sound kind -> AudioManager voice id
+var _one_shots: Dictionary = {}  # AudioStream -> the stream itself, or a non-looping copy
 
 func _ready() -> void:
 	var root := target if target else get_parent() as Control
@@ -49,9 +53,9 @@ func _register(control: Control) -> void:
 		button.button_down.connect(_on_down.bind(control, true))
 		button.button_up.connect(_on_down.bind(control, false))
 		if button is CheckButton or button is CheckBox:
-			button.toggled.connect(func(_on: bool) -> void: _play(_toggle_sound()))
+			button.toggled.connect(func(_on: bool) -> void: _play(&"toggle", _toggle_sound()))
 		else:
-			button.pressed.connect(func() -> void: _play(profile.press_sound if profile else null))
+			button.pressed.connect(func() -> void: _play(&"press", profile.press_sound if profile else null))
 	elif control is Slider:
 		var slider := control as Slider
 		slider.drag_started.connect(_on_down.bind(control, true))
@@ -61,14 +65,14 @@ func _register(control: Control) -> void:
 func _on_hover(control: Control, hovered: bool) -> void:
 	_state[control][&"hover"] = hovered
 	if hovered and _is_enabled(control):
-		_play(profile.hover_sound if profile else null)
+		_play(&"hover", profile.hover_sound if profile else null)
 	_update_scale(control)
 
 func _on_focus(control: Control, focused: bool) -> void:
 	_state[control][&"focus"] = focused
 	# Only navigation makes a sound; menus grabbing focus when they open stay quiet.
 	if focused and _is_enabled(control) and _navigated_this_frame():
-		_play(profile.hover_sound if profile else null)
+		_play(&"hover", profile.hover_sound if profile else null)
 	_update_scale(control)
 
 func _on_down(control: Control, down: bool) -> void:
@@ -81,7 +85,7 @@ func _on_slide(_value: float) -> void:
 	var now := Time.get_ticks_msec()
 	if now - _last_slide_msec >= int(profile.slide_sound_interval * 1000.0):
 		_last_slide_msec = now
-		_play(profile.slide_sound)
+		_play(&"slide", profile.slide_sound)
 
 func _update_scale(control: Control) -> void:
 	if profile == null:
@@ -112,9 +116,31 @@ func _toggle_sound() -> AudioStream:
 		return null
 	return profile.toggle_sound if profile.toggle_sound else profile.press_sound
 
-func _play(stream: AudioStream) -> void:
-	if stream:
-		AudioManager.play_sfx(stream, profile.volume_db)
+func _play(kind: StringName, stream: AudioStream) -> void:
+	if stream == null:
+		return
+	AudioManager.stop_sfx(_voices.get(kind, -1))
+	_voices[kind] = AudioManager.play_sfx(_one_shot(stream), profile.volume_db)
+
+## UI sounds must end: a stream imported with loop on would play forever on the shared SFX player.
+func _one_shot(stream: AudioStream) -> AudioStream:
+	if _one_shots.has(stream):
+		return _one_shots[stream]
+	var result := stream
+	var loops := false
+	if stream is AudioStreamWAV:
+		loops = (stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
+	elif "loop" in stream: # AudioStreamOggVorbis, AudioStreamMP3
+		loops = stream.get("loop")
+	if loops:
+		push_warning("UiFeel: '%s' is imported with loop on; playing it once. Turn loop off in its Import settings." % stream.resource_path)
+		result = stream.duplicate()
+		if result is AudioStreamWAV:
+			(result as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
+		else:
+			result.set("loop", false)
+	_one_shots[stream] = result
+	return result
 
 func _is_enabled(control: Control) -> bool:
 	if control is BaseButton:

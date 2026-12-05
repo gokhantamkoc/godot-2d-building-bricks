@@ -9,6 +9,7 @@ description: UiFeel node + UiFeelProfile resource that add game feel to menus (h
 One `UiFeel` node per menu enhances **every** `BaseButton` (Button, TextureButton, Art* controls, CheckButton, OptionButton) and `Slider` under its `target` (default: its parent):
 - **Motion:** tweens `scale` to `hover_scale` while hovered or focused and to `press_scale` while held or dragged (pivot kept at the centre; containers are not re-laid out). Disabled controls do not react. Tweens ignore `Engine.time_scale`, so a `JuiceManager` hitstop never freezes menus.
 - **Sounds** through `AudioManager.play_sfx` on the SFX bus: `hover_sound` (mouse enter, or keyboard/gamepad navigation; menus grabbing focus when they open stay quiet), `press_sound`, `toggle_sound` (check buttons; empty = press sound), `slide_sound` (slider changes, throttled).
+- UI sounds always play **once**: a file imported with loop on gets a non-looping copy plus a warning (turn loop off in its Import settings). Each kind (hover, press, toggle, slide) keeps one voice, and a new one cuts the previous, so fast hovering never piles sounds up.
 - A sub-tree that has its own `UiFeel` (e.g. the `SettingsPanel` inside `MainMenu`) is left to that one, so nothing plays twice.
 - Controls are collected once, when the menu is ready.
 
