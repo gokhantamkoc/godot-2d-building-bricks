@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/juice/JuiceTest.gd" id="1_test"]
+[ext_resource type="Texture2D" path="res://tests/loading/samples/images/royal-blacksmith.png" id="2_art"]
+
+[node name="JuiceTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_art")
+
+[node name="Slider" type="Sprite2D" parent="."]
+position = Vector2(576, 470)
+texture = ExtResource("2_art")
+region_enabled = true
+region_rect = Rect2(560, 380, 200, 150)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 66.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 600.0
+offset_right = 1128.0
+offset_bottom = 623.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

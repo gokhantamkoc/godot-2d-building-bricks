@@ -22,6 +22,7 @@ GameState="*uid://bos4sw7ridlle"
 AudioManager="*res://features/scripts/core/AudioManager.gd"
 MusicManager="*res://features/scripts/core/MusicManager.gd"
 SceneLoader="*res://features/scripts/core/SceneLoader.gd"
+JuiceManager="*res://features/scripts/core/JuiceManager.gd"
 
 [input]
 

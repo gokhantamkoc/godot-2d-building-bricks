@@ -8,6 +8,7 @@
 > - `SceneLoader` (Autoload, `features/scripts/core/SceneLoader.gd`): All scene changes; low-pressure loading screen (old scene freed first, threaded loading, progress, tips, FPS cap), optional preloading of extra resources. See skill `gd-core-scene-loader`.
 > - `AudioManager` (Autoload, `features/scripts/core/AudioManager.gd`): Non-positional SFX (`sfx_requested`), runtime sound manipulation of any bus, `set_tension()`. See skill `gd-core-audio`.
 > - `MusicManager` (Autoload, `features/scripts/core/MusicManager.gd`): Crossfading music across scenes, pitch/tempo, synchronized layers, interactive clips. See skill `gd-core-audio`.
+> - `JuiceManager` (Autoload, `features/scripts/core/JuiceManager.gd`): Trauma screen shake on the current `Camera2D` and hitstop freeze frames, driven by `SignalBus.camera_shake_requested` / `hitstop_requested`. See skill `gd-core-juice`.
 > - `default_bus_layout.tres`: Audio buses `Master`, `Music`, `SFX`, `Dialog`, `Ambience`, `Cave`, `Hall`, `Muffled`.
 
 ---
@@ -37,4 +38,4 @@
 - *(Planned)* **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback, and death triggers.
 - **`gd-vfx-shatter`** (`vfx/ShatterComponent.gd`): Splits a sprite or TileMapLayer tile into 2..10 random UV-mapped polygon pieces that fly apart (no particles), for mining rocks/ore, breaking walls, cracking ice.
 - **`gd-vfx-particles`** (`vfx/GenericParticles2D.gd`): GPUParticles2D with one-click presets (rain, snow, waterfall, leaves, tornado, fireflies, fire, neon, magic, trail, explosion, sparks, dust, smoke), quick knobs (area, size, tint, glow, density, wind), emission along any Line2D/Path2D/Polygon2D outline, self-freeing `burst()` copies, and `action_triggered` / `state_changed` wiring.
-- *(Planned)* **`gd-juice-hooks`** (`vfx/JuiceController.gd`): Camera2D trauma shake, hitstop freeze frames, and squash-and-stretch triggers.
+- *(Planned)* **`gd-vfx-squash-stretch`** (`vfx/SquashStretch.gd`): Squash-and-stretch scale punches on a sprite, triggered by `action_triggered` / `state_changed` (jump, land, hit). Screen shake and hitstop are in the core `JuiceManager`.

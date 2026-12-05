@@ -9,7 +9,7 @@ description: Master orchestrator for scaffolding 2D Godot games from modular bri
 1. **Never** scan `features/scripts/` directly.
 2. Read `.ai/CATALOG.md` first to identify which bricks match the user's game genre and mechanics.
 3. Read **only** the `SKILL.md` (in `.ai/skills/<brick-name>/`) and `.gd` files (in `features/scripts/<category>/`) for the specific bricks selected from `CATALOG.md`.
-4. Do **not** recreate core systems (`SignalBus`, `SettingsManager`, `GameState`, `AudioManager`, `MusicManager`, `SceneLoader`, `scenes/ui_core/`, `default_bus_layout.tres`). Assume they are already autoloaded and functional. Read `.ai/skills/gd-core-audio/SKILL.md` when the game needs music, SFX, or sound manipulation.
+4. Do **not** recreate core systems (`SignalBus`, `SettingsManager`, `GameState`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`, `scenes/ui_core/`, `default_bus_layout.tres`). Assume they are already autoloaded and functional. Read `.ai/skills/gd-core-audio/SKILL.md` when the game needs music, SFX, or sound manipulation, and `.ai/skills/gd-core-juice/SKILL.md` when it needs screen shake or hitstop.
 
 ## 2. Standard Player Scene Contract (`scenes/generated/Player.tscn`)
 When generating a playable character, always build this exact Godot node hierarchy:
@@ -60,4 +60,4 @@ When generating a playable character, always build this exact Godot node hierarc
   1. **Active Bricks:** List of kept mechanics, their script paths (`features/scripts/...`), and which scene nodes they are attached to.
   2. **Art & Animation Checklist:** Markdown checkboxes (`- [ ]`) listing every empty `AnimatedSprite2D` (with exact expected animation names like `idle`, `walk`, `dash`), empty `CollisionShape2D` (with recommended dimensions), and empty `TileMapLayer` awaiting assets.
   3. **Audio Checklist:** Markdown checkboxes for every empty audio slot: `SoundComponent.sounds` keys per entity (with suggested sound and loop yes/no), `AmbienceZone` bed / spot sounds, `MusicZone` and `MusicManager.play()` tracks, and `AudioManager.register_sfx()` names.
-  4. **Juice & VFX Signal Hooks:** List of active `SignalBus` signals emitted by the game for attaching particles, screen shake, and sound effects.
+  4. **Juice & VFX Signal Hooks:** List of active `SignalBus` signals emitted by the game for attaching particles, screen shake, and sound effects, including every `camera_shake_requested` / `hitstop_requested` call with its values (handled by `JuiceManager`) so the developer can tune them.

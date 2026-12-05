@@ -10,7 +10,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 |---|---|
 | `.ai/CATALOG.md` | Index of every brick (available and planned), grouped by category. Start here. |
 | `.ai/skills/<brick-name>/SKILL.md` | Setup instructions and emitted signals for one brick. `gd-architect` is the orchestrator; `gd-core-*` skills document the pre-installed autoloads. |
-| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`. Never recreate or delete. |
+| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`. Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
 | `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, and planned `rpg/`, `combat/`. |
 | `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `LoadingScreen`. |
@@ -26,6 +26,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 - **Art and audio slots stay empty.** `AnimatedSprite2D.sprite_frames`, `CollisionShape2D.shape`, `TileMapLayer.tile_set`, and audio streams (`SoundComponent.sounds`, zone streams, music) are left empty for the developer's art pass. Never generate placeholder art or `ColorRect`s. Scripts must tolerate the empty slots.
 - **Game flow is owned by `GameState`.** Score, high score, level, pause (`ui_cancel`), and restart. Restart = emit `SignalBus.restart_requested` (resets score/level, reloads scene).
 - **Audio is generic and code-controllable.** Entities get sounds through `SoundComponent` (same state/action names as animations); places get sound through `AcousticZone` / `AmbienceZone` / `MusicZone`; code manipulates any bus through `AudioManager` (`tween_bus_effect`, `set_tension`) and music through `MusicManager`. Never set bus volumes directly; the settings sliders own them.
+- **Game feel is requested, not done.** Bricks emit `SignalBus.camera_shake_requested` / `hitstop_requested`; `JuiceManager` shakes the current `Camera2D` and handles `Engine.time_scale`. Never shake a camera or set `Engine.time_scale` from gameplay code.
 - **Scene changes go through `SceneLoader.change_scene()`** (lightweight loading screen with progress and tips; frees the old scene before loading). Never call `get_tree().change_scene_to_file()` directly; only restart uses an instant reload.
 - **UI layer.** `Main.tscn` instances `PauseOverlay`, `GameOverOverlay`, `BasicHud` under a `CanvasLayer` named `UILayer`.
 - **Built-in nodes first.** Prefer Godot nodes (`TileMapLayer`, `Area2D`, `Camera2D`, `AnimationPlayer`, particles, `AudioStreamPlayer`) configured via `@export`s over doing everything in code. Runtime colour/effects via `ShaderMaterial` uniforms.
