@@ -20,7 +20,7 @@ Every scene change goes through `SceneLoader.change_scene(path)`. Never call `ge
 - Signals: `SignalBus.loading_started(path)`, `SignalBus.loading_finished(path)`.
 
 ## LoadingScreen (`scenes/ui_core/LoadingScreen.tscn`, script `features/scripts/ui/LoadingScreen.gd`)
-Plain Controls only (backdrop, optional image, tip, progress bar, status line): no shaders, particles or animations. Configure it in the scene's inspector:
+Plain Controls only (backdrop, optional image, tip, progress bar or art progress bar, status line): no shaders, particles or animations. Configure it in the scene's inspector:
 
 | Export | Default | Purpose |
 |---|---|---|
@@ -31,6 +31,7 @@ Plain Controls only (backdrop, optional image, tip, progress bar, status line): 
 | `minimum_display_time` | 1.5 s | Never flashes; gives time to read a tip. |
 | `wait_for_input` | off | Shows `continue_text` and waits for any key / click / joypad button (the tip keys only browse tips). |
 | `loading_max_fps` | 30 | Frame-rate cap while loading (restored to the player's setting after). 0 = no cap. |
+| `art_progress_bar` | `ArtProgressBar` (empty textures) | Optional `TextureProgressBar`; replaces the plain `progress_bar` once its `texture_progress` is set. Leave empty for the developer. |
 
 ## Usage
 ```gdscript

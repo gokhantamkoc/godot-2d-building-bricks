@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://cw447ck3tdxwo"]
 
 [ext_resource type="Script" uid="uid://t6txlyk1y0cd" path="res://scenes/ui_core/SettingsPanel.gd" id="1_u8jh6"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtCheckButton.gd" id="art_check"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtOptionButton.gd" id="art_option"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtPanel.gd" id="art_panel"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtSlider.gd" id="art_slider"]
+[ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
+[ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
 [node name="SettingsPanel" type="Control" unique_id=1380435761 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "dialog_slider", "fullscreen_check", "vsync_check", "fps_option", "quality_option", "msaa_option", "close_button")]
 layout_mode = 3
@@ -30,6 +37,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+script = ExtResource("art_panel")
 layout_mode = 2
 theme_type_variation = &"MenuPanel"
 
@@ -47,6 +55,7 @@ size_flags_horizontal = 3
 text = "Master Volume"
 
 [node name="MasterSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/MasterRow" unique_id=1387838343]
+script = ExtResource("art_slider")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -62,6 +71,7 @@ size_flags_horizontal = 3
 text = "Music Volume"
 
 [node name="MusicSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/MusicRow" unique_id=1370832858]
+script = ExtResource("art_slider")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -77,6 +87,7 @@ size_flags_horizontal = 3
 text = "SFX Volume"
 
 [node name="SfxSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/SfxRow" unique_id=1348067372]
+script = ExtResource("art_slider")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -93,6 +104,7 @@ size_flags_horizontal = 3
 text = "Dialog Volume"
 
 [node name="DialogSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/DialogRow"]
+script = ExtResource("art_slider")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -108,6 +120,7 @@ size_flags_horizontal = 3
 text = "Fullscreen"
 
 [node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer/FullScreenRow" unique_id=1749565730]
+script = ExtResource("art_check")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -121,6 +134,7 @@ size_flags_horizontal = 3
 text = "VSync"
 
 [node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer/VsyncRow" unique_id=2106805947]
+script = ExtResource("art_check")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -134,6 +148,7 @@ size_flags_horizontal = 3
 text = "FPS Limit"
 
 [node name="FpsOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/FpsRow" unique_id=1881662430]
+script = ExtResource("art_option")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -147,6 +162,7 @@ size_flags_horizontal = 3
 text = "Graphics Quality"
 
 [node name="QualityOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/QualityRow" unique_id=1271660035]
+script = ExtResource("art_option")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -160,10 +176,16 @@ size_flags_horizontal = 3
 text = "Anti-Aliasing"
 
 [node name="MsaaOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/MsaaRow" unique_id=45539572]
+script = ExtResource("art_option")
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
 [node name="CloseButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1667015350]
+script = ExtResource("art_button")
 layout_mode = 2
 text = "Close"
+
+[node name="UiFeel" type="Node" parent="."]
+script = ExtResource("ui_feel")
+profile = ExtResource("ui_feel_profile")

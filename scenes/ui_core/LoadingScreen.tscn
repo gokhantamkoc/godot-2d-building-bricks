@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://features/scripts/ui/LoadingScreen.gd" id="1_loading"]
 
-[node name="LoadingScreen" type="Control" node_paths=PackedStringArray("background_rect", "tip_label", "progress_bar", "status_label")]
+[node name="LoadingScreen" type="Control" node_paths=PackedStringArray("background_rect", "tip_label", "progress_bar", "art_progress_bar", "status_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,7 @@ tips = PackedStringArray("Press Esc to pause the game.", "Volume and display opt
 background_rect = NodePath("Background")
 tip_label = NodePath("BottomMargin/VBoxContainer/TipLabel")
 progress_bar = NodePath("BottomMargin/VBoxContainer/ProgressBar")
+art_progress_bar = NodePath("BottomMargin/VBoxContainer/ArtProgressBar")
 status_label = NodePath("BottomMargin/VBoxContainer/StatusLabel")
 
 [node name="Backdrop" type="ColorRect" parent="."]
@@ -63,6 +64,13 @@ custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 max_value = 1.0
 show_percentage = false
+
+[node name="ArtProgressBar" type="TextureProgressBar" parent="BottomMargin/VBoxContainer"]
+visible = false
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+nine_patch_stretch = true
 
 [node name="StatusLabel" type="Label" parent="BottomMargin/VBoxContainer"]
 layout_mode = 2

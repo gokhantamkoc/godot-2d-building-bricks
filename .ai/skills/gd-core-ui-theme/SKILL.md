@@ -1,13 +1,13 @@
 ---
 name: gd-core-ui-theme
-description: Reference for the shared UI Theme (scenes/ui_core/UiTheme.tres) that styles every menu, overlay, settings panel, HUD and loading screen. Read whenever a game's UI gets 2D art (button, panel and slider textures, fonts, icons) or a new UI scene is added.
+description: Reference for the shared UI Theme (scenes/ui_core/UiTheme.tres) that styles every menu, overlay, settings panel, HUD and loading screen. Read whenever a game's UI gets 2D art (button, panel and slider textures, fonts, icons) or a new UI scene is added. Per-node art: gd-ui-art-controls; motion and UI sounds: gd-ui-feel.
 ---
 
 # Shared UI Theme (Pre-installed — Do Not Recreate)
 
 ## Rule
-All UI art lives in **one** resource: `scenes/ui_core/UiTheme.tres`. It is the project theme (`project.godot` → `gui/theme/custom`), so every `Control` in the game uses it with no per-scene setup. Fill it once and the main menu, pause, game over, settings, HUD and loading screen all change together.
-- Never put art in per-node `theme_override_*` properties of `ui_core` scenes; put it in the theme (a type or a type variation).
+The shared UI look lives in **one** resource: `scenes/ui_core/UiTheme.tres`. It is the project theme (`project.godot` → `gui/theme/custom`), so every `Control` in the game uses it with no per-scene setup. Fill it once and the main menu, pause, game over, settings, HUD and loading screen all change together.
+- The theme is the **shared** look. Art that differs per node (a big Play button, one special frame) goes into the node's Art* control slots (skill `gd-ui-art-controls`), never into hand-made `theme_override_*` properties.
 - Scripts never depend on the theme: an empty slot falls back to Godot's default look.
 - The texture slots stay **empty** in the template (art pass). Only the neutral defaults below are set.
 

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://6fg5dnn2lbn8" path="res://scenes/ui_core/PauseOverlay.gd" id="1_d4kn7"]
 [ext_resource type="PackedScene" uid="uid://cw447ck3tdxwo" path="res://scenes/ui_core/SettingsPanel.tscn" id="2_rq77i"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtPanel.gd" id="art_panel"]
+[ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
+[ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
 [node name="PauseOverlay" type="Control" unique_id=190337509 node_paths=PackedStringArray("resume_button", "restart_button", "settings_button", "main_menu_button", "settings_panel", "menu_column")]
 layout_mode = 3
@@ -36,6 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+script = ExtResource("art_panel")
 layout_mode = 2
 theme_type_variation = &"MenuPanel"
 
@@ -47,17 +52,25 @@ layout_mode = 2
 theme_type_variation = &"TitleLabel"
 
 [node name="ResumeButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=211436118]
+script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="RestartButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=955193164]
+script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1906456043]
+script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=595110592]
+script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="SettingsPanel" parent="." unique_id=1380435761 instance=ExtResource("2_rq77i")]
 visible = false
 layout_mode = 1
+
+[node name="UiFeel" type="Node" parent="."]
+script = ExtResource("ui_feel")
+profile = ExtResource("ui_feel_profile")
