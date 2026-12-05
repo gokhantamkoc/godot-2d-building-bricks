@@ -35,4 +35,5 @@
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
 - *(Planned)* **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback, and death triggers.
+- **`gd-vfx-shatter`** (`vfx/ShatterComponent.gd`): Splits a sprite or TileMapLayer tile into 2..10 random UV-mapped polygon pieces that fly apart (no particles), for mining rocks/ore, breaking walls, cracking ice.
 - *(Planned)* **`gd-juice-hooks`** (`vfx/JuiceController.gd`): Camera2D trauma shake, hitstop freeze frames, and squash-and-stretch triggers.

@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/shatter/ShatterTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/vfx/ShatterComponent.gd" id="2_shatter"]
+[ext_resource type="Texture2D" path="res://tests/loading/samples/images/royal-blacksmith.png" id="3_art"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_art"]
+texture = ExtResource("3_art")
+texture_region_size = Vector2i(64, 64)
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_art"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_art")
+
+[node name="ShatterTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Rock" type="Sprite2D" parent="."]
+position = Vector2(220, 230)
+texture = ExtResource("3_art")
+region_enabled = true
+region_rect = Rect2(560, 680, 200, 150)
+
+[node name="ShatterComponent" type="Node2D" parent="Rock"]
+script = ExtResource("2_shatter")
+burst_speed = 120.0
+damping = 4.0
+spin = 4.0
+lifetime = 0.0
+
+[node name="Ore" type="Sprite2D" parent="."]
+position = Vector2(576, 230)
+rotation = 0.2
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_art")
+region_enabled = true
+region_rect = Rect2(560, 380, 200, 150)
+
+[node name="ShatterComponent" type="Node2D" parent="Ore"]
+script = ExtResource("2_shatter")
+burst_speed = 160.0
+upward_boost = 320.0
+gravity = 900.0
+damping = 0.5
+spin = 8.0
+lifetime = 1.6
+fade_time = 0.5
+
+[node name="Wall" type="Node2D" parent="."]
+position = Vector2(932, 230)
+
+[node name="Sprite2D" type="Sprite2D" parent="Wall"]
+texture = ExtResource("3_art")
+region_enabled = true
+region_rect = Rect2(960, 60, 200, 150)
+
+[node name="ShatterComponent" type="Node2D" parent="Wall" node_paths=PackedStringArray("free_after_shatter")]
+script = ExtResource("2_shatter")
+free_after_shatter = NodePath("..")
+min_pieces = 6
+impact_focus = 0.8
+burst_speed = 220.0
+lifetime = 1.0
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+position = Vector2(256, 400)
+tile_set = SubResource("TileSet_art")
+
+[node name="ShatterComponent" type="Node2D" parent="Tiles"]
+script = ExtResource("2_shatter")
+max_pieces = 5
+burst_speed = 100.0
+upward_boost = 200.0
+gravity = 700.0
+lifetime = 1.0
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="RockLabel" type="Label" parent="Labels"]
+offset_left = 120.0
+offset_top = 315.0
+offset_right = 320.0
+offset_bottom = 338.0
+text = "Rock (top-down)"
+horizontal_alignment = 1
+
+[node name="OreLabel" type="Label" parent="Labels"]
+offset_left = 476.0
+offset_top = 330.0
+offset_right = 676.0
+offset_bottom = 353.0
+text = "Ore (side view)"
+horizontal_alignment = 1
+
+[node name="WallLabel" type="Label" parent="Labels"]
+offset_left = 832.0
+offset_top = 315.0
+offset_right = 1032.0
+offset_bottom = 338.0
+text = "Wall (entity freed)"
+horizontal_alignment = 1
+
+[node name="TilesLabel" type="Label" parent="Labels"]
+offset_left = 256.0
+offset_top = 536.0
+offset_right = 896.0
+offset_bottom = 559.0
+text = "TileMapLayer cells"
+horizontal_alignment = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 90.0
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 600.0
+offset_right = 1128.0
+offset_bottom = 623.0
