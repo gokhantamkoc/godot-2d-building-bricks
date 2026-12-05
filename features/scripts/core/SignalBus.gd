@@ -22,3 +22,10 @@ signal skill_unlocked(skill_id: StringName)
 signal camera_shake_requested(intensity: float, duration: float)
 signal hitstop_requested(duration: float)
 signal sfx_requested(sfx_name: StringName)
+
+# --- SCENE LOADING (Emitted by SceneLoader around every loading-screen transition) ---
+signal loading_started(scene_path: String)
+signal loading_finished(scene_path: String)
+
+# --- AUDIO MOOD (Emitted by AudioManager.set_tension; MusicManager fades music layers with it) ---
+signal tension_changed(amount: float, duration: float)

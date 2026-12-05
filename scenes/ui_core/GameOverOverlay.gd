@@ -36,5 +36,4 @@ func _on_retry_pressed() -> void:
 	SignalBus.restart_requested.emit()
 
 func _on_main_menu_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file(main_menu_scene_path)
+	SceneLoader.change_scene(main_menu_scene_path)

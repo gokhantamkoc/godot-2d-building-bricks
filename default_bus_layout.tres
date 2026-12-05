@@ -1,5 +1,62 @@
 [gd_resource type="AudioBusLayout" format=3]
 
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_g28q7"]
+resource_name = "LowPassFilter"
+cutoff_hz = 20000.0
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_n8wo2"]
+resource_name = "PitchShift"
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_5t1r3"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_cenje"]
+resource_name = "LowPassFilter"
+cutoff_hz = 20000.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_dqt2m"]
+resource_name = "Reverb"
+predelay_msec = 80.0
+predelay_feedback = 0.3
+room_size = 0.7
+damping = 0.4
+wet = 0.0
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_7kkex"]
+resource_name = "PitchShift"
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_k2ilm"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_2g6t7"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_y2dp7"]
+resource_name = "LowPassFilter"
+cutoff_hz = 20000.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_dapn3"]
+resource_name = "Reverb"
+predelay_msec = 120.0
+predelay_feedback = 0.5
+room_size = 0.9
+damping = 0.2
+wet = 0.45
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_e2wrs"]
+resource_name = "Reverb"
+predelay_msec = 50.0
+predelay_feedback = 0.3
+room_size = 0.6
+wet = 0.25
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_ro4dx"]
+resource_name = "LowPassFilter"
+cutoff_hz = 700.0
+
 [resource]
 bus/1/name = &"Music"
 bus/1/solo = false
@@ -7,9 +64,65 @@ bus/1/mute = false
 bus/1/bypass_fx = false
 bus/1/volume_db = 0.0
 bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectAmplify_j3pel")
+bus/1/effect/0/enabled = false
+bus/1/effect/1/effect = SubResource("AudioEffectLowPassFilter_g28q7")
+bus/1/effect/1/enabled = false
+bus/1/effect/2/effect = SubResource("AudioEffectPitchShift_n8wo2")
+bus/1/effect/2/enabled = false
 bus/2/name = &"SFX"
 bus/2/solo = false
 bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectAmplify_5t1r3")
+bus/2/effect/0/enabled = false
+bus/2/effect/1/effect = SubResource("AudioEffectLowPassFilter_cenje")
+bus/2/effect/1/enabled = false
+bus/2/effect/2/effect = SubResource("AudioEffectReverb_dqt2m")
+bus/2/effect/2/enabled = false
+bus/2/effect/3/effect = SubResource("AudioEffectPitchShift_7kkex")
+bus/2/effect/3/enabled = false
+bus/3/name = &"Dialog"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectAmplify_k2ilm")
+bus/3/effect/0/enabled = false
+bus/4/name = &"Ambience"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"SFX"
+bus/4/effect/0/effect = SubResource("AudioEffectAmplify_2g6t7")
+bus/4/effect/0/enabled = false
+bus/4/effect/1/effect = SubResource("AudioEffectLowPassFilter_y2dp7")
+bus/4/effect/1/enabled = false
+bus/5/name = &"Cave"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"SFX"
+bus/5/effect/0/effect = SubResource("AudioEffectReverb_dapn3")
+bus/5/effect/0/enabled = true
+bus/6/name = &"Hall"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"SFX"
+bus/6/effect/0/effect = SubResource("AudioEffectReverb_e2wrs")
+bus/6/effect/0/enabled = true
+bus/7/name = &"Muffled"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"SFX"
+bus/7/effect/0/effect = SubResource("AudioEffectLowPassFilter_ro4dx")
+bus/7/effect/0/enabled = true

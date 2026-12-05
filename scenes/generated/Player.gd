@@ -3,8 +3,12 @@ extends CharacterBody2D
 
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var audio_listener: AudioListener2D = $AudioListener2D
 
 func _ready() -> void:
+	# Hear the world from the player, not from the camera centre
+	audio_listener.make_current()
+
 	for child in $Components.get_children():
 		if child.has_signal("state_changed"):
 			child.state_changed.connect(_on_state_changed)

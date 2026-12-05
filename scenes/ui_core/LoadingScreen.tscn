@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/ui/LoadingScreen.gd" id="1_loading"]
+
+[node name="LoadingScreen" type="Control" node_paths=PackedStringArray("background_rect", "tip_label", "progress_bar", "status_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loading")
+tips = PackedStringArray("Press Esc to pause the game.", "Volume and display options are in Settings.")
+background_rect = NodePath("Background")
+tip_label = NodePath("BottomMargin/VBoxContainer/TipLabel")
+progress_bar = NodePath("BottomMargin/VBoxContainer/ProgressBar")
+status_label = NodePath("BottomMargin/VBoxContainer/StatusLabel")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.07, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BottomMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BottomMargin"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="TipLabel" type="Label" parent="BottomMargin/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="BottomMargin/VBoxContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="BottomMargin/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1

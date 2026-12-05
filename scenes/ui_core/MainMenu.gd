@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	SignalBus.game_started.emit()
-	get_tree().change_scene_to_file(gameplay_scene_path)
+	SceneLoader.change_scene(gameplay_scene_path)
 
 func _on_settings_pressed() -> void:
 	if settings_panel:

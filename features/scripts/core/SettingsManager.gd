@@ -10,6 +10,7 @@ enum QualityPreset { PERFORMANCE = 0, BALANCED = 1, QUALITY = 2 }
 var master_volume: float = 1.0
 var music_volume: float = 0.8
 var sfx_volume: float = 1.0
+var dialog_volume: float = 1.0 # Optional: only shown when SettingsPanel.show_dialog_volume is on
 
 # --- DISPLAY ---
 var is_fullscreen: bool = false
@@ -33,6 +34,7 @@ func set_bus_volume(bus_name: String, linear_value: float) -> void:
 		"Master": master_volume = clamped
 		"Music": music_volume = clamped
 		"SFX": sfx_volume = clamped
+		"Dialog": dialog_volume = clamped
 
 	var bus_idx := AudioServer.get_bus_index(bus_name)
 	if bus_idx != -1:
@@ -98,6 +100,7 @@ func apply_all() -> void:
 	set_bus_volume("Master", master_volume)
 	set_bus_volume("Music", music_volume)
 	set_bus_volume("SFX", sfx_volume)
+	set_bus_volume("Dialog", dialog_volume)
 	set_fullscreen(is_fullscreen)
 	set_vsync(vsync_enabled)
 	set_max_fps(max_fps)
@@ -108,6 +111,7 @@ func save_settings() -> void:
 	config.set_value("audio", "master", master_volume)
 	config.set_value("audio", "music", music_volume)
 	config.set_value("audio", "sfx", sfx_volume)
+	config.set_value("audio", "dialog", dialog_volume)
 
 	config.set_value("display", "fullscreen", is_fullscreen)
 	config.set_value("display", "vsync", vsync_enabled)
@@ -123,6 +127,7 @@ func load_settings() -> void:
 		master_volume = config.get_value("audio", "master", 1.0)
 		music_volume = config.get_value("audio", "music", 0.8)
 		sfx_volume = config.get_value("audio", "sfx", 1.0)
+		dialog_volume = config.get_value("audio", "dialog", 1.0)
 
 		is_fullscreen = config.get_value("display", "fullscreen", false)
 		vsync_enabled = config.get_value("display", "vsync", true)

@@ -19,7 +19,7 @@ func _ready() -> void:
 	SignalBus.restart_requested.connect(restart_current_scene)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_game_active and event.is_action_pressed("ui_cancel"):
+	if is_game_active and not SceneLoader.is_loading and event.is_action_pressed("ui_cancel"):
 		toggle_pause()
 
 func toggle_pause() -> void:

@@ -2,10 +2,13 @@
 
 > **Core Systems (Already Pre-installed — Do Not Recreate):**
 > - `SignalBus` (Autoload, `features/scripts/core/SignalBus.gd`): Global events (`game_started`, `game_paused`, `game_over`, `level_completed`, `restart_requested`, `score_changed`, plus player/RPG and juice hooks).
-> - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes, fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
+> - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes (Master, Music, SFX, optional Dialog), fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
 > - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, pause toggle (`ui_cancel`), and run restart.
-> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, and `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`).
-> - `default_bus_layout.tres`: Audio buses `Master`, `Music`, `SFX`.
+> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
+> - `SceneLoader` (Autoload, `features/scripts/core/SceneLoader.gd`): All scene changes; low-pressure loading screen (old scene freed first, threaded loading, progress, tips, FPS cap), optional preloading of extra resources. See skill `gd-core-scene-loader`.
+> - `AudioManager` (Autoload, `features/scripts/core/AudioManager.gd`): Non-positional SFX (`sfx_requested`), runtime sound manipulation of any bus, `set_tension()`. See skill `gd-core-audio`.
+> - `MusicManager` (Autoload, `features/scripts/core/MusicManager.gd`): Crossfading music across scenes, pitch/tempo, synchronized layers, interactive clips. See skill `gd-core-audio`.
+> - `default_bus_layout.tres`: Audio buses `Master`, `Music`, `SFX`, `Dialog`, `Ambience`, `Cave`, `Hall`, `Muffled`.
 
 ---
 
@@ -16,6 +19,12 @@
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
+
+## Audio (`features/scripts/audio/`)
+- **`gd-audio-sound-component`** (`SoundComponent.gd`): Positional, polyphonic sounds for any entity, driven by `state_changed` / `action_triggered` like animations; hearing range presets NEAR / LOCAL / FAR; realistic distance (inverse-distance loudness, air absorption) and echo in AcousticZones.
+- **`gd-audio-acoustic-zone`** (`AcousticZone.gd`): Area2D that makes a region sound like a cave, hall, or muffled space.
+- **`gd-audio-ambience-zone`** (`AmbienceZone.gd`): Area2D background loop + random positional spot sounds, crossfading between zones.
+- **`gd-audio-music-zone`** (`MusicZone.gd`): Area2D that switches music while the player is inside.
 
 ## RPG & Progression (`features/scripts/rpg/`)
 - *(Planned)* **`gd-rpg-progression`** (`ProgressionComponent.gd`): XP tracking, level-up curves, and stat scaling.

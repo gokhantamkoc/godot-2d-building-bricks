@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Godot 2D Building Bricks"
-run/main_scene="uid://cwhnwjxt6xs81"
+run/main_scene="res://tests/loading/LoadingTest.tscn"
 config/features=PackedStringArray("4.6")
 
 [autoload]
@@ -19,6 +19,9 @@ config/features=PackedStringArray("4.6")
 SignalBus="*uid://c7fe4itx7klmw"
 SettingsManager="*uid://bshdixssipsv5"
 GameState="*uid://bos4sw7ridlle"
+AudioManager="*res://features/scripts/core/AudioManager.gd"
+MusicManager="*res://features/scripts/core/MusicManager.gd"
+SceneLoader="*res://features/scripts/core/SceneLoader.gd"
 
 [input]
 

@@ -9,19 +9,23 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 | Path | Contents |
 |---|---|
 | `.ai/CATALOG.md` | Index of every brick (available and planned), grouped by category. Start here. |
-| `.ai/skills/<brick-name>/SKILL.md` | Setup instructions and emitted signals for one brick. `gd-architect` is the orchestrator. |
-| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`. Never recreate or delete. |
+| `.ai/skills/<brick-name>/SKILL.md` | Setup instructions and emitted signals for one brick. `gd-architect` is the orchestrator; `gd-core-*` skills document the pre-installed autoloads. |
+| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`. Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
-| `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, and planned `rpg/`, `combat/`, `vfx/`. |
-| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`. |
+| `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, and planned `rpg/`, `combat/`, `vfx/`. |
+| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `LoadingScreen`. |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
-| `default_bus_layout.tres` | Audio buses `Master`, `Music`, `SFX` (used by `SettingsManager`). |
+| `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |
+| `tests/<area>/samples/` | Sample assets (sounds, music, sprites) used only by the tests. Test scenes are the one place where art/audio slots and shapes are filled in. |
+| `default_bus_layout.tres` | Audio buses: `Master`, `Music`, `SFX`, `Dialog` (volume sliders) and `Ambience`, `Cave`, `Hall`, `Muffled` (world buses routed through `SFX`). |
 
 ## Core conventions
 - **Bricks are decoupled.** Gameplay never references UI scenes directly; it emits `SignalBus` events (`score_changed`, `level_completed`, `player_died`, `sfx_requested`, ...) and the UI listens.
 - **Bricks talk to the player through signals.** A brick under `Player/Components` emits `state_changed(StringName)`, `facing_changed(Vector2)`, `action_triggered(StringName)`; `Player.gd` maps states to `AnimatedSprite2D` animations of the same name.
-- **Art slots stay empty.** `AnimatedSprite2D.sprite_frames`, `CollisionShape2D.shape`, and `TileMapLayer.tile_set` are left `null` for the developer's art pass. Never generate placeholder art or `ColorRect`s. Scripts must tolerate the empty slots.
+- **Art and audio slots stay empty.** `AnimatedSprite2D.sprite_frames`, `CollisionShape2D.shape`, `TileMapLayer.tile_set`, and audio streams (`SoundComponent.sounds`, zone streams, music) are left empty for the developer's art pass. Never generate placeholder art or `ColorRect`s. Scripts must tolerate the empty slots.
 - **Game flow is owned by `GameState`.** Score, high score, level, pause (`ui_cancel`), and restart. Restart = emit `SignalBus.restart_requested` (resets score/level, reloads scene).
+- **Audio is generic and code-controllable.** Entities get sounds through `SoundComponent` (same state/action names as animations); places get sound through `AcousticZone` / `AmbienceZone` / `MusicZone`; code manipulates any bus through `AudioManager` (`tween_bus_effect`, `set_tension`) and music through `MusicManager`. Never set bus volumes directly; the settings sliders own them.
+- **Scene changes go through `SceneLoader.change_scene()`** (lightweight loading screen with progress and tips; frees the old scene before loading). Never call `get_tree().change_scene_to_file()` directly; only restart uses an instant reload.
 - **UI layer.** `Main.tscn` instances `PauseOverlay`, `GameOverOverlay`, `BasicHud` under a `CanvasLayer` named `UILayer`.
 - **Built-in nodes first.** Prefer Godot nodes (`TileMapLayer`, `Area2D`, `Camera2D`, `AnimationPlayer`, particles, `AudioStreamPlayer`) configured via `@export`s over doing everything in code. Runtime colour/effects via `ShaderMaterial` uniforms.
 - GDScript style: static typing, `class_name` on bricks, `@export` / `@export_group` for tunables, `StringName` literals (`&"walk"`) for states and actions.

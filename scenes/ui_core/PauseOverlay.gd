@@ -23,12 +23,16 @@ func _ready() -> void:
 			settings_panel.closed.connect(_on_settings_closed)
 
 	if resume_button:
+		resume_button.text = "Resume"
 		resume_button.pressed.connect(GameState.toggle_pause)
 	if restart_button:
+		restart_button.text = "Restart"
 		restart_button.pressed.connect(SignalBus.restart_requested.emit)
 	if settings_button:
+		settings_button.text = "Settings"
 		settings_button.pressed.connect(_on_settings_pressed)
 	if main_menu_button:
+		main_menu_button.text = "Main Menu"
 		main_menu_button.pressed.connect(_on_main_menu_pressed)
 
 func _on_game_paused(is_paused: bool) -> void:
@@ -48,5 +52,4 @@ func _on_settings_closed() -> void:
 		resume_button.grab_focus()
 
 func _on_main_menu_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file(main_menu_scene_path)
+	SceneLoader.change_scene(main_menu_scene_path)

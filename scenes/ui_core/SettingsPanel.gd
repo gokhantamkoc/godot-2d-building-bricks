@@ -9,6 +9,13 @@ const FPS_CHOICES: Array[int] = [0, 30, 60, 120, 144] # 0 = Unlimited
 @export var master_slider: HSlider
 @export var music_slider: HSlider
 @export var sfx_slider: HSlider
+## Optional: enable for games with voiced dialog (controls the "Dialog" bus).
+@export var show_dialog_volume: bool = false:
+	set(value):
+		show_dialog_volume = value
+		if dialog_slider:
+			dialog_slider.visible = value
+@export var dialog_slider: HSlider
 
 @export_group("Display & FPS Controls")
 @export var fullscreen_check: CheckButton
@@ -54,6 +61,9 @@ func _sync_ui_from_manager() -> void:
 		music_slider.set_value_no_signal(SettingsManager.music_volume)
 	if sfx_slider:
 		sfx_slider.set_value_no_signal(SettingsManager.sfx_volume)
+	if dialog_slider:
+		dialog_slider.visible = show_dialog_volume
+		dialog_slider.set_value_no_signal(SettingsManager.dialog_volume)
 
 	if fullscreen_check:
 		fullscreen_check.set_pressed_no_signal(SettingsManager.is_fullscreen)
@@ -88,6 +98,8 @@ func _connect_signals() -> void:
 		music_slider.value_changed.connect(func(val: float): SettingsManager.set_bus_volume("Music", val))
 	if sfx_slider:
 		sfx_slider.value_changed.connect(func(val: float): SettingsManager.set_bus_volume("SFX", val))
+	if dialog_slider:
+		dialog_slider.value_changed.connect(func(val: float): SettingsManager.set_bus_volume("Dialog", val))
 
 	if fullscreen_check:
 		fullscreen_check.toggled.connect(SettingsManager.set_fullscreen)

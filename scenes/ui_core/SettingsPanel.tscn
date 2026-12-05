@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t6txlyk1y0cd" path="res://scenes/ui_core/SettingsPanel.gd" id="1_u8jh6"]
 
-[node name="SettingsPanel" type="Control" unique_id=1380435761 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "fullscreen_check", "vsync_check", "fps_option", "quality_option", "msaa_option", "close_button")]
+[node name="SettingsPanel" type="Control" unique_id=1380435761 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "dialog_slider", "fullscreen_check", "vsync_check", "fps_option", "quality_option", "msaa_option", "close_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,6 +13,7 @@ script = ExtResource("1_u8jh6")
 master_slider = NodePath("CenterContainer/VBoxContainer/MasterSlider")
 music_slider = NodePath("CenterContainer/VBoxContainer/MusicSlider")
 sfx_slider = NodePath("CenterContainer/VBoxContainer/SfxSlider")
+dialog_slider = NodePath("CenterContainer/VBoxContainer/DialogSlider")
 fullscreen_check = NodePath("CenterContainer/VBoxContainer/FullScreenCheck")
 vsync_check = NodePath("CenterContainer/VBoxContainer/VsyncCheck")
 fps_option = NodePath("CenterContainer/VBoxContainer/FpsOption")
@@ -35,12 +36,24 @@ alignment = 1
 
 [node name="MasterSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1387838343]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
 
 [node name="MusicSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1370832858]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
 
 [node name="SfxSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1348067372]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="DialogSlider" type="HSlider" parent="CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+max_value = 1.0
+step = 0.01
 
 [node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/VBoxContainer" unique_id=1749565730]
 layout_mode = 2
