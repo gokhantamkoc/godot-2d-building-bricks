@@ -13,8 +13,7 @@ const FPS_CHOICES: Array[int] = [0, 30, 60, 120, 144] # 0 = Unlimited
 @export var show_dialog_volume: bool = false:
 	set(value):
 		show_dialog_volume = value
-		if dialog_slider:
-			dialog_slider.visible = value
+		_apply_dialog_visibility()
 @export var dialog_slider: HSlider
 
 @export_group("Display & FPS Controls")
@@ -61,8 +60,8 @@ func _sync_ui_from_manager() -> void:
 		music_slider.set_value_no_signal(SettingsManager.music_volume)
 	if sfx_slider:
 		sfx_slider.set_value_no_signal(SettingsManager.sfx_volume)
+	_apply_dialog_visibility()
 	if dialog_slider:
-		dialog_slider.visible = show_dialog_volume
 		dialog_slider.set_value_no_signal(SettingsManager.dialog_volume)
 
 	if fullscreen_check:
@@ -81,6 +80,16 @@ func _sync_ui_from_manager() -> void:
 	if msaa_option:
 		var m_idx := msaa_option.get_item_index(SettingsManager.msaa_2d)
 		msaa_option.select(m_idx if m_idx != -1 else 1)
+
+## Shows or hides the Dialog volume setting: its whole labelled row when it sits in one (HBoxContainer).
+func _apply_dialog_visibility() -> void:
+	if dialog_slider == null:
+		return
+	var row := dialog_slider.get_parent() as HBoxContainer
+	if row:
+		row.visible = show_dialog_volume
+	else:
+		dialog_slider.visible = show_dialog_volume
 
 func _on_graphics_quality_changed(preset: SettingsManager.QualityPreset) -> void:
 	if quality_option:

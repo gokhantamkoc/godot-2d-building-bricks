@@ -10,15 +10,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u8jh6")
-master_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MasterSlider")
-music_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MusicSlider")
-sfx_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/SfxSlider")
-dialog_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/DialogSlider")
-fullscreen_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/FullScreenCheck")
-vsync_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/VsyncCheck")
-fps_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/FpsOption")
-quality_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/QualityOption")
-msaa_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/MsaaOption")
+master_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MasterRow/MasterSlider")
+music_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MusicRow/MusicSlider")
+sfx_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/SfxRow/SfxSlider")
+dialog_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/DialogRow/DialogSlider")
+fullscreen_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/FullScreenRow/FullScreenCheck")
+vsync_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/VsyncRow/VsyncCheck")
+fps_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/FpsRow/FpsOption")
+quality_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/QualityRow/QualityOption")
+msaa_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/MsaaRow/MsaaOption")
 close_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/CloseButton")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1362319335]
@@ -34,45 +34,135 @@ layout_mode = 2
 theme_type_variation = &"MenuPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=2138050040]
-custom_minimum_size = Vector2(320, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="MasterSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1387838343]
+[node name="MasterRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/MasterRow" unique_id=1387838343]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="MusicSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1370832858]
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/MusicRow" unique_id=1370832858]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="SfxSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1348067372]
+[node name="SfxRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/SfxRow" unique_id=1348067372]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="DialogSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer"]
+[node name="DialogRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/DialogRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dialog Volume"
+
+[node name="DialogSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer/DialogRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1749565730]
+[node name="FullScreenRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=2106805947]
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/FullScreenRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fullscreen"
+
+[node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer/FullScreenRow" unique_id=1749565730]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VsyncRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="FpsOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1881662430]
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/VsyncRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VSync"
+
+[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer/VsyncRow" unique_id=2106805947]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="FpsRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="QualityOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1271660035]
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/FpsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FPS Limit"
+
+[node name="FpsOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/FpsRow" unique_id=1881662430]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="QualityRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="MsaaOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=45539572]
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/QualityRow"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics Quality"
+
+[node name="QualityOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/QualityRow" unique_id=1271660035]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="MsaaRow" type="HBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer/MsaaRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Anti-Aliasing"
+
+[node name="MsaaOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer/MsaaRow" unique_id=45539572]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="CloseButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1667015350]
 layout_mode = 2
