@@ -11,10 +11,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0i1am")
-play_button = NodePath("CenterContainer/VBoxContainer/PlayButton")
-settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
-quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
-high_score_label = NodePath("CenterContainer/VBoxContainer/HighScoreLabel")
+play_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/PlayButton")
+settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButton")
+quit_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/QuitButton")
+high_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/HighScoreLabel")
 settings_panel = NodePath("SettingsPanel")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1825710631]
@@ -25,26 +25,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1138847058]
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1138847058]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=65198366]
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=65198366]
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 size_flags_horizontal = 4
 text = "Game Title"
 
-[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=344720069]
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=344720069]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=600906387]
+[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=600906387]
 layout_mode = 2
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1694442848]
+[node name="SettingsButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1694442848]
 layout_mode = 2
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=396339456]
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=396339456]
 layout_mode = 2
 
 [node name="SettingsPanel" parent="." unique_id=1380435761 instance=ExtResource("1_g3hnn")]

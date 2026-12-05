@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_backdrop"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 0.5019608)
+
+[resource]
+MenuPanel/base_type = &"PanelContainer"
+MenuPanel/styles/panel = SubResource("StyleBoxFlat_menu_panel")
+OverlayBackdrop/base_type = &"Panel"
+OverlayBackdrop/styles/panel = SubResource("StyleBoxFlat_backdrop")
+TitleLabel/base_type = &"Label"

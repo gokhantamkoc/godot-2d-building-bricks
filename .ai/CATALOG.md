@@ -5,6 +5,7 @@
 > - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes (Master, Music, SFX, optional Dialog), fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
 > - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, pause toggle (`ui_cancel`), and run restart.
 > - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
+> - `UiTheme.tres` (`scenes/ui_core/`, project theme via `gui/theme/custom`): One Theme for all UI 2D art (fonts, 9-slice button/panel/slider textures, icons) with variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`. See skill `gd-core-ui-theme`.
 > - `SceneLoader` (Autoload, `features/scripts/core/SceneLoader.gd`): All scene changes; low-pressure loading screen (old scene freed first, threaded loading, progress, tips, FPS cap), optional preloading of extra resources. See skill `gd-core-scene-loader`.
 > - `AudioManager` (Autoload, `features/scripts/core/AudioManager.gd`): Non-positional SFX (`sfx_requested`), runtime sound manipulation of any bus, `set_tension()`. See skill `gd-core-audio`.
 > - `MusicManager` (Autoload, `features/scripts/core/MusicManager.gd`): Crossfading music across scenes, pitch/tempo, synchronized layers, interactive clips. See skill `gd-core-audio`.

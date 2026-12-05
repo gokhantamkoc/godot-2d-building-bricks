@@ -32,6 +32,7 @@ When generating a playable character, always build this exact Godot node hierarc
 - Use native Godot 4 nodes (`TileMapLayer`, `Node2D`, `Marker2D`, `Camera2D`, `Area2D`).
 - Leave `TileSet` resources on `TileMapLayer` nodes empty (`tile_set = null`) and `CollisionShape2D` shapes empty (`shape = null`) so the developer can assign custom art and shapes in the editor.
 - Always instance `PauseOverlay.tscn`, `GameOverOverlay.tscn`, and `BasicHud.tscn` (from `res://scenes/ui_core/`) inside a `CanvasLayer` named `UILayer` in `Main.tscn`.
+- UI styling goes through the project theme `scenes/ui_core/UiTheme.tres` (read `.ai/skills/gd-core-ui-theme/SKILL.md`); new UI scenes use its type variations and leave its texture and font slots empty.
 - Emit global events (`SignalBus.game_over`, `SignalBus.score_changed`, `SignalBus.level_completed`) rather than coupling gameplay scripts directly to UI scenes.
 - Scene changes go through `SceneLoader.change_scene(path, extra_resources)` (loading screen with tips; read `.ai/skills/gd-core-scene-loader/SKILL.md`). Never call `get_tree().change_scene_to_file()`. Put game-specific loading tips in `scenes/ui_core/LoadingScreen.tscn` (`tips`) and list its empty `backgrounds` in `ACTIVE_FEATURES.md`.
 - Restarting is owned by `GameState`: emit `SignalBus.restart_requested` (resets score and level, then reloads the scene). Do not reset score in gameplay scripts.
@@ -58,6 +59,6 @@ When generating a playable character, always build this exact Godot node hierarc
 ## 6. Human Blueprint (`ACTIVE_FEATURES.md`)
 - In a cloned game project, generate `ACTIVE_FEATURES.md` in the project root containing:
   1. **Active Bricks:** List of kept mechanics, their script paths (`features/scripts/...`), and which scene nodes they are attached to.
-  2. **Art & Animation Checklist:** Markdown checkboxes (`- [ ]`) listing every empty `AnimatedSprite2D` (with exact expected animation names like `idle`, `walk`, `dash`), empty `CollisionShape2D` (with recommended dimensions), and empty `TileMapLayer` awaiting assets.
+  2. **Art & Animation Checklist:** Markdown checkboxes (`- [ ]`) listing every empty `AnimatedSprite2D` (with exact expected animation names like `idle`, `walk`, `dash`), empty `CollisionShape2D` (with recommended dimensions), empty `TileMapLayer` awaiting assets, and the `UiTheme.tres` slots the game's UI uses (font, button states, `MenuPanel` frame, slider grabber/track).
   3. **Audio Checklist:** Markdown checkboxes for every empty audio slot: `SoundComponent.sounds` keys per entity (with suggested sound and loop yes/no), `AmbienceZone` bed / spot sounds, `MusicZone` and `MusicManager.play()` tracks, and `AudioManager.register_sfx()` names.
   4. **Juice & VFX Signal Hooks:** List of active `SignalBus` signals emitted by the game for attaching particles, screen shake, and sound effects, including every `camera_shake_requested` / `hitstop_requested` call with its values (handled by `JuiceManager`) so the developer can tune them.

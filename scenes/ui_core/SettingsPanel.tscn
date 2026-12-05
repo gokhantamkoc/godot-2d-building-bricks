@@ -10,16 +10,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u8jh6")
-master_slider = NodePath("CenterContainer/VBoxContainer/MasterSlider")
-music_slider = NodePath("CenterContainer/VBoxContainer/MusicSlider")
-sfx_slider = NodePath("CenterContainer/VBoxContainer/SfxSlider")
-dialog_slider = NodePath("CenterContainer/VBoxContainer/DialogSlider")
-fullscreen_check = NodePath("CenterContainer/VBoxContainer/FullScreenCheck")
-vsync_check = NodePath("CenterContainer/VBoxContainer/VsyncCheck")
-fps_option = NodePath("CenterContainer/VBoxContainer/FpsOption")
-quality_option = NodePath("CenterContainer/VBoxContainer/QualityOption")
-msaa_option = NodePath("CenterContainer/VBoxContainer/MsaaOption")
-close_button = NodePath("CenterContainer/VBoxContainer/CloseButton")
+master_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MasterSlider")
+music_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/MusicSlider")
+sfx_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/SfxSlider")
+dialog_slider = NodePath("CenterContainer/MenuPanel/VBoxContainer/DialogSlider")
+fullscreen_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/FullScreenCheck")
+vsync_check = NodePath("CenterContainer/MenuPanel/VBoxContainer/VsyncCheck")
+fps_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/FpsOption")
+quality_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/QualityOption")
+msaa_option = NodePath("CenterContainer/MenuPanel/VBoxContainer/MsaaOption")
+close_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/CloseButton")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1362319335]
 layout_mode = 1
@@ -29,47 +29,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2138050040]
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=2138050040]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="MasterSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1387838343]
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1387838343]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="MusicSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1370832858]
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1370832858]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="SfxSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=1348067372]
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1348067372]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="DialogSlider" type="HSlider" parent="CenterContainer/VBoxContainer"]
+[node name="DialogSlider" type="HSlider" parent="CenterContainer/MenuPanel/VBoxContainer"]
 visible = false
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/VBoxContainer" unique_id=1749565730]
+[node name="FullScreenCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1749565730]
 layout_mode = 2
 
-[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/VBoxContainer" unique_id=2106805947]
+[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=2106805947]
 layout_mode = 2
 
-[node name="FpsOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1881662430]
+[node name="FpsOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1881662430]
 layout_mode = 2
 
-[node name="QualityOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1271660035]
+[node name="QualityOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1271660035]
 layout_mode = 2
 
-[node name="MsaaOption" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=45539572]
+[node name="MsaaOption" type="OptionButton" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=45539572]
 layout_mode = 2
 
-[node name="CloseButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1667015350]
+[node name="CloseButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1667015350]
 layout_mode = 2
 text = "Close"

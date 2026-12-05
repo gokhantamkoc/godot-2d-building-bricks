@@ -11,20 +11,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d4kn7")
-resume_button = NodePath("CenterContainer/VBoxContainer/ResumeButton")
-restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
-settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
-main_menu_button = NodePath("CenterContainer/VBoxContainer/MainMenuButton")
+resume_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/ResumeButton")
+restart_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/RestartButton")
+settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButton")
+main_menu_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/MainMenuButton")
 settings_panel = NodePath("SettingsPanel")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=301722821]
+[node name="Backdrop" type="Panel" parent="." unique_id=301722821]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.23921569, 0.23921569, 0.23921569, 0.5019608)
+theme_type_variation = &"OverlayBackdrop"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=108395270]
 layout_mode = 1
@@ -34,22 +34,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1782474924]
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1782474924]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=535899760]
+[node name="Label" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=535899760]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=211436118]
 layout_mode = 2
 
-[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=211436118]
+[node name="RestartButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=955193164]
 layout_mode = 2
 
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=955193164]
+[node name="SettingsButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1906456043]
 layout_mode = 2
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1906456043]
-layout_mode = 2
-
-[node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=595110592]
+[node name="MainMenuButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=595110592]
 layout_mode = 2
 
 [node name="SettingsPanel" parent="." unique_id=1380435761 instance=ExtResource("2_rq77i")]

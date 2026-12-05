@@ -10,19 +10,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vwyxf")
-final_score_label = NodePath("CenterContainer/VBoxContainer/FinalScoreLabel")
-high_score_label = NodePath("CenterContainer/VBoxContainer/HighScoreLabel")
-retry_button = NodePath("CenterContainer/VBoxContainer/RetryButton")
-main_menu_button = NodePath("CenterContainer/VBoxContainer/MainMenuButton")
+final_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/FinalScoreLabel")
+high_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/HighScoreLabel")
+retry_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/RetryButton")
+main_menu_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/MainMenuButton")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2029050068]
+[node name="Backdrop" type="Panel" parent="." unique_id=2029050068]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.23921569, 0.23921569, 0.23921569, 0.5019608)
+theme_type_variation = &"OverlayBackdrop"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1127574639]
 layout_mode = 1
@@ -32,21 +32,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1704920222]
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1704920222]
 layout_mode = 2
 
-[node name="GameOverLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1823073825]
+[node name="GameOverLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1823073825]
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 text = "Game Over"
 
-[node name="FinalScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1093328922]
+[node name="FinalScoreLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1093328922]
 layout_mode = 2
 
-[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1209801712]
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1209801712]
 layout_mode = 2
 
-[node name="RetryButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=815193865]
+[node name="RetryButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=815193865]
 layout_mode = 2
 
-[node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1078316813]
+[node name="MainMenuButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1078316813]
 layout_mode = 2

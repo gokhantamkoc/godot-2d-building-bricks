@@ -13,7 +13,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 | `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`. Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
 | `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, and planned `rpg/`, `combat/`. |
-| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `LoadingScreen`. |
+| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
 | `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |
 | `tests/integration/<combo>/` | Integration tests: scenes combining two or more bricks, showing how they wire together (e.g. `tests/integration/shatter_particle/` = `ShatterComponent` + `GenericParticles2D`). |
@@ -23,12 +23,13 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 ## Core conventions
 - **Bricks are decoupled.** Gameplay never references UI scenes directly; it emits `SignalBus` events (`score_changed`, `level_completed`, `player_died`, `sfx_requested`, ...) and the UI listens.
 - **Bricks talk to the player through signals.** A brick under `Player/Components` emits `state_changed(StringName)`, `facing_changed(Vector2)`, `action_triggered(StringName)`; `Player.gd` maps states to `AnimatedSprite2D` animations of the same name.
-- **Art and audio slots stay empty.** `AnimatedSprite2D.sprite_frames`, `CollisionShape2D.shape`, `TileMapLayer.tile_set`, and audio streams (`SoundComponent.sounds`, zone streams, music) are left empty for the developer's art pass. Never generate placeholder art or `ColorRect`s. Scripts must tolerate the empty slots.
+- **Art and audio slots stay empty.** `AnimatedSprite2D.sprite_frames`, `CollisionShape2D.shape`, `TileMapLayer.tile_set`, `UiTheme.tres` textures and fonts, and audio streams (`SoundComponent.sounds`, zone streams, music) are left empty for the developer's art pass. Never generate placeholder art or `ColorRect`s. Scripts must tolerate the empty slots.
 - **Game flow is owned by `GameState`.** Score, high score, level, pause (`ui_cancel`), and restart. Restart = emit `SignalBus.restart_requested` (resets score/level, reloads scene).
 - **Audio is generic and code-controllable.** Entities get sounds through `SoundComponent` (same state/action names as animations); places get sound through `AcousticZone` / `AmbienceZone` / `MusicZone`; code manipulates any bus through `AudioManager` (`tween_bus_effect`, `set_tension`) and music through `MusicManager`. Never set bus volumes directly; the settings sliders own them.
 - **Game feel is requested, not done.** Bricks emit `SignalBus.camera_shake_requested` / `hitstop_requested`; `JuiceManager` shakes the current `Camera2D` and handles `Engine.time_scale`. Never shake a camera or set `Engine.time_scale` from gameplay code.
 - **Scene changes go through `SceneLoader.change_scene()`** (lightweight loading screen with progress and tips; frees the old scene before loading). Never call `get_tree().change_scene_to_file()` directly; only restart uses an instant reload.
 - **UI layer.** `Main.tscn` instances `PauseOverlay`, `GameOverOverlay`, `BasicHud` under a `CanvasLayer` named `UILayer`.
+- **UI art goes in the theme.** All UI styling lives in `scenes/ui_core/UiTheme.tres` (project theme); new UI scenes reuse its type variations (`MenuPanel`, `TitleLabel`, `OverlayBackdrop`) instead of per-node `theme_override_*` art.
 - **Built-in nodes first.** Prefer Godot nodes (`TileMapLayer`, `Area2D`, `Camera2D`, `AnimationPlayer`, particles, `AudioStreamPlayer`) configured via `@export`s over doing everything in code. Runtime colour/effects via `ShaderMaterial` uniforms.
 - GDScript style: static typing, `class_name` on bricks, `@export` / `@export_group` for tunables, `StringName` literals (`&"walk"`) for states and actions.
 
