@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://6fg5dnn2lbn8" path="res://scenes/ui_core/PauseOverlay.gd" id="1_d4kn7"]
 [ext_resource type="PackedScene" uid="uid://cw447ck3tdxwo" path="res://scenes/ui_core/SettingsPanel.tscn" id="2_rq77i"]
 
-[node name="PauseOverlay" type="Control" unique_id=190337509 node_paths=PackedStringArray("resume_button", "restart_button", "settings_button", "main_menu_button", "settings_panel")]
+[node name="PauseOverlay" type="Control" unique_id=190337509 node_paths=PackedStringArray("resume_button", "restart_button", "settings_button", "main_menu_button", "settings_panel", "menu_column")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ restart_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/RestartButton
 settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButton")
 main_menu_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/MainMenuButton")
 settings_panel = NodePath("SettingsPanel")
+menu_column = NodePath("CenterContainer")
 
 [node name="Backdrop" type="Panel" parent="." unique_id=301722821]
 layout_mode = 1

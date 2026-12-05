@@ -34,6 +34,12 @@ func _ready() -> void:
 	_populate_dropdowns()
 	_sync_ui_from_manager()
 	_connect_signals()
+	visibility_changed.connect(_on_visibility_changed)
+
+## The menu that opened the panel hides its buttons, so focus moves here for keyboard and gamepad.
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree() and master_slider:
+		master_slider.grab_focus()
 
 func _populate_dropdowns() -> void:
 	if fps_option:

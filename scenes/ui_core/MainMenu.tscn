@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cfkeak1craocb" path="res://scenes/ui_core/MainMenu.gd" id="1_0i1am"]
 [ext_resource type="PackedScene" uid="uid://cw447ck3tdxwo" path="res://scenes/ui_core/SettingsPanel.tscn" id="1_g3hnn"]
 
-[node name="MainMenu" type="Control" unique_id=1551563909 node_paths=PackedStringArray("play_button", "settings_button", "quit_button", "high_score_label", "settings_panel")]
+[node name="MainMenu" type="Control" unique_id=1551563909 node_paths=PackedStringArray("play_button", "settings_button", "quit_button", "high_score_label", "settings_panel", "menu_column")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButt
 quit_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/QuitButton")
 high_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/HighScoreLabel")
 settings_panel = NodePath("SettingsPanel")
+menu_column = NodePath("CenterContainer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1825710631]
 layout_mode = 1

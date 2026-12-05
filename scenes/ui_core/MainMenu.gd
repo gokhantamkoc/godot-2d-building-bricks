@@ -9,6 +9,8 @@ extends Control
 @export var quit_button: Button
 @export var high_score_label: Label
 @export var settings_panel: Control
+## The menu's own button column; hidden while the settings panel is open so the two never overlap.
+@export var menu_column: Control
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -43,9 +45,13 @@ func _on_play_pressed() -> void:
 
 func _on_settings_pressed() -> void:
 	if settings_panel:
+		if menu_column:
+			menu_column.hide()
 		settings_panel.show()
 
 func _on_settings_closed() -> void:
+	if menu_column:
+		menu_column.show()
 	if settings_button:
 		settings_button.grab_focus()
 
