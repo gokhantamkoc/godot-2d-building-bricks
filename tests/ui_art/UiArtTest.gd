@@ -3,7 +3,7 @@ extends Control
 ##
 ## Run this scene (F6). Both columns hold the same controls:
 ##   Left  "Theme fallback"  every art slot empty: the project theme look (what ui_core menus show before the art pass)
-##   Right "Art filled"      every slot filled with test art (gradients) so each state is visible:
+##   Right "Art filled"      every slot filled with regions (AtlasTexture) of samples/tilemap_packed.png:
 ##                           normal / hover / pressed / focused (Tab or arrows) / disabled
 ## How it is wired (open the scene tree to see it):
 ##   ArtPanel        texture_frame (9-slice) around a column
@@ -13,10 +13,12 @@ extends Control
 ##   ArtSlider       texture_track/fill/grabber (+ hover)
 ##   TextureProgressBar (native)  texture_under/progress, nine_patch_stretch
 ##   UiFeel          one node for the whole scene; its profile adds hover/press scale and UI sounds
+## The root has texture_filter = Nearest so the pixel art stays crisp. The sheet has no arrow icon, so the
+## dropdown arrow is left empty on purpose: it shows the theme fallback next to filled slots.
 ## A game fills the same slots in scenes/ui_core and one shared profile: scenes/ui_core/UiFeelProfile.tres.
 
 const HELP := """UI ART EYE TEST   hover / click / Tab + arrows to see every state · open the dropdowns · R reset
-Left: empty art slots = theme fallback.   Right: art slots filled.   UiFeel adds scale + sounds to both."""
+Left: empty art slots = theme fallback.   Right: slots filled from samples/tilemap_packed.png.   UiFeel adds scale + sounds to both."""
 
 @onready var _status: Label = %Status
 @onready var _art_bar: TextureProgressBar = %ArtProgressBar
