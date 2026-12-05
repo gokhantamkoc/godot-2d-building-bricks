@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://features/scripts/ui/ArtSlider.gd" id="art_slider"]
 [ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
 [ext_resource type="Script" path="res://features/scripts/ui/UiFeelProfile.gd" id="ui_feel_profile"]
-[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/drip_of_water.ogg" id="snd_hover"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/footstep_concrete_000.ogg" id="snd_hover"]
 [ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/ui_button_click.ogg" id="snd_press"]
 [ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/footstep_wood_003.ogg" id="snd_slide"]
 
