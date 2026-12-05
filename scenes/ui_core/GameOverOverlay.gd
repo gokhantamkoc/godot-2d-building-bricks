@@ -17,8 +17,10 @@ func _ready() -> void:
 	SignalBus.game_over.connect(_on_game_over)
 
 	if retry_button:
+		retry_button.text = "Retry"
 		retry_button.pressed.connect(_on_retry_pressed)
 	if main_menu_button:
+		main_menu_button.text = "Main Menu"
 		main_menu_button.pressed.connect(_on_main_menu_pressed)
 
 func _on_game_over(final_score: int) -> void:

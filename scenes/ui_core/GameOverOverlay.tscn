@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://uxtxafmco8qp"]
 
 [ext_resource type="Script" uid="uid://x8eejrr1x0cm" path="res://scenes/ui_core/GameOverOverlay.gd" id="1_vwyxf"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtPanel.gd" id="art_panel"]
+[ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
+[ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
 [node name="GameOverOverlay" type="Control" unique_id=773342599 node_paths=PackedStringArray("final_score_label", "high_score_label", "retry_button", "main_menu_button")]
 layout_mode = 3
@@ -33,6 +37,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+script = ExtResource("art_panel")
 layout_mode = 2
 theme_type_variation = &"MenuPanel"
 
@@ -51,7 +56,13 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="RetryButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=815193865]
+script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1078316813]
+script = ExtResource("art_button")
 layout_mode = 2
+
+[node name="UiFeel" type="Node" parent="."]
+script = ExtResource("ui_feel")
+profile = ExtResource("ui_feel_profile")

@@ -40,6 +40,8 @@
 - *(Planned)* **`gd-rpg-skill-tree`** (`SkillTreeComponent.gd`): Resource-driven unlockable passives and abilities.
 
 ## UI (`features/scripts/ui/`)
+- **`gd-ui-art-controls`** (`ArtButton.gd`, `ArtCheckButton.gd`, `ArtOptionButton.gd`, `ArtSlider.gd`, `ArtPanel.gd` + `UiArt.gd` helpers): Standard controls with TextureButton-style per-state art slots (normal / hover / pressed / focused / disabled, 9-slice), switch, arrow, list, track / fill / grabber and frame textures; empty slots fall back to the theme. Used by every `ui_core` menu. Bars use the native `TextureProgressBar`.
+- **`gd-ui-feel`** (`UiFeel.gd` + `UiFeelProfile.gd`): One node per menu adds hover/focus scale, press punch, and hover / press / toggle / slide sounds to every button and slider; settings in a shared `UiFeelProfile` (`scenes/ui_core/UiFeelProfile.tres`, off by default).
 - *(Planned)* **`gd-ui-advanced-hud`** (`AdvancedHud.gd`, extends `BasicHud`): Configurable HUD built from Godot Control nodes, where the developer lays out health, mana, energy, and status (buff/debuff) bars; listens to `SignalBus`. Replaces the earlier RpgHud plan.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)

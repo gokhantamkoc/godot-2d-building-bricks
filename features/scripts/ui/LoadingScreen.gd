@@ -32,6 +32,8 @@ signal continue_requested
 @export var background_rect: TextureRect
 @export var tip_label: Label
 @export var progress_bar: ProgressBar
+## Optional art version of the bar. Used instead of `progress_bar` once its `texture_progress` is set.
+@export var art_progress_bar: TextureProgressBar
 @export var status_label: Label
 
 var _tip_order: Array[int] = []
@@ -45,10 +47,17 @@ func _ready() -> void:
 
 	if background_rect:
 		background_rect.texture = backgrounds.pick_random() if not backgrounds.is_empty() else null
+	var use_art_bar := art_progress_bar != null and art_progress_bar.texture_progress != null
+	for bar: Range in [progress_bar, art_progress_bar]:
+		if bar:
+			bar.min_value = 0.0
+			bar.max_value = 1.0
+			bar.step = 0.0
+			bar.value = 0.0
 	if progress_bar:
-		progress_bar.min_value = 0.0
-		progress_bar.max_value = 1.0
-		progress_bar.value = 0.0
+		progress_bar.visible = not use_art_bar
+	if art_progress_bar:
+		art_progress_bar.visible = use_art_bar
 	if status_label:
 		status_label.text = ""
 
@@ -62,8 +71,9 @@ func _ready() -> void:
 
 ## 0..1 loading progress.
 func set_progress(value: float) -> void:
-	if progress_bar:
-		progress_bar.value = clampf(value, 0.0, 1.0)
+	for bar: Range in [progress_bar, art_progress_bar]:
+		if bar:
+			bar.value = clampf(value, 0.0, 1.0)
 
 ## Shows `continue_text` and resolves on the next key / mouse button / joypad button press.
 func wait_for_continue() -> void:
