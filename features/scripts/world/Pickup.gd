@@ -54,6 +54,8 @@ enum CollectEffect { NONE, POP, FLY_UP }
 @export var collect_time: float = 0.25
 ## Keep the (hidden) node alive until sounds[&"collect"] of a child SoundComponent has finished.
 @export var wait_for_sound: bool = true
+## Upper limit for that wait; freeing the node then cuts the sound (stops looping or long streams).
+@export var max_sound_wait: float = 2.0
 
 @export_group("Lifetime")
 ## Seconds before it disappears uncollected (0 = never). Counts from landing for drops.
@@ -282,8 +284,12 @@ func _play_collect_feel() -> void:
 		for child in get_children():
 			if child is SoundComponent and child.sounds.has(&"collect"):
 				var stream: AudioStream = child.sounds[&"collect"]
-				var length := stream.get_length() if stream else 0.0
-				wait = maxf(wait, length if length > 0.0 else 1.0)
+				if stream == null:
+					continue
+				if stream.get(&"loop") == true:
+					push_warning("Pickup '%s': the collect sound loops; turn loop off in its import settings (it is cut after max_sound_wait)." % name)
+				var length := stream.get_length()
+				wait = maxf(wait, minf(length if length > 0.0 else 1.0, max_sound_wait))
 	if wait > 0.0:
 		await get_tree().create_timer(wait, false).timeout
 	if visual:

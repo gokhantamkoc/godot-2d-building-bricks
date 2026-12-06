@@ -40,6 +40,7 @@ description: Area2D collectibles (coins, keys, potions, mana orbs, ammo, loot dr
 | Idle | `bob_height`, `bob_speed`, `spin_speed` | `4` px, `1.2` /s, `0` °/s | 0 = off. Pickups start at random bob phases. |
 | Collect Feel | `collect_effect`, `collect_time` | `POP`, `0.25` s | `POP` (grow + fade), `FLY_UP` (rise + fade), `NONE`. |
 | Collect Feel | `wait_for_sound` | `true` | Keeps the hidden node alive until `sounds[&"collect"]` has finished, so the sound is not cut. |
+| Collect Feel | `max_sound_wait` | `2.0` s | Upper limit for that wait; freeing the node then cuts the sound. Use one-shot (non-looping) collect sounds: a looping stream logs a warning and is cut here. |
 | Lifetime | `despawn_time` | `0` | Seconds until it vanishes uncollected (0 = never); counts from landing for drops. |
 | Lifetime | `blink_time`, `blink_speed` | `2` s, `8` | Blink before despawning (0 = no blink). |
 | Lifetime | `respawn_time` | `0` | Comes back at its place after collect (0 = freed). |

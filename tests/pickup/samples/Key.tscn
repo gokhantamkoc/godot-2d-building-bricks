@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://features/scripts/world/Pickup.gd" id="1_pickup"]
 [ext_resource type="Texture2D" path="res://tests/ui_art/samples/tilemap_packed.png" id="2_sheet"]
 [ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="3_sound"]
-[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/drip_of_water.ogg" id="4_collect"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/footstep_wood_003.ogg" id="4_collect"]
 
 [sub_resource type="AtlasTexture" id="art"]
 atlas = ExtResource("2_sheet")
