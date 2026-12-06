@@ -4,7 +4,7 @@
 > - `SignalBus` (Autoload, `features/scripts/core/SignalBus.gd`): Global events (`game_started`, `game_paused`, `game_over`, `level_completed`, `restart_requested`, `score_changed`, plus player/RPG and juice hooks).
 > - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes (Master, Music, SFX, optional Dialog), fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
 > - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, per-run item tally (`add_item` / `has_item` / `spend_item`, emits `inventory_changed`), pause toggle (`ui_cancel`), and run restart.
-> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), `AdvancedHud.tscn` + `HudStatBar.tscn` + `HudStatusEntry.tscn` (see `gd-ui-advanced-hud`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
+> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), `AdvancedHud.tscn` + `HudStatBar.tscn` + `HudStatusEntry.tscn` (see `gd-ui-advanced-hud`), `CountdownOverlay.tscn` (see `gd-ui-countdown`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
 > - `UiTheme.tres` (`scenes/ui_core/`, project theme via `gui/theme/custom`): One Theme for all UI 2D art (fonts, 9-slice button/panel/slider textures, icons) with variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`. See skill `gd-core-ui-theme`.
 >
 > **Planned core system:** *(Planned)* **`gd-core-save`** (`SaveManager` Autoload, `features/scripts/core/SaveManager.gd`): Save slots in `user://` for run and world state; nodes opt in through a group and save/load their own data.
@@ -18,13 +18,14 @@
 
 ## Movement Bricks (`features/scripts/movement/`)
 - **`gd-move-topdown`** (`TopDownMover.gd`): 4/8-directional or grid-snapped movement with dash for Maze Runners, top-down RPGs, and dungeon crawlers.
+- **`gd-move-lane`** (`LaneMover.gd`): Lane runner movement: one lane per left/right press with a smooth slide, lanes in any direction (straight or slanted), hop that lifts the sprite and switches off the Hurtbox so ground hazards pass beneath.
 - *(Planned)* **`gd-move-side-scroller`** (`SideScrollerMover.gd`): Auto-run, variable jump, coyote time, and gravity for Endless Runners and platformers.
 
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
 - **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
-- *(Planned)* **`gd-world-spawner`** (`Spawner.gd`): Timed or wave-based spawning of scenes at markers or areas, for arena, survivors-like, and tower defense games.
+- **`gd-world-spawner`** (`Spawner.gd`): Timed spawning of weighted random scenes at Marker2D points (interval range, alive/total limits, no-repeat points, `spawned` signal) for runner obstacles and collectibles, arena trickles, falling objects. *(Planned: wave lists.)*
 
 ## Camera (`features/scripts/camera/`)
 - *(Planned)* **`gd-camera-follow`** (`CameraFollow.gd`): Camera2D follow with smoothing, look-ahead, dead zone, and per-room limits. Shake stays in the core `JuiceManager`.
@@ -43,8 +44,9 @@
 
 ## UI (`features/scripts/ui/`)
 - **`gd-ui-art-controls`** (`ArtButton.gd`, `ArtCheckButton.gd`, `ArtOptionButton.gd`, `ArtSlider.gd`, `ArtPanel.gd` + `UiArt.gd` helpers): Standard controls with TextureButton-style per-state art slots (normal / hover / pressed / focused / disabled, 9-slice), switch, arrow, list, track / fill / grabber and frame textures; empty slots fall back to the theme. Used by every `ui_core` menu. Bars use the native `TextureProgressBar`.
+- **`gd-ui-countdown`** (`Countdown.gd` + `scenes/ui_core/CountdownOverlay.tscn`): Pre-start "3, 2, 1, GO!" overlay with optional press-to-start prompt; pauses the game until done, replays on restart, emits `SignalBus.countdown_finished`.
 - **`gd-ui-feel`** (`UiFeel.gd` + `UiFeelProfile.gd`): One node per menu adds hover/focus scale, press punch, and hover / press / toggle / slide sounds to every button and slider; settings in a shared `UiFeelProfile` (`scenes/ui_core/UiFeelProfile.tres`, off by default).
-- **`gd-ui-advanced-hud`** (`AdvancedHud.gd` extends `BasicHud`, `HudStatBar.gd`, `HudStatusRow.gd`, `HudStatusEntry.gd`): HUD where the developer drops in `HudStatBar`s (health, mana, energy, any stat: smooth fill, damage trail, value text, low-value pulse) and `HudStatusRow`s (buffs/debuffs as Label, Icon + Label, or Icon, with countdown and stacks), fed from `SignalBus`. The same bar works as an enemy/boss world bar bound to a `HealthComponent`.
+- **`gd-ui-advanced-hud`** (`AdvancedHud.gd` extends `BasicHud`, `HudStatBar.gd`, `HudStatusRow.gd`, `HudStatusEntry.gd`): HUD where the developer drops in `HudIconBar`s (hearts / lives as icons) and `HudStatBar`s (health, mana, energy, any stat: smooth fill, damage trail, value text, low-value pulse) and `HudStatusRow`s (buffs/debuffs as Label, Icon + Label, or Icon, with countdown and stacks), fed from `SignalBus`. The same bar works as an enemy/boss world bar bound to a `HealthComponent`.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
 - **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback (moves the body itself, any mover keeps working), hit shake/hitstop requests, and configurable death (`die` state, disable collisions or free); the player's copy emits `SignalBus.player_health_changed` / `player_died`.

@@ -13,7 +13,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 | `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`. Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
 | `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, `combat/`, `rpg/`, and planned `camera/`, `ai/`. |
-| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `AdvancedHud` (+ `HudStatBar`, `HudStatusEntry`), `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
+| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `AdvancedHud` (+ `HudStatBar`, `HudStatusEntry`), `CountdownOverlay`, `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
 | `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |
 | `tests/integration/<combo>/` | Integration tests: scenes combining two or more bricks, showing how they wire together (e.g. `tests/integration/shatter_particle/` = `ShatterComponent` + `GenericParticles2D`). |

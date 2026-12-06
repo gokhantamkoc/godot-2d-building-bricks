@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/integration/lane_runner/LaneRunnerTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/movement/LaneMover.gd" id="2_lane"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="3_health"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://tests/integration/lane_runner/samples/TestArt.gd" id="5_art"]
+[ext_resource type="Script" path="res://features/scripts/world/Spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" path="res://tests/integration/lane_runner/samples/Rock.tscn" id="7_rock"]
+[ext_resource type="PackedScene" path="res://tests/integration/lane_runner/samples/LaneCoin.tscn" id="8_coin"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/AdvancedHud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/CountdownOverlay.tscn" id="10_countdown"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/GameOverOverlay.tscn" id="11_gameover"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/PauseOverlay.tscn" id="12_pause"]
+[ext_resource type="Script" path="res://features/scripts/ui/HudIconBar.gd" id="13_icons"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="hurt_shape"]
+radius = 14.0
+
+[node name="LaneRunnerTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(400, 600)
+motion_mode = 1
+
+[node name="Art" type="Node2D" parent="Player"]
+script = ExtResource("5_art")
+color = Color(0.4, 0.7, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("body_shape")
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="LaneMover" type="Node" parent="Player/Components" node_paths=PackedStringArray("jump_visual", "airborne_disabled_areas")]
+script = ExtResource("2_lane")
+lane_spacing = Vector2(120, 0)
+jump_height = 56.0
+jump_time = 0.6
+jump_visual = NodePath("../../Art")
+airborne_disabled_areas = [NodePath("../../Hurtbox")]
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("3_health")
+max_health = 3.0
+invulnerability_time = 1.0
+hit_shake_intensity = 0.4
+
+[node name="RockSpawner" type="Node2D" parent="."]
+script = ExtResource("6_spawner")
+scenes = Array[PackedScene]([ExtResource("7_rock")])
+interval_min = 0.9
+interval_max = 1.6
+avoid_same_point = true
+
+[node name="Lane0" type="Marker2D" parent="RockSpawner"]
+position = Vector2(280, -40)
+
+[node name="Lane1" type="Marker2D" parent="RockSpawner"]
+position = Vector2(400, -40)
+
+[node name="Lane2" type="Marker2D" parent="RockSpawner"]
+position = Vector2(520, -40)
+
+[node name="CoinSpawner" type="Node2D" parent="."]
+script = ExtResource("6_spawner")
+scenes = Array[PackedScene]([ExtResource("8_coin")])
+interval_min = 0.5
+interval_max = 0.8
+
+[node name="Lane0" type="Marker2D" parent="CoinSpawner"]
+position = Vector2(280, -80)
+
+[node name="Lane1" type="Marker2D" parent="CoinSpawner"]
+position = Vector2(400, -80)
+
+[node name="Lane2" type="Marker2D" parent="CoinSpawner"]
+position = Vector2(520, -80)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(400, 360)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="AdvancedHud" parent="UILayer" instance=ExtResource("9_hud")]
+
+[node name="Hearts" type="HBoxContainer" parent="UILayer/AdvancedHud"]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 216.0
+offset_bottom = 88.0
+script = ExtResource("13_icons")
+
+[node name="Help" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -64.0
+offset_right = 816.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="Status" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 616.0
+offset_bottom = 120.0
+
+[node name="PauseOverlay" parent="UILayer" instance=ExtResource("12_pause")]
+
+[node name="GameOverOverlay" parent="UILayer" instance=ExtResource("11_gameover")]
+
+[node name="CountdownOverlay" parent="UILayer" instance=ExtResource("10_countdown")]
+wait_for_start = true
+prompt_text = "Press Enter / A to start"
