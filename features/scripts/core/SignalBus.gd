@@ -9,7 +9,8 @@ signal restart_requested
 
 # --- SCORE & COLLECTIBLES ---
 signal score_changed(new_score: int, delta: int)
-signal item_collected(item_id: StringName, amount: int) # emitter: planned Pickup brick
+signal item_collected(item_id: StringName, amount: int) # emitter: Pickup (gd-world-pickup), every collect
+signal inventory_changed(item_id: StringName, count: int) # emitter: GameState item tally (add_item / spend_item / reset)
 
 # --- PLAYER & RPG EVENTS (Emitted by combat/RPG bricks, listened to by HUD and GameState) ---
 signal player_health_changed(current_hp: float, max_hp: float) # emitter: HealthComponent on the body in group "player" (gd-combat-health)

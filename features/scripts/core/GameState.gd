@@ -6,6 +6,8 @@ var current_score: int = 0
 var high_score: int = 0
 var current_level: int = 1
 var is_game_active: bool = false
+## Per-run item tally (keys, coins...), filled by Pickups with add_to_inventory. Reset on restart.
+var items: Dictionary[StringName, int] = {}
 
 func _ready() -> void:
 	# Allow GameState to listen for Pause inputs even while the SceneTree is paused
@@ -40,9 +42,31 @@ func restart_current_scene() -> void:
 	SignalBus.game_started.emit()
 	get_tree().reload_current_scene()
 
+## Adds `amount` of an item to the run tally (Pickup does this when add_to_inventory is on).
+func add_item(item_id: StringName, amount: int = 1) -> void:
+	items[item_id] = items.get(item_id, 0) + amount
+	SignalBus.inventory_changed.emit(item_id, items[item_id])
+
+func get_item_count(item_id: StringName) -> int:
+	return items.get(item_id, 0)
+
+func has_item(item_id: StringName, amount: int = 1) -> bool:
+	return get_item_count(item_id) >= amount
+
+## Removes `amount` if the tally has enough (doors use keys, shops spend coins). Returns success.
+func spend_item(item_id: StringName, amount: int = 1) -> bool:
+	if not has_item(item_id, amount):
+		return false
+	items[item_id] -= amount
+	SignalBus.inventory_changed.emit(item_id, items[item_id])
+	return true
+
 func _on_game_started() -> void:
 	current_score = 0
 	current_level = 1
+	for item_id: StringName in items:
+		SignalBus.inventory_changed.emit(item_id, 0)
+	items.clear()
 	is_game_active = true
 	get_tree().paused = false
 	SignalBus.score_changed.emit(current_score, 0)

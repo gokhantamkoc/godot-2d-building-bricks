@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/world/Pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://tests/ui_art/samples/tilemap_packed.png" id="2_sheet"]
+[ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="3_sound"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/ui_button_click.ogg" id="4_collect"]
+
+[sub_resource type="AtlasTexture" id="art"]
+atlas = ExtResource("2_sheet")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 12.0
+
+[node name="Coin" type="Area2D"]
+script = ExtResource("1_pickup")
+item_id = &"coin"
+score_value = 10
+add_to_inventory = true
+magnet_radius = 56.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = SubResource("art")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="SoundComponent" type="Node" parent="."]
+script = ExtResource("3_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"collect": ExtResource("4_collect")
+})
+realistic_distance = false
