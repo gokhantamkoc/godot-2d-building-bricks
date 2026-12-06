@@ -12,8 +12,8 @@ signal score_changed(new_score: int, delta: int)
 signal item_collected(item_id: StringName, amount: int) # emitter: planned Pickup brick
 
 # --- PLAYER & RPG EVENTS (Emitted by combat/RPG bricks, listened to by HUD and GameState) ---
-signal player_health_changed(current_hp: float, max_hp: float) # emitter: planned HealthComponent (gd-combat-health)
-signal player_died # emitter: planned HealthComponent; GameState listens (-> game_over)
+signal player_health_changed(current_hp: float, max_hp: float) # emitter: HealthComponent on the body in group "player" (gd-combat-health)
+signal player_died # emitter: HealthComponent (player); GameState listens (-> game_over)
 signal xp_changed(current_xp: int, required_xp: int) # emitter: planned ProgressionComponent (gd-rpg-progression)
 signal leveled_up(new_level: int) # emitter: planned ProgressionComponent
 signal skill_unlocked(skill_id: StringName) # emitter: planned SkillTreeComponent (gd-rpg-skill-tree)

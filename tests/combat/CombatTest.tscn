@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/combat/CombatTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="2_mover"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="3_health"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hitbox.gd" id="5_hitbox"]
+[ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="6_sound"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/impactMining_000.ogg" id="7_hurt"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/bear_roar.ogg" id="8_die"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/swing_or_dash.ogg" id="9_swing"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="hurt_shape"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="sword_shape"]
+size = Vector2(30, 40)
+
+[sub_resource type="CircleShape2D" id="contact_shape"]
+radius = 22.0
+
+[sub_resource type="RectangleShape2D" id="spike_shape"]
+size = Vector2(180, 36)
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(1100, 20)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(20, 520)
+
+[sub_resource type="RectangleShape2D" id="pillar_shape"]
+size = Vector2(60, 60)
+
+[node name="CombatTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom"]
+shape = SubResource("wall_h")
+
+[node name="Left" type="StaticBody2D" parent="Walls"]
+position = Vector2(36, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left"]
+shape = SubResource("wall_v")
+
+[node name="Right" type="StaticBody2D" parent="Walls"]
+position = Vector2(1116, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right"]
+shape = SubResource("wall_v")
+
+[node name="Pillar" type="StaticBody2D" parent="Walls"]
+position = Vector2(470, 230)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Pillar"]
+shape = SubResource("pillar_shape")
+
+[node name="Spikes" type="Area2D" parent="."]
+position = Vector2(820, 540)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_hitbox")
+damage = 15.0
+knockback_force = 350.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes"]
+shape = SubResource("spike_shape")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(260, 350)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="TopDownMover" type="Node" parent="Player/Components"]
+script = ExtResource("2_mover")
+move_speed = 220.0
+four_way_only = false
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("3_health")
+invulnerability_time = 0.8
+hit_shake_intensity = 0.5
+hit_shake_duration = 0.3
+hit_hitstop = 0.08
+
+[node name="SoundComponent" type="Node" parent="Player/Components"]
+script = ExtResource("6_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"attack": ExtResource("9_swing"),
+&"dash_start": ExtResource("9_swing"),
+&"die": ExtResource("8_die"),
+&"hurt": ExtResource("7_hurt")
+})
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Sword" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_hitbox")
+damage = 25.0
+knockback_force = 450.0
+target_groups = Array[StringName]([&"enemy"])
+active = false
+rehit_delay = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword"]
+shape = SubResource("sword_shape")
+
+[node name="Dummy" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(680, 240)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Dummy"]
+
+[node name="HealthComponent" type="Node" parent="Dummy/Components"]
+script = ExtResource("3_health")
+max_health = 50.0
+invulnerability_time = 0.2
+death_action = 2
+free_delay = 0.4
+
+[node name="SoundComponent" type="Node" parent="Dummy/Components"]
+script = ExtResource("6_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"hurt": ExtResource("7_hurt")
+})
+
+[node name="Hurtbox" type="Area2D" parent="Dummy"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Brute" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(640, 420)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Brute"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Brute"]
+
+[node name="HealthComponent" type="Node" parent="Brute/Components"]
+script = ExtResource("3_health")
+max_health = 75.0
+invulnerability_time = 0.2
+death_action = 2
+free_delay = 0.4
+
+[node name="SoundComponent" type="Node" parent="Brute/Components"]
+script = ExtResource("6_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"hurt": ExtResource("7_hurt")
+})
+
+[node name="Hurtbox" type="Area2D" parent="Brute"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Brute/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="ContactHitbox" type="Area2D" parent="Brute"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_hitbox")
+target_groups = Array[StringName]([&"player"])
+knockback_force = 380.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Brute/ContactHitbox"]
+shape = SubResource("contact_shape")
+
+[node name="Tank" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(920, 330)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tank"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Tank"]
+
+[node name="HealthComponent" type="Node" parent="Tank/Components"]
+script = ExtResource("3_health")
+max_health = 150.0
+invulnerability_time = 0.2
+knockback_resistance = 1.0
+death_action = 2
+free_delay = 0.4
+
+[node name="SoundComponent" type="Node" parent="Tank/Components"]
+script = ExtResource("6_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"hurt": ExtResource("7_hurt")
+})
+
+[node name="Hurtbox" type="Area2D" parent="Tank"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tank/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 66.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Log" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 60.0
+offset_top = 120.0
+offset_right = 420.0
+offset_bottom = 300.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 612.0
+offset_right = 1128.0
+offset_bottom = 635.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

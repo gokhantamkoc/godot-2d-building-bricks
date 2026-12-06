@@ -45,8 +45,8 @@
 - *(Planned)* **`gd-ui-advanced-hud`** (`AdvancedHud.gd`, extends `BasicHud`): Configurable HUD built from Godot Control nodes, where the developer lays out health, mana, energy, and status (buff/debuff) bars; listens to `SignalBus`. Replaces the earlier RpgHud plan.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
-- *(Planned)* **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback, and death triggers.
-- *(Planned)* **`gd-combat-hitbox`** (`combat/Hitbox.gd` + `combat/Hurtbox.gd`): Area2D pair carrying damage, team, and knockback; the hurtbox forwards hits to `HealthComponent`.
+- **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback (moves the body itself, any mover keeps working), hit shake/hitstop requests, and configurable death (`die` state, disable collisions or free); the player's copy emits `SignalBus.player_health_changed` / `player_died`.
+- **`gd-combat-hitbox`** (`combat/Hitbox.gd` + `combat/Hurtbox.gd`): Area2D pair carrying damage and knockback; targets picked by physics layers + groups (`target_groups`); contact damage with re-hit delay or attack windows (`activate_for`); the hurtbox forwards hits to `HealthComponent`.
 - *(Planned)* **`gd-combat-projectile`** (`combat/ProjectileShooter.gd`): Fire rate, spread, pierce, lifetime, and pooled projectiles for shooters and ranged enemies.
 - **`gd-vfx-shatter`** (`vfx/ShatterComponent.gd`): Splits a sprite or TileMapLayer tile into 2..10 random UV-mapped polygon pieces that fly apart (no particles), for mining rocks/ore, breaking walls, cracking ice.
 - **`gd-vfx-particles`** (`vfx/GenericParticles2D.gd`): GPUParticles2D with one-click presets (rain, snow, waterfall, leaves, tornado, fireflies, fire, neon, magic, trail, explosion, sparks, dust, smoke), quick knobs (area, size, tint, glow, density, wind), emission along any Line2D/Path2D/Polygon2D outline, self-freeing `burst()` copies, and `action_triggered` / `state_changed` wiring.
