@@ -4,7 +4,7 @@
 > - `SignalBus` (Autoload, `features/scripts/core/SignalBus.gd`): Global events (`game_started`, `game_paused`, `game_over`, `level_completed`, `restart_requested`, `score_changed`, plus player/RPG and juice hooks).
 > - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes (Master, Music, SFX, optional Dialog), fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
 > - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, pause toggle (`ui_cancel`), and run restart.
-> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
+> - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), `AdvancedHud.tscn` + `HudStatBar.tscn` + `HudStatusEntry.tscn` (see `gd-ui-advanced-hud`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
 > - `UiTheme.tres` (`scenes/ui_core/`, project theme via `gui/theme/custom`): One Theme for all UI 2D art (fonts, 9-slice button/panel/slider textures, icons) with variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`. See skill `gd-core-ui-theme`.
 >
 > **Planned core system:** *(Planned)* **`gd-core-save`** (`SaveManager` Autoload, `features/scripts/core/SaveManager.gd`): Save slots in `user://` for run and world state; nodes opt in through a group and save/load their own data.
@@ -36,13 +36,15 @@
 - **`gd-audio-music-zone`** (`MusicZone.gd`): Area2D that switches music while the player is inside.
 
 ## RPG & Progression (`features/scripts/rpg/`)
+- **`gd-rpg-stat-pool`** (`StatPoolComponent.gd`): Spendable, regenerating resource (mana, energy, stamina, ammo) with `spend()` / `restore()` and regen delay; the player's pools emit `SignalBus.player_stat_changed` for the HUD.
+- *(Planned)* **`gd-rpg-status-effects`** (`StatusEffectsComponent.gd`): Resource-defined buffs/debuffs (duration, stacks, tick damage/heal, stat and speed modifiers) that run on an entity and emit `SignalBus.status_applied` / `status_removed` for the HUD.
 - *(Planned)* **`gd-rpg-progression`** (`ProgressionComponent.gd`): XP tracking, level-up curves, and stat scaling.
 - *(Planned)* **`gd-rpg-skill-tree`** (`SkillTreeComponent.gd`): Resource-driven unlockable passives and abilities.
 
 ## UI (`features/scripts/ui/`)
 - **`gd-ui-art-controls`** (`ArtButton.gd`, `ArtCheckButton.gd`, `ArtOptionButton.gd`, `ArtSlider.gd`, `ArtPanel.gd` + `UiArt.gd` helpers): Standard controls with TextureButton-style per-state art slots (normal / hover / pressed / focused / disabled, 9-slice), switch, arrow, list, track / fill / grabber and frame textures; empty slots fall back to the theme. Used by every `ui_core` menu. Bars use the native `TextureProgressBar`.
 - **`gd-ui-feel`** (`UiFeel.gd` + `UiFeelProfile.gd`): One node per menu adds hover/focus scale, press punch, and hover / press / toggle / slide sounds to every button and slider; settings in a shared `UiFeelProfile` (`scenes/ui_core/UiFeelProfile.tres`, off by default).
-- *(Planned)* **`gd-ui-advanced-hud`** (`AdvancedHud.gd`, extends `BasicHud`): Configurable HUD built from Godot Control nodes, where the developer lays out health, mana, energy, and status (buff/debuff) bars; listens to `SignalBus`. Replaces the earlier RpgHud plan.
+- **`gd-ui-advanced-hud`** (`AdvancedHud.gd` extends `BasicHud`, `HudStatBar.gd`, `HudStatusRow.gd`, `HudStatusEntry.gd`): HUD where the developer drops in `HudStatBar`s (health, mana, energy, any stat: smooth fill, damage trail, value text, low-value pulse) and `HudStatusRow`s (buffs/debuffs as Label, Icon + Label, or Icon, with countdown and stacks), fed from `SignalBus`. The same bar works as an enemy/boss world bar bound to a `HealthComponent`.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
 - **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback (moves the body itself, any mover keeps working), hit shake/hitstop requests, and configurable death (`die` state, disable collisions or free); the player's copy emits `SignalBus.player_health_changed` / `player_died`.
