@@ -10,7 +10,7 @@ description: Adds 4/8-directional or grid-snapped top-down movement to a Charact
 2. Configure `@export` properties based on genre:
    - **Maze Runner (Smooth):** `four_way_only = true`, `snap_to_grid = false`
    - **Maze Runner (Retro Tile):** `four_way_only = true`, `snap_to_grid = true`, `grid_size = 32`
-3. Ensure standard input actions exist (`move_up`, `move_down`, `move_left`, `move_right`, `action_primary` for dash).
+3. Ensure standard input actions exist (`move_up`, `move_down`, `move_left`, `move_right`, `action_primary` for dash). The template binds keyboard, gamepad D-pad, left stick and the A button (`action_primary`) to them.
 
 ## Emitted Signals (Auto-wired by `Player.gd`)
 - `state_changed(new_state: StringName)` -> Emits: `&"idle"`, `&"walk"`, `&"dash"`

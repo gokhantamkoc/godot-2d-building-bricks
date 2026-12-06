@@ -16,6 +16,7 @@ The shared UI look lives in **one** resource: `scenes/ui_core/UiTheme.tres`. It 
 |---|---|---|---|
 | `MenuPanel` | `PanelContainer` | The frame around the button column of `MainMenu`, `PauseOverlay`, `GameOverOverlay`, `SettingsPanel` | Flat dark panel, 16 px padding |
 | `TitleLabel` | `Label` | Menu titles ("Game Title", pause title, "Game Over") | Same as `Label` |
+| `CountdownLabel` | `Label` | The big step text of `CountdownOverlay` | 96 px, black outline 12 |
 | `OverlayBackdrop` | `Panel` | Full-screen dimmer behind `PauseOverlay` / `GameOverOverlay` | Flat grey, 50 % alpha |
 
 New UI scenes reuse them by setting `theme_type_variation` on the node (e.g. a shop window = `PanelContainer` + `MenuPanel`). Add a new variation only for a genuinely different look.

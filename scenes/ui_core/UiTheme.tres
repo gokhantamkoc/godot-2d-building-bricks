@@ -11,6 +11,10 @@ bg_color = Color(0.1, 0.1, 0.1, 0.6)
 bg_color = Color(0.23921569, 0.23921569, 0.23921569, 0.5019608)
 
 [resource]
+CountdownLabel/base_type = &"Label"
+CountdownLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+CountdownLabel/constants/outline_size = 12
+CountdownLabel/font_sizes/font_size = 96
 MenuPanel/base_type = &"PanelContainer"
 MenuPanel/styles/panel = SubResource("StyleBoxFlat_menu_panel")
 OverlayBackdrop/base_type = &"Panel"

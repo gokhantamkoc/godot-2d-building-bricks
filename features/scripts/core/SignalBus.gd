@@ -6,6 +6,7 @@ signal game_paused(is_paused: bool)
 signal game_over(final_score: int)
 signal level_completed(level_index: int)
 signal restart_requested
+signal countdown_finished # emitter: Countdown (ui_core CountdownOverlay) when its last step ends and play begins
 
 # --- SCORE & COLLECTIBLES ---
 signal score_changed(new_score: int, delta: int)

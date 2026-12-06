@@ -10,6 +10,7 @@ description: Configurable HUD (extends BasicHud) where drop-in HudStatBar bars (
 |---|---|---|
 | `AdvancedHud` | `AdvancedHud.tscn` / `AdvancedHud.gd` (extends `BasicHud`) | Level/score/best labels + the only SignalBus listener; feeds every bar and status row below it. Ships with one health bar and one status row. |
 | `HudStatBar` | `HudStatBar.tscn` / `HudStatBar.gd` | One bar for one `stat`. Smooth fill, delayed damage trail, value text, low-value pulse. |
+| `HudIconBar` | script only (`HudIconBar.gd`, extends `HBoxContainer`) | One `stat` as a row of icons (hearts, lives, shields): full / empty texture per slot, pop on change. |
 | `HudStatusRow` | script only (`HudStatusRow.gd`, extends `Container`) | Attach to any container (`HFlowContainer`, `HBoxContainer`, `VBoxContainer`); shows buffs/debuffs with countdown. |
 | `HudStatusEntry` | `HudStatusEntry.tscn` / `HudStatusEntry.gd` | One status in a row (icon, name, time, stacks). Restyle the scene or set another `entry_scene`. |
 
@@ -17,6 +18,7 @@ description: Configurable HUD (extends BasicHud) where drop-in HudStatBar bars (
 1. In `Main.tscn`, instance `res://scenes/ui_core/AdvancedHud.tscn` under `UILayer` **instead of** `BasicHud.tscn`.
 2. Lay out the HUD for the game (open `AdvancedHud.tscn`, or turn on Editable Children on the instance):
    - Add a bar per stat: instance `HudStatBar.tscn` anywhere below `AdvancedHud`, set `stat` (`&"health"`, `&"mana"`, `&"energy"`, or the `stat` of any `StatPoolComponent`) and `custom_minimum_size`. Several bars may show the same stat.
+   - Hearts / lives: add an `HBoxContainer` with `HudIconBar.gd`, set `stat`, `icon_full`, `icon_empty` (art slots, empty in the template: it shows "2 / 3" text until `icon_full` is set), `units_per_icon` (1 heart = 1 hp, or 20 hp per heart) and `icon_size`. `pop_scale` punches the icon that changed (1 = off). A `source` (HealthComponent / StatPoolComponent) makes it follow that node instead.
    - Status rows: the scene has `StatusRow` (`ICON_AND_LABEL`). Add more containers with `HudStatusRow.gd` for other places or modes.
    - Bars and rows added at runtime: call `rescan()`.
 3. Value sources: the player's `HealthComponent` (`gd-combat-health`) and `StatPoolComponent`s (`gd-rpg-stat-pool`) emit the SignalBus events by themselves (body in group `player`). Statuses are emitted by game code (see Signals).
@@ -44,7 +46,7 @@ Art slots (child nodes of the bar scene): `ArtTrail.texture_under` (background/f
 - API: `apply_status(id, name, icon, duration, stacks, is_debuff)`, `remove_status(id)`, `clear()`, `has_status(id)`.
 
 ## Signals Listened (SignalBus)
-- `player_health_changed(current, max)` -> bars with `stat = &"health"`.
+- `player_health_changed(current, max)` -> bars and icon bars with `stat = &"health"`.
 - `player_stat_changed(stat, current, max)` -> bars with that `stat`.
 - `status_applied(status_id, display_name, icon, duration, stacks, is_debuff)`: adds a status to every row, or refreshes its timer and stacks when the id is already shown. Example: `SignalBus.status_applied.emit(&"poison", "Poison", poison_icon, 6.0, 2, true)`.
 - `status_removed(status_id)`: removes it from every row.

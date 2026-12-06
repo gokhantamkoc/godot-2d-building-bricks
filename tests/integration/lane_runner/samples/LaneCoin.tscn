@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tests/pickup/samples/Coin.tscn" id="1_coin"]
+[ext_resource type="Script" path="res://tests/integration/lane_runner/samples/Scroll.gd" id="2_scroll"]
+
+[node name="LaneCoin" instance=ExtResource("1_coin")]
+magnet_radius = 0.0
+
+[node name="Scroll" type="Node" parent="."]
+script = ExtResource("2_scroll")
