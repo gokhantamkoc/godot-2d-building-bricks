@@ -16,7 +16,7 @@ description: Positional, polyphonic sounds for any entity (player, enemy, NPC, a
 4. `bus` defaults to `SFX`; use `Dialog` for voices.
 
 ## Behaviour
-- Auto-connects to sibling signals: `state_changed(state)` plays `sounds[state]` until the next state change (a looping stream, or repeated via `repeat_intervals`; see Footsteps below); `action_triggered(action)` plays `sounds[action]` once.
+- Auto-connects to the signals of its siblings and of its parent (a scripted entity such as a `Pickup`): `state_changed(state)` plays `sounds[state]` until the next state change (a looping stream, or repeated via `repeat_intervals`; see Footsteps below); `action_triggered(action)` plays `sounds[action]` once.
 - Polyphonic: sounds overlap (`max_voices`). Use `AudioStreamRandomizer` streams for variation.
 - Creates an `AudioStreamPlayer2D` child on the entity at runtime, so sounds follow it.
 

@@ -3,7 +3,7 @@
 > **Core Systems (Already Pre-installed — Do Not Recreate):**
 > - `SignalBus` (Autoload, `features/scripts/core/SignalBus.gd`): Global events (`game_started`, `game_paused`, `game_over`, `level_completed`, `restart_requested`, `score_changed`, plus player/RPG and juice hooks).
 > - `SettingsManager` (Autoload, `features/scripts/core/SettingsManager.gd`): Audio bus volumes (Master, Music, SFX, optional Dialog), fullscreen, VSync, FPS cap, quality preset / 2D MSAA, persisted to `user://settings.cfg`.
-> - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, pause toggle (`ui_cancel`), and run restart.
+> - `GameState` (Autoload, `features/scripts/core/GameState.gd`): Score, high score, current level, per-run item tally (`add_item` / `has_item` / `spend_item`, emits `inventory_changed`), pause toggle (`ui_cancel`), and run restart.
 > - `scenes/ui_core/`: Pre-built `MainMenu.tscn`, `PauseOverlay.tscn`, `SettingsPanel.tscn`, `GameOverOverlay.tscn`, `BasicHud.tscn` (script: `features/scripts/ui/BasicHud.gd`), `AdvancedHud.tscn` + `HudStatBar.tscn` + `HudStatusEntry.tscn` (see `gd-ui-advanced-hud`), and `LoadingScreen.tscn` (script: `features/scripts/ui/LoadingScreen.gd`).
 > - `UiTheme.tres` (`scenes/ui_core/`, project theme via `gui/theme/custom`): One Theme for all UI 2D art (fonts, 9-slice button/panel/slider textures, icons) with variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`. See skill `gd-core-ui-theme`.
 >
@@ -23,7 +23,7 @@
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
-- *(Planned)* **`gd-world-pickup`** (`Pickup.gd`): Area2D collectible (coins, keys, health, ammo) that emits `SignalBus.item_collected` and optional score, with optional magnet pull toward the player.
+- **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
 - *(Planned)* **`gd-world-spawner`** (`Spawner.gd`): Timed or wave-based spawning of scenes at markers or areas, for arena, survivors-like, and tower defense games.
 
 ## Camera (`features/scripts/camera/`)

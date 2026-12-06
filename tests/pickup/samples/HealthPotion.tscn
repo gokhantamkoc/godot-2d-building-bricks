@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/world/Pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://tests/ui_art/samples/tilemap_packed.png" id="2_sheet"]
+[ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="3_sound"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/impactMining_000.ogg" id="4_collect"]
+
+[sub_resource type="AtlasTexture" id="art"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 12.0
+
+[node name="HealthPotion" type="Area2D"]
+script = ExtResource("1_pickup")
+item_id = &"health_potion"
+heal_amount = 25.0
+respawn_time = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = SubResource("art")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="SoundComponent" type="Node" parent="."]
+script = ExtResource("3_sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"collect": ExtResource("4_collect")
+})
+realistic_distance = false

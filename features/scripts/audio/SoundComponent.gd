@@ -221,7 +221,8 @@ func _on_player_entered_tree() -> void:
 	_playback = player.get_stream_playback()
 
 func _connect_sibling_signals() -> void:
-	for sibling in get_parent().get_children():
+	# Siblings (components next to it) and the parent itself (a scripted entity such as a Pickup).
+	for sibling in [get_parent()] + get_parent().get_children():
 		if sibling == self:
 			continue
 		if sibling.has_signal("state_changed"):
