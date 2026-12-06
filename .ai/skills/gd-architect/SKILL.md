@@ -31,7 +31,7 @@ When generating a playable character, always build this exact Godot node hierarc
 ## 3. World & UI Rules
 - Use native Godot 4 nodes (`TileMapLayer`, `Node2D`, `Marker2D`, `Camera2D`, `Area2D`).
 - Leave `TileSet` resources on `TileMapLayer` nodes empty (`tile_set = null`) and `CollisionShape2D` shapes empty (`shape = null`) so the developer can assign custom art and shapes in the editor.
-- Always instance `PauseOverlay.tscn`, `GameOverOverlay.tscn`, and `BasicHud.tscn` (from `res://scenes/ui_core/`) inside a `CanvasLayer` named `UILayer` in `Main.tscn`.
+- Always instance `PauseOverlay.tscn`, `GameOverOverlay.tscn`, and `BasicHud.tscn` (from `res://scenes/ui_core/`) inside a `CanvasLayer` named `UILayer` in `Main.tscn`. When the game shows player health, mana/energy, or buffs/debuffs, instance `AdvancedHud.tscn` instead of `BasicHud.tscn` and lay out its bars (read `.ai/skills/gd-ui-advanced-hud/SKILL.md`).
 - UI styling goes through the project theme `scenes/ui_core/UiTheme.tres` (read `.ai/skills/gd-core-ui-theme/SKILL.md`); new UI scenes use its type variations and leave its texture and font slots empty. Buttons, toggles, dropdowns, sliders and frames in new UI scenes use the `Art*` controls (`.ai/skills/gd-ui-art-controls/SKILL.md`) and get a `UiFeel` node with the shared `UiFeelProfile.tres` (`.ai/skills/gd-ui-feel/SKILL.md`). Keep `gd-ui-art-controls` and `gd-ui-feel` (and their scripts) during cleanup: `ui_core` depends on them.
 - Emit global events (`SignalBus.game_over`, `SignalBus.score_changed`, `SignalBus.level_completed`) rather than coupling gameplay scripts directly to UI scenes.
 - Scene changes go through `SceneLoader.change_scene(path, extra_resources)` (loading screen with tips; read `.ai/skills/gd-core-scene-loader/SKILL.md`). Never call `get_tree().change_scene_to_file()`. Put game-specific loading tips in `scenes/ui_core/LoadingScreen.tscn` (`tips`) and list its empty `backgrounds` in `ACTIVE_FEATURES.md`.
@@ -52,7 +52,7 @@ When generating a playable character, always build this exact Godot node hierarc
 
   That is the master template and must never be pruned. If a clone still carries the template name, stop and ask the developer to rename the project (`config/name`) before cleaning up.
 - In a cloned game project, delete the unused brick scripts (each `.gd` together with its `.gd.uid`) inside the mechanic folders of `features/scripts/` (`movement/`, `world/`, `audio/`, `rpg/`, `combat/`, `vfx/`, ...) that were **not** selected from `.ai/CATALOG.md`, then delete any mechanic folder left empty.
-- **Never delete** `features/scripts/core/`, `features/scripts/ui/BasicHud.gd`, `LoadingScreen.gd`, `UiArt.gd`, the `Art*.gd` controls, `UiFeel.gd` or `UiFeelProfile.gd`; they back the autoloads and `scenes/ui_core/`.
+- **Never delete** `features/scripts/core/`, `features/scripts/ui/BasicHud.gd`, `AdvancedHud.gd`, `HudStatBar.gd`, `HudStatusRow.gd`, `HudStatusEntry.gd`, `LoadingScreen.gd`, `UiArt.gd`, the `Art*.gd` controls, `UiFeel.gd` or `UiFeelProfile.gd`; they back the autoloads and `scenes/ui_core/`.
 - Delete the `tests/` folder (test scenes and their sample assets are template-only; they would bloat the export).
 - Delete unused skill folders inside `.ai/skills/` (keep `gd-architect`, every `gd-core-*` skill, and the active game's skills) and remove their entries from `.ai/CATALOG.md`, so the cloned repository contains zero dead code or unused mechanics.
 

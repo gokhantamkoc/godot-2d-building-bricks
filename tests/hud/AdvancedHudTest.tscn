@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/hud/AdvancedHudTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="2_health"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatPoolComponent.gd" id="3_pool"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/AdvancedHud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/HudStatBar.tscn" id="5_bar"]
+[ext_resource type="Script" path="res://features/scripts/ui/HudStatusRow.gd" id="6_row"]
+
+[node name="AdvancedHudTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(420, 380)
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("2_health")
+invulnerability_time = 0.0
+death_action = 0
+stop_state_drivers_on_death = false
+
+[node name="Mana" type="Node" parent="Player/Components"]
+script = ExtResource("3_pool")
+regen_per_second = 8.0
+
+[node name="Energy" type="Node" parent="Player/Components"]
+script = ExtResource("3_pool")
+stat = &"energy"
+max_value = 60.0
+regen_per_second = 25.0
+regen_delay = 0.5
+
+[node name="Enemy" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(760, 380)
+
+[node name="Components" type="Node" parent="Enemy"]
+
+[node name="HealthComponent" type="Node" parent="Enemy/Components"]
+script = ExtResource("2_health")
+max_health = 80.0
+invulnerability_time = 0.0
+death_action = 2
+free_delay = 1.0
+
+[node name="HealthBar" parent="Enemy" node_paths=PackedStringArray("source") instance=ExtResource("5_bar")]
+custom_minimum_size = Vector2(64, 8)
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 32.0
+offset_bottom = -36.0
+source = NodePath("../Components/HealthComponent")
+value_format = 0
+warning_threshold = 0.3
+reveal_on_change = true
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="AdvancedHud" parent="UILayer" instance=ExtResource("4_hud")]
+
+[node name="ManaBar" parent="UILayer/AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("5_bar")]
+custom_minimum_size = Vector2(240, 22)
+layout_mode = 2
+stat = &"mana"
+warning_threshold = 0.0
+
+[node name="EnergyBar" parent="UILayer/AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("5_bar")]
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+stat = &"energy"
+value_format = 3
+show_trail = false
+warning_threshold = 0.2
+
+[node name="LabelRow" type="HBoxContainer" parent="UILayer/AdvancedHud/MarginContainer/VBox"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_row")
+display_mode = 0
+
+[node name="IconRow" type="HBoxContainer" parent="UILayer/AdvancedHud/MarginContainer/VBox"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_row")
+display_mode = 2
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 560.0
+offset_right = 1128.0
+offset_bottom = 610.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 612.0
+offset_right = 1128.0
+offset_bottom = 635.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[editable path="UILayer/AdvancedHud"]
