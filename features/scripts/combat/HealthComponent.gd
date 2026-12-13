@@ -1,8 +1,9 @@
 class_name HealthComponent
 extends Node
-## Hit points, invulnerability frames, knockback and death for any CharacterBody2D (player, enemy, NPC).
+## Hit points, knockback and death for any CharacterBody2D (player, enemy, NPC).
 ## Lives under `<Body>/Components` (or directly under the body). A `Hurtbox` on the body forwards hits here.
 ## The player is recognised by its group (`player_group`): only then are the SignalBus player events emitted.
+## Every hit counts. Invulnerability is a buff: add a StatusEffectsComponent (gd-rpg-status-effects).
 
 signal health_changed(current: float, max_value: float)
 signal damaged(amount: float, source: Node)
@@ -20,8 +21,6 @@ enum DeathAction { NOTHING, DISABLE_COLLISIONS, FREE }
 		if is_node_ready():
 			current_health = minf(current_health, max_health)
 			_emit_health()
-## Seconds of invulnerability after taking damage. Contact hitboxes re-hit once it ends.
-@export var invulnerability_time: float = 0.5
 ## Bodies in this group emit SignalBus.player_health_changed and SignalBus.player_died.
 @export var player_group: StringName = &"player"
 
@@ -52,9 +51,11 @@ enum DeathAction { NOTHING, DISABLE_COLLISIONS, FREE }
 var current_health: float
 var is_dead: bool = false
 var is_player: bool = false
+## No damage while true. Set by the StatusEffectsComponent on the same body; give the actor a buff
+## instead of writing it.
+var invulnerable: bool = false
 
 var _body: CharacterBody2D
-var _invulnerable_timer: float = 0.0
 var _knockback: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
@@ -67,8 +68,6 @@ func _ready() -> void:
 	_emit_health.call_deferred()  # after the HUD's _ready
 
 func _physics_process(delta: float) -> void:
-	if _invulnerable_timer > 0.0:
-		_invulnerable_timer -= delta
 	if _knockback != Vector2.ZERO:
 		_apply_knockback(delta)
 	# With the state drivers left running, the mover still applies its own gravity.
@@ -78,10 +77,9 @@ func _physics_process(delta: float) -> void:
 ## Applies damage unless dead or invulnerable. Returns true if it was applied.
 ## `knockback` is a velocity in px/s (direction * force); resistance scales it.
 func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, source: Node = null) -> bool:
-	if is_dead or amount <= 0.0 or is_invulnerable():
+	if is_dead or amount <= 0.0 or invulnerable:
 		return false
 	current_health = maxf(current_health - amount, 0.0)
-	_invulnerable_timer = invulnerability_time
 	_knockback += knockback * (1.0 - knockback_resistance)
 	damaged.emit(amount, source)
 	_emit_health()
@@ -116,19 +114,11 @@ func kill() -> void:
 	_emit_health()
 	_die()
 
-func is_invulnerable() -> bool:
-	return _invulnerable_timer > 0.0
-
-## Makes the body invulnerable for `seconds` (e.g. after respawn or during a dodge).
-func set_invulnerable(seconds: float) -> void:
-	_invulnerable_timer = maxf(_invulnerable_timer, seconds)
-
 func get_health_ratio() -> float:
 	return current_health / max_health
 
 func _die() -> void:
 	is_dead = true
-	_invulnerable_timer = 0.0
 	if stop_state_drivers_on_death:
 		for sibling in get_parent().get_children():
 			if sibling != self and sibling.has_signal("state_changed"):

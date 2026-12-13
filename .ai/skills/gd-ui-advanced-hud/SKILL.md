@@ -49,7 +49,7 @@ Art slots (child nodes of the bar scene): `ArtTrail.texture_under` (background/f
 - `player_health_changed(current, max)` -> bars and icon bars with `stat = &"health"`.
 - `player_stat_changed(stat, current, max)` -> bars with that `stat`.
 - `status_applied(status_id, display_name, icon, duration, stacks, is_debuff)`: adds a status to every row, or refreshes its timer and stacks when the id is already shown. Example: `SignalBus.status_applied.emit(&"poison", "Poison", poison_icon, 6.0, 2, true)`.
-- `status_removed(status_id)`: removes it from every row.
+- `status_removed(status_id)`: removes it from every row. Both come from the player's `StatusEffectsComponent` (`gd-rpg-status-effects`); game code can also emit them itself.
 - Plus BasicHud's `score_changed`, `level_completed`, `game_started`.
 
 ## Blueprint

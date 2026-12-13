@@ -5,7 +5,8 @@ extends Node2D
 ## Run this scene (F6). Press Enter / Space / gamepad A, wait for the countdown, then dodge.
 ## How it is wired (open the scene tree to see it):
 ##   Player/Components/LaneMover   3 lanes 120 px apart, Hurtbox listed in airborne_disabled_areas
-##   Player/Components/HealthComponent  3 hp, 1 s invulnerability (one heart per hit)
+##   Player/Components/HealthComponent  3 hp (one heart per hit)
+##   Player/Components/StatusEffectsComponent  1 s protection after each hit
 ##   RockSpawner / CoinSpawner     one Marker2D per lane above the screen; spawned scenes scroll
 ##                                 down by themselves (samples/Scroll.gd = the world scroll)
 ##   UILayer/CountdownOverlay      wait_for_start, then 3-2-1-GO (the tree is paused until GO)

@@ -5,6 +5,7 @@ extends Node2D
 ## How it is wired (open the scene tree to see it):
 ##   Player (CharacterBody2D, group "player")
 ##     Components/TopDownMover, Components/HealthComponent (hit shake + hitstop), Components/SoundComponent
+##     Components/StatusEffectsComponent: 0.8 s protection after each hit (enemies have none)
 ##     Hurtbox   layer 3, forwards hits to the HealthComponent
 ##     Sword     Hitbox, target_groups ["enemy"], inactive; J opens a 0.15 s attack window (activate_for)
 ##   Dummy / Brute / Tank (CharacterBody2D, group "enemy"): HealthComponent (death: FREE) + Hurtbox
@@ -60,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 	var flags := ""
 	if _player_health.is_dead:
 		flags = "   DEAD (mover disabled, collisions off)"
-	elif _player_health.is_invulnerable():
+	elif _player_health.invulnerable:
 		flags = "   invulnerable"
 	_status.text = "%s%s    sword %s" % [_player_hp_text, flags, "ACTIVE" if _sword.active else "off"]
 
@@ -128,7 +129,7 @@ func _shape_color(shape_node: CollisionShape2D) -> Color:
 		var health := parent.get_node_or_null(^"Components/HealthComponent") as HealthComponent
 		if health and health.is_dead:
 			return COLOR_DEAD
-		if health and health.is_invulnerable() and int(Time.get_ticks_msec() / 60.0) % 2 == 0:
+		if health and health.invulnerable and int(Time.get_ticks_msec() / 60.0) % 2 == 0:
 			return COLOR_FLASH
 		return COLOR_PLAYER if parent.is_in_group(&"player") else COLOR_ENEMY
 	return Color.TRANSPARENT  # Hurtbox shapes overlap the body; not drawn

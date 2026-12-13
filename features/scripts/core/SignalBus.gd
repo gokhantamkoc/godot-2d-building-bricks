@@ -17,7 +17,7 @@ signal inventory_changed(item_id: StringName, count: int) # emitter: GameState i
 signal player_health_changed(current_hp: float, max_hp: float) # emitter: HealthComponent on the body in group "player" (gd-combat-health)
 signal player_died # emitter: HealthComponent (player); GameState listens (-> game_over)
 signal player_stat_changed(stat: StringName, current: float, max_value: float) # emitter: StatPoolComponent on the player (gd-rpg-stat-pool): &"mana", &"energy", ...; AdvancedHud listens
-signal status_applied(status_id: StringName, display_name: String, icon: Texture2D, duration: float, stacks: int, is_debuff: bool) # player buff/debuff; duration 0 = until removed; re-applying the same id refreshes it. AdvancedHud listens
+signal status_applied(status_id: StringName, display_name: String, icon: Texture2D, duration: float, stacks: int, is_debuff: bool) # emitter: StatusEffectsComponent on the player (gd-rpg-status-effects); duration 0 = until removed; re-applying the same id refreshes it. AdvancedHud listens
 signal status_removed(status_id: StringName) # AdvancedHud listens (timed statuses also expire on their own in the HUD)
 signal xp_changed(current_xp: int, required_xp: int) # emitter: planned ProgressionComponent (gd-rpg-progression)
 signal leveled_up(new_level: int) # emitter: planned ProgressionComponent

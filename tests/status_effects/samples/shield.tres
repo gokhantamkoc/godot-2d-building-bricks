@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3]
+
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffect.gd" id="1_effect"]
+[ext_resource type="Texture2D" path="res://tests/hud/samples/icon_buff.tres" id="2_icon"]
+
+[resource]
+script = ExtResource("1_effect")
+id = &"shield"
+display_name = "Shield"
+icon = ExtResource("2_icon")
+duration = 5.0
+max_stacks = 3
+invulnerability = 1
