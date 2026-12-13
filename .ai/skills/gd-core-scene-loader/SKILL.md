@@ -6,7 +6,7 @@ description: Reference for the pre-installed SceneLoader autoload and LoadingScr
 # Scene Loader & Loading Screen (Pre-installed — Do Not Recreate)
 
 ## Rule
-Every scene change goes through `SceneLoader.change_scene(path)`. Never call `get_tree().change_scene_to_file()` from gameplay or UI. Exception: restarting the same scene (`SignalBus.restart_requested`, an instant reload).
+Every scene change goes through `SceneLoader.change_scene(path)`. Never call `get_tree().change_scene_to_file()` from gameplay or UI. Exception: restarting the same scene (`SignalBus.restart_requested`) and loading a save of the running level (`SaveManager.load_game`), both an instant reload. `SaveManager` remembers the level being left on `loading_started` (`gd-core-save`).
 
 ## SceneLoader (Autoload, `features/scripts/core/SceneLoader.gd`)
 - `change_scene(scene_path, extra_resources := [])`

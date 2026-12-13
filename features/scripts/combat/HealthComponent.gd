@@ -117,6 +117,17 @@ func kill() -> void:
 func get_health_ratio() -> float:
 	return current_health / max_health
 
+## A dead actor does not come back when a save is loaded (Saveable).
+func is_gone() -> bool:
+	return is_dead
+
+func save_state() -> Dictionary:
+	return {"health": current_health, "max_health": max_health}
+
+func load_state(data: Dictionary) -> void:
+	current_health = data.get("health", current_health)
+	max_health = data.get("max_health", max_health)  # emits the signals
+
 func _die() -> void:
 	is_dead = true
 	if stop_state_drivers_on_death:

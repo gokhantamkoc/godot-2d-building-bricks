@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
 [ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
-[node name="PauseOverlay" type="Control" unique_id=190337509 node_paths=PackedStringArray("resume_button", "restart_button", "settings_button", "main_menu_button", "settings_panel", "menu_column")]
+[node name="PauseOverlay" type="Control" unique_id=190337509 node_paths=PackedStringArray("resume_button", "restart_button", "save_button", "settings_button", "main_menu_button", "settings_panel", "menu_column")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +17,7 @@ grow_vertical = 2
 script = ExtResource("1_d4kn7")
 resume_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/ResumeButton")
 restart_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/RestartButton")
+save_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SaveButton")
 settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButton")
 main_menu_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/MainMenuButton")
 settings_panel = NodePath("SettingsPanel")
@@ -57,6 +58,11 @@ layout_mode = 2
 
 [node name="RestartButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=955193164]
 script = ExtResource("art_button")
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+script = ExtResource("art_button")
+visible = false
 layout_mode = 2
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1906456043]

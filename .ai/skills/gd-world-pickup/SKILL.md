@@ -59,6 +59,7 @@ description: Area2D collectibles (coins, keys, potions, mana orbs, ammo, loot dr
 - `collect(collector)` (e.g. a chest handing out its contents), `launch(from_global, direction := Vector2.ZERO)`, `is_collectable`.
 - `static spawn_drop(scene, at_global, parent, count := 1) -> Array[Pickup]`.
 - Item tally in `GameState`: `add_item(id, amount)`, `get_item_count(id)`, `has_item(id, amount := 1)`, `spend_item(id, amount := 1) -> bool`, `items`; reset by restart (`game_started`).
+- `is_gone()` (collected): called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `collected(collector, item_id, amount)`: connect custom pickup actions here.

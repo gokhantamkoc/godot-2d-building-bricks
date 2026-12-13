@@ -61,6 +61,24 @@ func spend_item(item_id: StringName, amount: int = 1) -> bool:
 	SignalBus.inventory_changed.emit(item_id, items[item_id])
 	return true
 
+## The run's progress, for SaveManager.
+func save_state() -> Dictionary:
+	var tally := {}
+	for item_id: StringName in items:
+		tally[str(item_id)] = items[item_id]
+	return {"score": current_score, "level": current_level, "items": tally}
+
+## Continues a saved run. The level is loaded afterwards, so its HUD reads these values in _ready.
+func load_state(data: Dictionary) -> void:
+	current_score = data.get("score", 0)
+	current_level = data.get("level", 1)
+	items.clear()
+	var tally: Dictionary = data.get("items", {})
+	for item_id: String in tally:
+		items[StringName(item_id)] = tally[item_id]
+	is_game_active = true
+	get_tree().paused = false
+
 func _on_game_started() -> void:
 	current_score = 0
 	current_level = 1

@@ -40,6 +40,7 @@ description: Hit points, knockback, and configurable death for any CharacterBody
 - `take_damage(amount, knockback := Vector2.ZERO, source: Node = null) -> bool`: `knockback` is a velocity (direction * px/s).
 - `heal(amount) -> float` (amount actually healed), `kill()` (ignores invulnerability). Respawn or dodge protection: apply a buff (`gd-rpg-status-effects`).
 - Read: `current_health`, `max_health`, `is_dead`, `is_player`, `invulnerable` (set by `StatusEffectsComponent`), `get_health_ratio()` (0..1, for bars).
+- `save_state()` / `load_state(data)` / `is_gone()` (a dead actor): called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `health_changed(current, max_value)`: on start (deferred, after the HUD is ready), damage, heal, and `max_health` change.

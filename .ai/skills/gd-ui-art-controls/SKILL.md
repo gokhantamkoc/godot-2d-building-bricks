@@ -25,7 +25,7 @@ Standard Godot controls with **TextureButton-style art slots per state**. They k
 - Motion and UI sounds are not in these controls: add a `UiFeel` node to the menu (skill `gd-ui-feel`).
 
 ## Where they are used
-Every control in `scenes/ui_core/` uses them, with empty slots: `MainMenu`, `PauseOverlay`, `GameOverOverlay` (buttons + `MenuPanel` frame), `SettingsPanel` (sliders, toggles, dropdowns, Close button, frame). `LoadingScreen` has an `ArtProgressBar` (`TextureProgressBar`) that replaces the plain bar once its `texture_progress` is set (skill `gd-core-scene-loader`).
+Every control in `scenes/ui_core/` uses them, with empty slots: `MainMenu`, `PauseOverlay`, `GameOverOverlay` (buttons + `MenuPanel` frame), `SettingsPanel` (sliders, toggles, dropdowns, Close button, frame), `SaveSlotPanel` / `SaveSlotEntry` (buttons, frame). `LoadingScreen` has an `ArtProgressBar` (`TextureProgressBar`) that replaces the plain bar once its `texture_progress` is set (skill `gd-core-scene-loader`).
 
 ## Theme or Art control?
 - **Theme** (`UiTheme.tres`): the shared look of every control of a type: fonts, default button and panel art. Fill it once.

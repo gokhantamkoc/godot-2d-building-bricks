@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/save/SaveTest.gd" id="test"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/core/Saveable.gd" id="saveable"]
+[ext_resource type="Script" path="res://features/scripts/world/Checkpoint.gd" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://tests/save/samples/SavePlayer.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://tests/save/samples/SaveTestUi.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://tests/pickup/samples/Coin.tscn" id="coin"]
+
+[sub_resource type="CircleShape2D" id="circle"]
+radius = 20.0
+
+[node name="SaveTestLevel2" type="Node2D"]
+script = ExtResource("test")
+other_level_path = "res://tests/save/SaveTest.tscn"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Portal" type="Area2D" parent="."]
+position = Vector2(80, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal"]
+shape = SubResource("circle")
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(500, 220)
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint"]
+shape = SubResource("circle")
+
+[node name="Saveable" type="Node" parent="Checkpoint"]
+script = ExtResource("saveable")
+
+[node name="Coin1" parent="." instance=ExtResource("coin")]
+position = Vector2(400, 420)
+
+[node name="Saveable" type="Node" parent="Coin1"]
+script = ExtResource("saveable")
+
+[node name="Coin2" parent="." instance=ExtResource("coin")]
+position = Vector2(480, 420)
+
+[node name="Saveable" type="Node" parent="Coin2"]
+script = ExtResource("saveable")
+
+[node name="Coin3" parent="." instance=ExtResource("coin")]
+position = Vector2(560, 420)
+
+[node name="Saveable" type="Node" parent="Coin3"]
+script = ExtResource("saveable")
+
+[node name="Guard1" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(760, 260)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Guard1"]
+shape = SubResource("circle")
+
+[node name="Components" type="Node" parent="Guard1"]
+
+[node name="HealthComponent" type="Node" parent="Guard1/Components"]
+script = ExtResource("health")
+
+[node name="Saveable" type="Node" parent="Guard1/Components"]
+script = ExtResource("saveable")
+
+[node name="Guard2" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(860, 380)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Guard2"]
+shape = SubResource("circle")
+
+[node name="Components" type="Node" parent="Guard2"]
+
+[node name="HealthComponent" type="Node" parent="Guard2/Components"]
+script = ExtResource("health")
+
+[node name="Saveable" type="Node" parent="Guard2/Components"]
+script = ExtResource("saveable")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(180, 320)
+
+[node name="UILayer" parent="." instance=ExtResource("ui")]

@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/save/SaveTest.gd" id="test"]
+[ext_resource type="Script" path="res://tests/save/samples/TestDoor.gd" id="door"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/core/Saveable.gd" id="saveable"]
+[ext_resource type="Script" path="res://features/scripts/core/TimedAutosave.gd" id="timed"]
+[ext_resource type="Script" path="res://features/scripts/core/LevelAutosave.gd" id="level_autosave"]
+[ext_resource type="Script" path="res://features/scripts/world/Checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://features/scripts/world/Spawner.gd" id="spawner"]
+[ext_resource type="PackedScene" path="res://tests/save/samples/SavePlayer.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://tests/save/samples/Slime.tscn" id="slime"]
+[ext_resource type="PackedScene" path="res://tests/save/samples/SaveTestUi.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://tests/pickup/samples/Coin.tscn" id="coin"]
+
+[sub_resource type="CircleShape2D" id="circle"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="door_shape"]
+size = Vector2(20, 100)
+
+[node name="SaveTest" type="Node2D"]
+script = ExtResource("test")
+other_level_path = "res://tests/save/SaveTestLevel2.tscn"
+portal_completes_level = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Portal" type="Area2D" parent="."]
+position = Vector2(1080, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal"]
+shape = SubResource("circle")
+
+[node name="TimedAutosave" type="Node" parent="."]
+script = ExtResource("timed")
+interval_minutes = 0.5
+
+[node name="LevelAutosave" type="Node" parent="."]
+script = ExtResource("level_autosave")
+
+[node name="Checkpoint1" type="Area2D" parent="."]
+position = Vector2(330, 220)
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1"]
+shape = SubResource("circle")
+
+[node name="Saveable" type="Node" parent="Checkpoint1"]
+script = ExtResource("saveable")
+
+[node name="Checkpoint2" type="Area2D" parent="."]
+position = Vector2(800, 220)
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint2"]
+shape = SubResource("circle")
+
+[node name="Saveable" type="Node" parent="Checkpoint2"]
+script = ExtResource("saveable")
+
+[node name="Coin1" parent="." instance=ExtResource("coin")]
+position = Vector2(300, 420)
+
+[node name="Saveable" type="Node" parent="Coin1"]
+script = ExtResource("saveable")
+
+[node name="Coin2" parent="." instance=ExtResource("coin")]
+position = Vector2(350, 420)
+
+[node name="Saveable" type="Node" parent="Coin2"]
+script = ExtResource("saveable")
+
+[node name="Coin3" parent="." instance=ExtResource("coin")]
+position = Vector2(400, 420)
+
+[node name="Saveable" type="Node" parent="Coin3"]
+script = ExtResource("saveable")
+
+[node name="Coin4" parent="." instance=ExtResource("coin")]
+position = Vector2(450, 420)
+
+[node name="Saveable" type="Node" parent="Coin4"]
+script = ExtResource("saveable")
+
+[node name="Coin5" parent="." instance=ExtResource("coin")]
+position = Vector2(500, 420)
+
+[node name="Saveable" type="Node" parent="Coin5"]
+script = ExtResource("saveable")
+
+[node name="Guard" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(620, 260)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Guard"]
+shape = SubResource("circle")
+
+[node name="Components" type="Node" parent="Guard"]
+
+[node name="HealthComponent" type="Node" parent="Guard/Components"]
+script = ExtResource("health")
+
+[node name="Saveable" type="Node" parent="Guard/Components"]
+script = ExtResource("saveable")
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(950, 320)
+script = ExtResource("door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("door_shape")
+
+[node name="Saveable" type="Node" parent="Door"]
+script = ExtResource("saveable")
+save_position = false
+properties = PackedStringArray("is_open")
+
+[node name="Spawner" type="Node2D" parent="."]
+script = ExtResource("spawner")
+scenes = Array[PackedScene]([ExtResource("slime")])
+interval_min = 2.0
+interval_max = 3.0
+max_alive = 3
+avoid_same_point = true
+
+[node name="Point1" type="Marker2D" parent="Spawner"]
+position = Vector2(640, 460)
+
+[node name="Point2" type="Marker2D" parent="Spawner"]
+position = Vector2(720, 420)
+
+[node name="Point3" type="Marker2D" parent="Spawner"]
+position = Vector2(800, 470)
+
+[node name="Point4" type="Marker2D" parent="Spawner"]
+position = Vector2(880, 430)
+
+[node name="Saveable" type="Node" parent="Spawner"]
+script = ExtResource("saveable")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(180, 320)
+
+[node name="UILayer" parent="." instance=ExtResource("ui")]

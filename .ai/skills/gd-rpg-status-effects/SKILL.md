@@ -48,6 +48,7 @@ description: Timed or permanent buffs and debuffs (StatusEffect resources) for a
 - `static find_on(body) -> StatusEffectsComponent`.
 - `apply(effect, duration := -1)`: `duration` overrides the effect's own (0 = permanent). `remove(id)`, `clear()`.
 - `has_effect(id)`, `get_time_left(id)` (0 = permanent or not active), `get_stacks(id)`, `is_invulnerable()`.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `effect_applied(effect, stacks)` (also on refresh), `effect_removed(effect)`.

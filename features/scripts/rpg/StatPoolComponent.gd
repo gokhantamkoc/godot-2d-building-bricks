@@ -69,6 +69,13 @@ func restore(amount: float) -> float:
 func get_ratio() -> float:
 	return current / max_value
 
+func save_state() -> Dictionary:
+	return {"current": current, "max_value": max_value}
+
+func load_state(data: Dictionary) -> void:
+	current = data.get("current", current)
+	max_value = data.get("max_value", max_value)  # emits the signals
+
 func _emit() -> void:
 	value_changed.emit(stat, current, max_value)
 	if is_player:

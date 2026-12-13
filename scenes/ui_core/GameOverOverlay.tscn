@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
 [ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
-[node name="GameOverOverlay" type="Control" unique_id=773342599 node_paths=PackedStringArray("final_score_label", "high_score_label", "retry_button", "main_menu_button")]
+[node name="GameOverOverlay" type="Control" unique_id=773342599 node_paths=PackedStringArray("final_score_label", "high_score_label", "load_save_button", "retry_button", "main_menu_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_vwyxf")
 final_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/FinalScoreLabel")
 high_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/HighScoreLabel")
+load_save_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/LoadSaveButton")
 retry_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/RetryButton")
 main_menu_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/MainMenuButton")
 
@@ -53,6 +54,11 @@ text = "Game Over"
 layout_mode = 2
 
 [node name="HighScoreLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=1209801712]
+layout_mode = 2
+
+[node name="LoadSaveButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+script = ExtResource("art_button")
+visible = false
 layout_mode = 2
 
 [node name="RetryButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=815193865]

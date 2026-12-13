@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui_core/AdvancedHud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/HudStatBar.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/PauseOverlay.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/GameOverOverlay.tscn" id="game_over"]
+
+[node name="UILayer" type="CanvasLayer"]
+
+[node name="AdvancedHud" parent="." instance=ExtResource("hud")]
+
+[node name="ManaBar" parent="AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("bar")]
+custom_minimum_size = Vector2(240, 22)
+layout_mode = 2
+stat = &"mana"
+warning_threshold = 0.0
+
+[node name="Help" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 530.0
+offset_right = 1128.0
+offset_bottom = 606.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 612.0
+offset_right = 1128.0
+offset_bottom = 636.0
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="PauseOverlay" parent="." instance=ExtResource("pause")]
+visible = false
+show_save_button = true
+main_menu_scene_path = "res://tests/save/SaveTestMenu.tscn"
+
+[node name="GameOverOverlay" parent="." instance=ExtResource("game_over")]
+visible = false
+after_death = 1
+main_menu_scene_path = "res://tests/save/SaveTestMenu.tscn"
+
+[editable path="AdvancedHud"]

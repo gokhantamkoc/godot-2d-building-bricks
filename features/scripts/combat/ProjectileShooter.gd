@@ -183,6 +183,13 @@ func reload() -> bool:
 	action_triggered.emit(&"reload_start")
 	return true
 
+func save_state() -> Dictionary:
+	return {"rounds": rounds}
+
+func load_state(data: Dictionary) -> void:
+	rounds = clampi(data.get("rounds", rounds), 0, magazine_size)
+	_emit_ammo()
+
 func _can_act() -> bool:
 	return enabled and not (_health and _health.is_dead)
 

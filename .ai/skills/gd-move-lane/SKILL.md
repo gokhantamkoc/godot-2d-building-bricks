@@ -37,6 +37,7 @@ description: Lane movement (LaneMover) for lane runners and lane dodgers - one l
 ## Code API
 - `set_lane(lane, instant := false)`, `jump() -> bool`, `get_lane_offset(lane) -> Vector2` (where lane `lane` is, relative to the start lane; line spawned things up with it).
 - Read: `current_lane` (lane it is on or sliding to), `is_airborne`.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `state_changed(new_state)`: `ground_state` (`&"run"`), `&"jump"` (Player.gd plays the animations of the same name).

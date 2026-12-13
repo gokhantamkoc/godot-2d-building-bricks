@@ -32,5 +32,9 @@ signal sfx_requested(sfx_name: StringName) # AudioManager
 signal loading_started(scene_path: String)
 signal loading_finished(scene_path: String)
 
+# --- SAVING (Emitted by SaveManager; show a "Saved" note or play a sound here) ---
+signal game_saved(slot: int)
+signal game_loaded(slot: int) # the saved level is ready and restored
+
 # --- AUDIO MOOD (Emitted by AudioManager.set_tension; MusicManager fades music layers with it) ---
 signal tension_changed(amount: float, duration: float)

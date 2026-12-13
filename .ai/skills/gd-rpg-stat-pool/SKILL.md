@@ -28,6 +28,7 @@ description: Generic spendable, regenerating resource (mana, energy, stamina, am
 - `spend(amount) -> bool`: spends only if there is enough (all or nothing).
 - `can_spend(amount) -> bool`, `restore(amount) -> float` (amount actually added), `get_ratio()`.
 - Read: `current`, `max_value`, `is_player`.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `value_changed(stat, current, max_value)`: on start (deferred, after the HUD is ready), spend, restore, regeneration, and `max_value` change.

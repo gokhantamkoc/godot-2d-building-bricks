@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/ui/SaveSlotPanel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/SaveSlotEntry.tscn" id="2_entry"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtPanel.gd" id="art_panel"]
+[ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
+[ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
+
+[node name="SaveSlotPanel" type="Control" node_paths=PackedStringArray("title_label", "slot_list", "close_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+entry_scene = ExtResource("2_entry")
+title_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/TitleLabel")
+slot_list = NodePath("CenterContainer/MenuPanel/VBoxContainer/SlotList")
+close_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/CloseButton")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+script = ExtResource("art_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"TitleLabel"
+
+[node name="SlotList" type="VBoxContainer" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+text = "Close"
+script = ExtResource("art_button")
+
+[node name="UiFeel" type="Node" parent="."]
+script = ExtResource("ui_feel")
+profile = ExtResource("ui_feel_profile")

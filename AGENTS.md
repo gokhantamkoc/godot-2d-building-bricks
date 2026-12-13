@@ -10,10 +10,10 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 |---|---|
 | `.ai/CATALOG.md` | Index of every brick (available and planned), grouped by category. Start here. |
 | `.ai/skills/<brick-name>/SKILL.md` | Setup instructions and emitted signals for one brick. `gd-architect` is the orchestrator; `gd-core-*` skills document the pre-installed autoloads. |
-| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`. Never recreate or delete. |
+| `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`, `SaveManager`, plus the nodes that go with it (`Saveable`, `TimedAutosave`, `LevelAutosave`). Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
 | `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, `combat/`, `rpg/`, `camera/`, `ai/`. |
-| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `AdvancedHud` (+ `HudStatBar`, `HudStatusEntry`), `CountdownOverlay`, `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
+| `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `SaveSlotPanel` (+ `SaveSlotEntry`), `BasicHud`, `AdvancedHud` (+ `HudStatBar`, `HudStatusEntry`), `CountdownOverlay`, `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
 | `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |
 | `tests/integration/<combo>/` | Integration tests: scenes combining two or more bricks, showing how they wire together (e.g. `tests/integration/shatter_particle/` = `ShatterComponent` + `GenericParticles2D`). |
@@ -27,7 +27,8 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 - **Game flow is owned by `GameState`.** Score, high score, level, pause (`ui_cancel`), and restart. Restart = emit `SignalBus.restart_requested` (resets score/level, reloads scene).
 - **Audio is generic and code-controllable.** Entities get sounds through `SoundComponent` (same state/action names as animations); places get sound through `AcousticZone` / `AmbienceZone` / `MusicZone`; code manipulates any bus through `AudioManager` (`tween_bus_effect`, `set_tension`) and music through `MusicManager`. Never set bus volumes directly; the settings sliders own them.
 - **Game feel is requested, not done.** Bricks emit `SignalBus.camera_shake_requested` / `hitstop_requested`; `JuiceManager` shakes the current `Camera2D` and handles `Engine.time_scale`. Never shake a camera or set `Engine.time_scale` from gameplay code.
-- **Scene changes go through `SceneLoader.change_scene()`** (lightweight loading screen with progress and tips; frees the old scene before loading). Never call `get_tree().change_scene_to_file()` directly; only restart uses an instant reload.
+- **Scene changes go through `SceneLoader.change_scene()`** (lightweight loading screen with progress and tips; frees the old scene before loading). Never call `get_tree().change_scene_to_file()` directly; only restart and loading a save of the running level use an instant reload.
+- **Saving is attached, not coded.** An object is saved by a `Saveable` node under its `Components`; a brick with state of its own has `save_state() -> Dictionary` and `load_state(data)`. Triggers are attached too (`Checkpoint`, `TimedAutosave`, `LevelAutosave`, `PauseOverlay.show_save_button`). Never write save files from gameplay code; call `SaveManager.save_game()`.
 - **UI layer.** `Main.tscn` instances `PauseOverlay`, `GameOverOverlay`, `BasicHud` (or `AdvancedHud` for health/resource bars and status effects) under a `CanvasLayer` named `UILayer`.
 - **UI art: theme + Art controls.** The shared look lives in `scenes/ui_core/UiTheme.tres` (project theme; type variations `MenuPanel`, `TitleLabel`, `OverlayBackdrop`). Per-node art goes into the texture slots of the `Art*` controls (`ArtButton`, `ArtCheckButton`, `ArtOptionButton`, `ArtSlider`, `ArtPanel`) and `TextureProgressBar`; menu motion and UI sounds come from a `UiFeel` node with a `UiFeelProfile`. No hand-made `theme_override_*` art.
 - **Built-in nodes first.** Prefer Godot nodes (`TileMapLayer`, `Area2D`, `Camera2D`, `AnimationPlayer`, particles, `AudioStreamPlayer`) configured via `@export`s over doing everything in code. Runtime colour/effects via `ShaderMaterial` uniforms.
@@ -37,7 +38,8 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 1. Script: `features/scripts/<category>/<BrickName>.gd` (`class_name BrickName`, extends `Node`, finds its `CharacterBody2D` via parent or `Player/Components`).
 2. Skill: `.ai/skills/gd-<category>-<name>/SKILL.md` with frontmatter (`name`, `description`), setup steps, exported settings per genre, and emitted signals.
 3. Catalog: add or move the entry in `.ai/CATALOG.md` (drop the *(Planned)* tag).
-4. New global events go into `features/scripts/core/SignalBus.gd`, never into ad-hoc autoloads.
+4. If it has state that must survive a load, give it `save_state()` / `load_state()` and a row in the table of `gd-core-save`.
+5. New global events go into `features/scripts/core/SignalBus.gd`, never into ad-hoc autoloads.
 
 ## Working rules
 - **No gold plating.** Build only what was asked. If an extra feature, helper, setting, or demo seems necessary, ask first.

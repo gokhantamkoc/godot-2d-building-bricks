@@ -16,16 +16,22 @@ signal maze_generated(start_world_pos: Vector2, exit_world_pos: Vector2)
 
 var _grid: Array[Array] = []
 var _rng := RandomNumberGenerator.new()
+var _used_seed: int = 0
+var _loaded_seed: int = 0  # from a save: the next maze is built with it
 
 func _ready() -> void:
 	# Defer generation one frame so Main.tscn signals are connected first
 	call_deferred("generate_maze")
 
 func generate_maze() -> void:
-	if seed_value != 0:
+	if _loaded_seed != 0:
+		_rng.seed = _loaded_seed
+		_loaded_seed = 0
+	elif seed_value != 0:
 		_rng.seed = seed_value
 	else:
 		_rng.randomize()
+	_used_seed = _rng.seed
 
 	# Force odd dimensions so outer borders are always solid walls
 	var w := maze_width if maze_width % 2 == 1 else maze_width + 1
@@ -42,6 +48,16 @@ func generate_maze() -> void:
 		_cell_to_world(start_cell),
 		_cell_to_world(exit_cell)
 	)
+
+## The same maze again: load_state() takes effect with the next generate_maze(), and a Saveable loads
+## it before the first one.
+func save_state() -> Dictionary:
+	return {"seed": _used_seed, "width": maze_width, "height": maze_height}
+
+func load_state(data: Dictionary) -> void:
+	_loaded_seed = data.get("seed", 0)
+	maze_width = data.get("width", maze_width)
+	maze_height = data.get("height", maze_height)
 
 func _init_solid_grid(w: int, h: int) -> void:
 	_grid.clear()

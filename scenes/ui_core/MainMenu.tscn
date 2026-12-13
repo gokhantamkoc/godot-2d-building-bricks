@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cfkeak1craocb" path="res://scenes/ui_core/MainMenu.gd" id="1_0i1am"]
 [ext_resource type="PackedScene" uid="uid://cw447ck3tdxwo" path="res://scenes/ui_core/SettingsPanel.tscn" id="1_g3hnn"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/SaveSlotPanel.tscn" id="save_slot_panel"]
 [ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
 [ext_resource type="Script" path="res://features/scripts/ui/ArtPanel.gd" id="art_panel"]
 [ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
 [ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
 
-[node name="MainMenu" type="Control" unique_id=1551563909 node_paths=PackedStringArray("play_button", "settings_button", "quit_button", "high_score_label", "settings_panel", "menu_column")]
+[node name="MainMenu" type="Control" unique_id=1551563909 node_paths=PackedStringArray("continue_button", "play_button", "load_button", "settings_button", "quit_button", "high_score_label", "settings_panel", "save_slot_panel", "menu_column")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,11 +16,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0i1am")
+continue_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/ContinueButton")
 play_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/PlayButton")
+load_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/LoadButton")
 settings_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/SettingsButton")
 quit_button = NodePath("CenterContainer/MenuPanel/VBoxContainer/QuitButton")
 high_score_label = NodePath("CenterContainer/MenuPanel/VBoxContainer/HighScoreLabel")
 settings_panel = NodePath("SettingsPanel")
+save_slot_panel = NodePath("SaveSlotPanel")
 menu_column = NodePath("CenterContainer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1825710631]
@@ -49,7 +53,15 @@ text = "Game Title"
 layout_mode = 2
 size_flags_horizontal = 4
 
+[node name="ContinueButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+script = ExtResource("art_button")
+layout_mode = 2
+
 [node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer" unique_id=600906387]
+script = ExtResource("art_button")
+layout_mode = 2
+
+[node name="LoadButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
 script = ExtResource("art_button")
 layout_mode = 2
 
@@ -62,6 +74,10 @@ script = ExtResource("art_button")
 layout_mode = 2
 
 [node name="SettingsPanel" parent="." unique_id=1380435761 instance=ExtResource("1_g3hnn")]
+visible = false
+layout_mode = 1
+
+[node name="SaveSlotPanel" parent="." instance=ExtResource("save_slot_panel")]
 visible = false
 layout_mode = 1
 
