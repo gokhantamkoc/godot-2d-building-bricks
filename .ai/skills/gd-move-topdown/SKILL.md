@@ -15,4 +15,4 @@ description: Adds 4/8-directional or grid-snapped top-down movement to a Charact
 ## Emitted Signals (Auto-wired by `Player.gd`)
 - `state_changed(new_state: StringName)` -> Emits: `&"idle"`, `&"walk"`, `&"dash"`
 - `facing_changed(dir: Vector2)` -> Emits: `Vector2.UP`, `DOWN`, `LEFT`, `RIGHT`
-- `action_triggered(action: StringName)` -> Emits: `&"dash_start"`, `&"dash_end"`
+- `action_triggered(action: StringName)` -> Emits: `&"dash_start"`, `&"dash_end"` (also when a `StateMachine` or death pauses the mover mid-dash)

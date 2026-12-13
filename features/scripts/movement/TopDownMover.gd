@@ -35,6 +35,11 @@ func _ready() -> void:
 	_grid_target = _body.global_position
 	_set_state(&"idle")
 
+# Paused by a StateMachine or by death: the rest of the dash is lost, not continued later.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and _is_dashing:
+		_end_dash()
+
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
 
@@ -97,9 +102,12 @@ func _update_timers(delta: float) -> void:
 	if _is_dashing:
 		_dash_timer -= delta
 		if _dash_timer <= 0.0:
-			_is_dashing = false
-			_grid_target = _body.global_position.snapped(Vector2(grid_size, grid_size))
-			action_triggered.emit(&"dash_end")
+			_end_dash()
+
+func _end_dash() -> void:
+	_is_dashing = false
+	_grid_target = _body.global_position.snapped(Vector2(grid_size, grid_size))
+	action_triggered.emit(&"dash_end")
 
 func _get_input_direction() -> Vector2:
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")

@@ -34,7 +34,7 @@ description: Side-view movement (SideScrollerMover) for platformers and endless 
 | Jump | `jump_buffer_time` | `0.12` s | A jump pressed this early is done on landing. |
 | Jump | `air_jumps` | `0` | Extra jumps in the air (1 = double jump). |
 | Dash | `enable_dash` | `false` | |
-| Dash | `dash_speed`, `dash_duration`, `dash_cooldown` | `600` px/s, `0.16` s, `0.5` s | Level burst; a jump cancels it, a wall ends it. |
+| Dash | `dash_speed`, `dash_duration`, `dash_cooldown` | `600` px/s, `0.16` s, `0.5` s | Level burst; a jump cancels it, a wall ends it, and so does pausing the mover (`StateMachine`, death). |
 | Dash | `air_dashes` | `1` | Dashes per airtime (0 = only on the ground). |
 | Walls | `enable_wall_moves` | `false` | Wall slide (while pressing toward the wall) and wall jump. |
 | Walls | `wall_slide_speed` | `80` px/s | |
