@@ -16,7 +16,7 @@ When generating a playable character, always build this exact Godot node hierarc
 - `Player` (`CharacterBody2D`, group `player`) — attached script: `res://scenes/generated/Player.gd`
   - `AnimatedSprite2D` — **MUST remain empty** (`sprite_frames = null`). Never generate placeholder textures or `ColorRect` nodes.
   - `CollisionShape2D` — **MUST remain empty** (`shape = null`).
-  - `Camera2D` — optional; include it when the world is larger than the screen (e.g., mazes, scrolling levels).
+  - `Camera2D` — optional; include it when the world is larger than the screen (e.g., mazes, scrolling levels), with the `CameraFollow` script for smoothing, limits, rooms, or zoom (read `.ai/skills/gd-camera-follow/SKILL.md`).
   - `AudioListener2D` — made current in `Player.gd` so the world is heard from the player, not the camera centre.
   - `Components` (`Node`) — attach selected mechanic nodes (e.g., `SideScrollerMover`, `TopDownMover`, `SoundComponent`, `ProgressionComponent`) as children here.
 
