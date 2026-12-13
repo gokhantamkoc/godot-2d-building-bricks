@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/parallax/ParallaxTest.gd" id="test"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraFollow.gd" id="camera"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraRoom.gd" id="room"]
+[ext_resource type="Script" path="res://features/scripts/world/ParallaxBackdrop.gd" id="backdrop"]
+[ext_resource type="Script" path="res://features/scripts/world/BackdropLayer.gd" id="layer"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/sky.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/clouds.svg" id="clouds"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/mountains.svg" id="mountains"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/hills.svg" id="hills"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/trees.svg" id="trees"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/grass_front.svg" id="grass_front"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/cave_wall.svg" id="cave_wall"]
+[ext_resource type="Texture2D" path="res://tests/parallax/samples/cave_rocks.svg" id="cave_rocks"]
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="cave_shape"]
+size = Vector2(2200, 1100)
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(5600, 400)
+
+[sub_resource type="RectangleShape2D" id="LeftEdge"]
+size = Vector2(160, 1200)
+
+[sub_resource type="RectangleShape2D" id="RightEdge"]
+size = Vector2(160, 1200)
+
+[sub_resource type="RectangleShape2D" id="Ledge1"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="Ledge2"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="Ledge3"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="Ledge4"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="CaveRoof"]
+size = Vector2(2400, 320)
+
+[sub_resource type="RectangleShape2D" id="CaveLedge1"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="CaveLedge2"]
+size = Vector2(220, 24)
+
+[node name="ParallaxTest" type="Node2D"]
+script = ExtResource("test")
+
+[node name="Forest" type="Node2D" parent="."]
+position = Vector2(576, 260)
+script = ExtResource("backdrop")
+haze_color = Color(0.72, 0.82, 0.95, 0.6)
+blur = 8.0
+covered_alpha = 0.3
+
+[node name="Sky" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = 1.0
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/Sky"]
+position = Vector2(0, 0)
+texture = ExtResource("sky")
+
+[node name="Clouds" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = 0.9
+repeat_size = Vector2(1200, 0)
+drift = Vector2(-18, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/Clouds"]
+position = Vector2(0, -190)
+texture = ExtResource("clouds")
+
+[node name="Mountains" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = 0.75
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/Mountains"]
+position = Vector2(0, 260)
+texture = ExtResource("mountains")
+
+[node name="Hills" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = 0.5
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/Hills"]
+position = Vector2(0, 310)
+texture = ExtResource("hills")
+
+[node name="Trees" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = 0.25
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/Trees"]
+position = Vector2(0, 330)
+texture = ExtResource("trees")
+
+[node name="GrassFront" type="Node2D" parent="Forest"]
+script = ExtResource("layer")
+depth = -0.35
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/GrassFront"]
+position = Vector2(0, 200)
+texture = ExtResource("grass_front")
+
+[node name="Cave" type="Node2D" parent="."]
+visible = false
+position = Vector2(4200, 260)
+script = ExtResource("backdrop")
+haze_color = Color(0.45, 0.4, 0.75, 0.6)
+blur = 8.0
+
+[node name="Wall" type="Node2D" parent="Cave"]
+script = ExtResource("layer")
+depth = 0.8
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cave/Wall"]
+position = Vector2(0, 0)
+texture = ExtResource("cave_wall")
+
+[node name="Rocks" type="Node2D" parent="Cave"]
+script = ExtResource("layer")
+depth = 0.4
+repeat_size = Vector2(1200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cave/Rocks"]
+position = Vector2(0, 0)
+texture = ExtResource("cave_rocks")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Ground" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2600, 760)
+shape = SubResource("Ground")
+
+[node name="LeftEdge" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-120, 0)
+shape = SubResource("LeftEdge")
+
+[node name="RightEdge" type="CollisionShape2D" parent="Walls"]
+position = Vector2(5320, 0)
+shape = SubResource("RightEdge")
+
+[node name="Ledge1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(900, 450)
+shape = SubResource("Ledge1")
+
+[node name="Ledge2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1140, 340)
+shape = SubResource("Ledge2")
+
+[node name="Ledge3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(900, 230)
+shape = SubResource("Ledge3")
+
+[node name="Ledge4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1140, 120)
+shape = SubResource("Ledge4")
+
+[node name="CaveRoof" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4200, -160)
+shape = SubResource("CaveRoof")
+
+[node name="CaveLedge1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3600, 440)
+shape = SubResource("CaveLedge1")
+
+[node name="CaveLedge2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4300, 400)
+shape = SubResource("CaveLedge2")
+
+[node name="CaveRoom" type="Area2D" parent="."]
+position = Vector2(4140, 250)
+script = ExtResource("room")
+zoom = 0.75
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CaveRoom"]
+shape = SubResource("cave_shape")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(200, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 260)
+limit_left = 0
+limit_top = -500
+limit_right = 5240
+limit_bottom = 660
+script = ExtResource("camera")
+dead_zone = Vector2(60, 0)
+look_ahead = Vector2(100, 0)
+vertical_mode = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 90.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 585.0
+offset_right = 1128.0
+offset_bottom = 640.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

@@ -45,6 +45,9 @@ enum DeathAction { NOTHING, DISABLE_COLLISIONS, FREE }
 ## Disables sibling components that emit state_changed (movers, AI) so they stop moving
 ## the body and do not override the "die" animation.
 @export var stop_state_drivers_on_death: bool = true
+## Side view: a dead body falls with this gravity (px/s²) until it lands, as its mover no longer runs.
+## 0 = it stays where it died (top-down).
+@export var death_gravity: float = 0.0
 
 var current_health: float
 var is_dead: bool = false
@@ -68,6 +71,9 @@ func _physics_process(delta: float) -> void:
 		_invulnerable_timer -= delta
 	if _knockback != Vector2.ZERO:
 		_apply_knockback(delta)
+	# With the state drivers left running, the mover still applies its own gravity.
+	if is_dead and death_gravity > 0.0 and stop_state_drivers_on_death:
+		_fall_dead(delta)
 
 ## Applies damage unless dead or invulnerable. Returns true if it was applied.
 ## `knockback` is a velocity in px/s (direction * force); resistance scales it.
@@ -156,6 +162,11 @@ func _apply_knockback(delta: float) -> void:
 		_knockback = _knockback.slide(collision.get_normal())
 		_body.move_and_collide(collision.get_remainder().slide(collision.get_normal()))
 	_knockback = _knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
+
+func _fall_dead(delta: float) -> void:
+	_body.velocity.x = move_toward(_body.velocity.x, 0.0, knockback_friction * delta)
+	_body.velocity.y += death_gravity * delta
+	_body.move_and_slide()
 
 func _emit_health() -> void:
 	health_changed.emit(current_health, max_health)

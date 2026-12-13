@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/movement/SideScrollerTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/movement/SideScrollerMover.gd" id="2_mover"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraFollow.gd" id="3_camera"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="4_health"]
+
+[sub_resource type="RectangleShape2D" id="shape_Ground"]
+size = Vector2(1100, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_Step"]
+size = Vector2(80, 90)
+
+[sub_resource type="RectangleShape2D" id="shape_GroundB"]
+size = Vector2(1880, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftEnd"]
+size = Vector2(40, 1200)
+
+[sub_resource type="RectangleShape2D" id="shape_RightEnd"]
+size = Vector2(40, 1200)
+
+[sub_resource type="RectangleShape2D" id="shape_ShaftLeft"]
+size = Vector2(40, 500)
+
+[sub_resource type="RectangleShape2D" id="shape_ShaftRight"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="shape_TrackA"]
+size = Vector2(1400, 100)
+
+[sub_resource type="RectangleShape2D" id="shape_TrackB"]
+size = Vector2(1300, 100)
+
+[sub_resource type="RectangleShape2D" id="shape_TrackC"]
+size = Vector2(1600, 100)
+
+[sub_resource type="RectangleShape2D" id="shape_Crate1"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="shape_Crate2"]
+size = Vector2(50, 70)
+
+[sub_resource type="RectangleShape2D" id="shape_Crate3"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="shape_Crate4"]
+size = Vector2(90, 70)
+
+[sub_resource type="RectangleShape2D" id="shape_Platform1"]
+size = Vector2(160, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_Platform2"]
+size = Vector2(160, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_Platform3"]
+size = Vector2(160, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_LadderTop"]
+size = Vector2(200, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_LadderMiddle"]
+size = Vector2(200, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_CollisionShape2D"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="shape_player"]
+size = Vector2(28, 48)
+
+[node name="SideScrollerTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Solid" type="StaticBody2D" parent="."]
+
+[node name="Ground" type="CollisionShape2D" parent="Solid"]
+position = Vector2(550, 900)
+shape = SubResource("shape_Ground")
+
+[node name="Step" type="CollisionShape2D" parent="Solid"]
+position = Vector2(340, 755)
+shape = SubResource("shape_Step")
+
+[node name="GroundB" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2260, 900)
+shape = SubResource("shape_GroundB")
+
+[node name="LeftEnd" type="CollisionShape2D" parent="Solid"]
+position = Vector2(-20, 400)
+shape = SubResource("shape_LeftEnd")
+
+[node name="RightEnd" type="CollisionShape2D" parent="Solid"]
+position = Vector2(3220, 400)
+shape = SubResource("shape_RightEnd")
+
+[node name="ShaftLeft" type="CollisionShape2D" parent="Solid"]
+position = Vector2(1720, 450)
+shape = SubResource("shape_ShaftLeft")
+
+[node name="ShaftRight" type="CollisionShape2D" parent="Solid"]
+position = Vector2(1880, 500)
+shape = SubResource("shape_ShaftRight")
+
+[node name="TrackA" type="CollisionShape2D" parent="Solid"]
+position = Vector2(700, 2050)
+shape = SubResource("shape_TrackA")
+
+[node name="TrackB" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2210, 2050)
+shape = SubResource("shape_TrackB")
+
+[node name="TrackC" type="CollisionShape2D" parent="Solid"]
+position = Vector2(3840, 2050)
+shape = SubResource("shape_TrackC")
+
+[node name="Crate1" type="CollisionShape2D" parent="Solid"]
+position = Vector2(925, 1975)
+shape = SubResource("shape_Crate1")
+
+[node name="Crate2" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2125, 1965)
+shape = SubResource("shape_Crate2")
+
+[node name="Crate3" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2625, 1975)
+shape = SubResource("shape_Crate3")
+
+[node name="Crate4" type="CollisionShape2D" parent="Solid"]
+position = Vector2(3745, 1965)
+shape = SubResource("shape_Crate4")
+
+[node name="Slope" type="CollisionPolygon2D" parent="Solid"]
+polygon = PackedVector2Array(2150, 800, 2400, 680, 2560, 680, 2810, 800)
+
+[node name="OneWay" type="StaticBody2D" parent="."]
+
+[node name="Platform1" type="CollisionShape2D" parent="OneWay"]
+position = Vector2(560, 721)
+shape = SubResource("shape_Platform1")
+one_way_collision = true
+
+[node name="Platform2" type="CollisionShape2D" parent="OneWay"]
+position = Vector2(560, 636)
+shape = SubResource("shape_Platform2")
+one_way_collision = true
+
+[node name="Platform3" type="CollisionShape2D" parent="OneWay"]
+position = Vector2(560, 551)
+shape = SubResource("shape_Platform3")
+one_way_collision = true
+
+[node name="LadderTop" type="CollisionShape2D" parent="OneWay"]
+position = Vector2(900, 506)
+shape = SubResource("shape_LadderTop")
+one_way_collision = true
+
+[node name="LadderMiddle" type="CollisionShape2D" parent="OneWay"]
+position = Vector2(900, 656)
+shape = SubResource("shape_LadderMiddle")
+one_way_collision = true
+
+[node name="Ladder" type="Area2D" parent="." groups=["ladder"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(900, 650)
+shape = SubResource("shape_CollisionShape2D")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(120, 775)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("shape_player")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="SideScrollerMover" type="Node" parent="Player/Components"]
+script = ExtResource("2_mover")
+air_jumps = 1
+enable_dash = true
+enable_wall_moves = true
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("4_health")
+death_gravity = 2100.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_camera")
+dead_zone = Vector2(40, 0)
+look_ahead = Vector2(120, 0)
+vertical_mode = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 116.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 560.0
+offset_right = 1128.0
+offset_bottom = 632.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

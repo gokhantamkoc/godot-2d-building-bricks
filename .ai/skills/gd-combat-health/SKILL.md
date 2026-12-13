@@ -13,7 +13,7 @@ description: Hit points, invulnerability frames, knockback, and configurable dea
    - **Action / top-down player:** `invulnerability_time = 0.8`, `hit_shake_intensity = 0.5`, `hit_hitstop = 0.08`, `death_action = DISABLE_COLLISIONS`
    - **Common enemy:** `max_health = 30–50`, `invulnerability_time = 0.1–0.2`, `death_action = FREE`, `free_delay` = length of the "die" animation
    - **Boss / heavy:** `knockback_resistance = 0.8–1.0`, bigger `max_health`
-   - **Platformer:** keep `collision_mask` (it is never cleared), so a dead body still lands on the floor
+   - **Platformer / side view:** `death_gravity = 2100` (matches the default fall of `SideScrollerMover`), so a body killed in the air falls and lands instead of hanging there. `collision_mask` is never cleared, so the floor still holds it
 
 ## Exports
 | Group | Variable | Default | Purpose |
@@ -28,6 +28,7 @@ description: Hit points, invulnerability frames, knockback, and configurable dea
 | Death | `death_action` | `DISABLE_COLLISIONS` | `NOTHING`, `DISABLE_COLLISIONS` (body `collision_layer = 0`, hurtboxes off), `FREE` (disable, then `queue_free` the body). |
 | Death | `free_delay` | `0.6` s | Time for the die animation/sound before `FREE`. |
 | Death | `stop_state_drivers_on_death` | `true` | Disables sibling components that emit `state_changed` (movers, AI) so they stop moving the body and do not override the "die" animation. |
+| Death | `death_gravity` | `0` px/s² | Side view: gravity for a dead body until it lands, since its mover is off. 0 = it stays where it died (top-down). Has no effect with `stop_state_drivers_on_death = false`. |
 
 ## Behaviour
 - **Knockback** moves the body itself with `move_and_collide` (sliding along walls) while it fades; the body's `velocity` is untouched, so any mover keeps working. Grid-snapped movers walk back to their grid target.

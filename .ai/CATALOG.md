@@ -19,14 +19,14 @@
 ## Movement Bricks (`features/scripts/movement/`)
 - **`gd-move-topdown`** (`TopDownMover.gd`): 4/8-directional or grid-snapped movement with dash for Maze Runners, top-down RPGs, and dungeon crawlers.
 - **`gd-move-lane`** (`LaneMover.gd`): Lane runner movement: one lane per left/right press with a smooth slide, lanes in any direction (straight or slanted), hop that lifts the sprite and switches off the Hurtbox so ground hazards pass beneath.
-- *(Planned)* **`gd-move-side-scroller`** (`SideScrollerMover.gd`): Auto-run, variable jump, coyote time, and gravity for Endless Runners and platformers.
+- **`gd-move-side-scroller`** (`SideScrollerMover.gd`): Side-view run, gravity, and variable jump (tuned by height and time) with coyote time and jump buffering for platformers and endless runners; optional air jumps, dash, wall slide + wall jump, one-way platform drop, ladders, and auto-run with a speed ramp, each switchable.
 
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
 - **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
 - **`gd-world-spawner`** (`Spawner.gd`): Timed spawning of weighted random scenes at Marker2D points (interval range, alive/total limits, no-repeat points, `spawned` signal) for runner obstacles and collectibles, arena trickles, falling objects. *(Planned: wave lists.)*
-- *(Planned)* **`gd-world-parallax`** (`ParallaxBackdrop.gd`): Layered 2D depth (far background to foreground) on Godot's `Parallax2D`, following the current `Camera2D`, for the painted multi-layer look of side-scrollers like Ori.
+- **`gd-world-parallax`** (`ParallaxBackdrop.gd` + `BackdropLayer.gd`): Layered 2D depth from far sky to foreground: one `depth` per layer sets scroll speed, draw order, and size while zooming; endless repeat, drift (clouds, fog), depth haze and blur, foreground that fades while it covers the player, and `fade_in()` / `fade_out()` between backdrops, each switchable. Follows the current `Camera2D` by itself.
 - *(Planned, optional)* **`gd-world-backdrop-3d`** (`Backdrop3D.gd`): 2.5D look: a visual-only 3D scene drawn behind the 2D game, with a `Camera3D` matched to the current `Camera2D` (position, zoom, shake). Gameplay, physics, and HUD stay 2D; only for games that need what parallax cannot do.
 
 ## Camera (`features/scripts/camera/`)
