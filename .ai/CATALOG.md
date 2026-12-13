@@ -26,6 +26,8 @@
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
 - **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
 - **`gd-world-spawner`** (`Spawner.gd`): Timed spawning of weighted random scenes at Marker2D points (interval range, alive/total limits, no-repeat points, `spawned` signal) for runner obstacles and collectibles, arena trickles, falling objects. *(Planned: wave lists.)*
+- *(Planned)* **`gd-world-parallax`** (`ParallaxBackdrop.gd`): Layered 2D depth (far background to foreground) on Godot's `Parallax2D`, following the current `Camera2D`, for the painted multi-layer look of side-scrollers like Ori.
+- *(Planned, optional)* **`gd-world-backdrop-3d`** (`Backdrop3D.gd`): 2.5D look: a visual-only 3D scene drawn behind the 2D game, with a `Camera3D` matched to the current `Camera2D` (position, zoom, shake). Gameplay, physics, and HUD stay 2D; only for games that need what parallax cannot do.
 
 ## Camera (`features/scripts/camera/`)
 - *(Planned)* **`gd-camera-follow`** (`CameraFollow.gd`): Camera2D follow with smoothing, look-ahead, dead zone, and per-room limits. Shake stays in the core `JuiceManager`.
