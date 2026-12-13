@@ -12,7 +12,7 @@ When asked to build or prototype a game, read and follow `.ai/skills/gd-architec
 | `.ai/skills/<brick-name>/SKILL.md` | Setup instructions and emitted signals for one brick. `gd-architect` is the orchestrator; `gd-core-*` skills document the pre-installed autoloads. |
 | `features/scripts/core/` | Autoloads: `SignalBus`, `GameState`, `SettingsManager`, `AudioManager`, `MusicManager`, `SceneLoader`, `JuiceManager`. Never recreate or delete. |
 | `features/scripts/ui/` | Scripts for UI scenes that live in `scenes/ui_core/` (e.g. `BasicHud.gd`). |
-| `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, `combat/`, `rpg/`, and planned `camera/`, `ai/`. |
+| `features/scripts/<category>/` | Brick scripts by mechanic: `movement/`, `world/`, `audio/`, `vfx/`, `combat/`, `rpg/`, `camera/`, and planned `ai/`. |
 | `scenes/ui_core/` | Ready-made `MainMenu`, `PauseOverlay`, `SettingsPanel`, `GameOverOverlay`, `BasicHud`, `AdvancedHud` (+ `HudStatBar`, `HudStatusEntry`), `CountdownOverlay`, `LoadingScreen`, and `UiTheme.tres` (the project theme that styles them all). |
 | `scenes/generated/` | Game-specific `Main` and `Player` scenes produced per game. |
 | `tests/<area>/` | Test scenes per area (`audio/`, `movement/`, `background/`, ...). Each is an ear/eye test **and** a working blueprint of how to use that area's bricks (e.g. `tests/audio/AudioTest.tscn`, `tests/loading/LoadingTest.tscn`). |

@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/camera/CameraTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="2_mover"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraFollow.gd" id="3_camera"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraRoom.gd" id="4_room"]
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="room_Cave"]
+size = Vector2(1600, 900)
+
+[sub_resource type="RectangleShape2D" id="room_Hallway"]
+size = Vector2(1152, 648)
+
+[sub_resource type="RectangleShape2D" id="room_BossArena"]
+size = Vector2(2000, 1400)
+
+[sub_resource type="RectangleShape2D" id="wall_0"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_1"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_2"]
+size = Vector2(40, 900)
+
+[sub_resource type="RectangleShape2D" id="wall_3"]
+size = Vector2(40, 370)
+
+[sub_resource type="RectangleShape2D" id="wall_4"]
+size = Vector2(40, 370)
+
+[sub_resource type="RectangleShape2D" id="wall_5"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_6"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_7"]
+size = Vector2(40, 244)
+
+[sub_resource type="RectangleShape2D" id="wall_8"]
+size = Vector2(40, 244)
+
+[sub_resource type="RectangleShape2D" id="wall_9"]
+size = Vector2(40, 244)
+
+[sub_resource type="RectangleShape2D" id="wall_10"]
+size = Vector2(40, 244)
+
+[sub_resource type="RectangleShape2D" id="wall_11"]
+size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_12"]
+size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_13"]
+size = Vector2(40, 1400)
+
+[sub_resource type="RectangleShape2D" id="wall_14"]
+size = Vector2(40, 620)
+
+[sub_resource type="RectangleShape2D" id="wall_15"]
+size = Vector2(40, 620)
+
+[node name="CameraTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="CaveTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(800, 20)
+shape = SubResource("wall_0")
+
+[node name="CaveBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(800, 880)
+shape = SubResource("wall_1")
+
+[node name="CaveLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(20, 450)
+shape = SubResource("wall_2")
+
+[node name="CaveRight1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1580, 185)
+shape = SubResource("wall_3")
+
+[node name="CaveRight2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1580, 715)
+shape = SubResource("wall_4")
+
+[node name="HallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2176, 146)
+shape = SubResource("wall_5")
+
+[node name="HallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2176, 754)
+shape = SubResource("wall_6")
+
+[node name="HallLeft1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1620, 248)
+shape = SubResource("wall_7")
+
+[node name="HallLeft2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1620, 652)
+shape = SubResource("wall_8")
+
+[node name="HallRight1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2732, 248)
+shape = SubResource("wall_9")
+
+[node name="HallRight2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2732, 652)
+shape = SubResource("wall_10")
+
+[node name="ArenaTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3752, -230)
+shape = SubResource("wall_11")
+
+[node name="ArenaBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3752, 1130)
+shape = SubResource("wall_12")
+
+[node name="ArenaRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4732, 450)
+shape = SubResource("wall_13")
+
+[node name="ArenaLeft1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2772, 60)
+shape = SubResource("wall_14")
+
+[node name="ArenaLeft2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2772, 840)
+shape = SubResource("wall_15")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Cave" type="Area2D" parent="Rooms"]
+position = Vector2(800, 450)
+script = ExtResource("4_room")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Cave"]
+shape = SubResource("room_Cave")
+
+[node name="Hallway" type="Area2D" parent="Rooms"]
+position = Vector2(2176, 450)
+script = ExtResource("4_room")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Hallway"]
+shape = SubResource("room_Hallway")
+
+[node name="BossArena" type="Area2D" parent="Rooms"]
+position = Vector2(3752, 450)
+script = ExtResource("4_room")
+zoom = 0.7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/BossArena"]
+shape = SubResource("room_BossArena")
+
+[node name="Boss" type="Marker2D" parent="."]
+position = Vector2(4300, 450)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(300, 450)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(300, 450)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+script = ExtResource("3_camera")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="TopDownMover" type="Node" parent="Player/Components"]
+script = ExtResource("2_mover")
+move_speed = 260.0
+four_way_only = false
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 90.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 600.0
+offset_right = 1128.0
+offset_bottom = 623.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/camera/CameraPlatformerTest.gd" id="1_test"]
+[ext_resource type="Script" path="res://features/scripts/camera/CameraFollow.gd" id="2_camera"]
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="wall_0"]
+size = Vector2(1200, 600)
+
+[sub_resource type="RectangleShape2D" id="wall_1"]
+size = Vector2(2000, 150)
+
+[sub_resource type="RectangleShape2D" id="wall_2"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_3"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_4"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_5"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_6"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_7"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_8"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_9"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_10"]
+size = Vector2(120, 24)
+
+[node name="CameraPlatformerTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Ground" type="CollisionShape2D" parent="Walls"]
+position = Vector2(600, 1100)
+shape = SubResource("wall_0")
+
+[node name="LowGround" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2200, 1325)
+shape = SubResource("wall_1")
+
+[node name="Ledge1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 712)
+shape = SubResource("wall_2")
+
+[node name="Ledge2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(840, 612)
+shape = SubResource("wall_3")
+
+[node name="Ledge3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 512)
+shape = SubResource("wall_4")
+
+[node name="Ledge4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(840, 412)
+shape = SubResource("wall_5")
+
+[node name="Ledge5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 312)
+shape = SubResource("wall_6")
+
+[node name="Step1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1500, 1157)
+shape = SubResource("wall_7")
+
+[node name="Step2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1320, 1052)
+shape = SubResource("wall_8")
+
+[node name="Step3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1500, 947)
+shape = SubResource("wall_9")
+
+[node name="Step4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1320, 847)
+shape = SubResource("wall_10")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(300, 780)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = -200
+limit_right = 3200
+limit_bottom = 1400
+script = ExtResource("2_camera")
+dead_zone = Vector2(60, 0)
+look_ahead = Vector2(120, 0)
+vertical_mode = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 90.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="HudLayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 600.0
+offset_right = 1128.0
+offset_bottom = 623.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

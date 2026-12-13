@@ -30,7 +30,7 @@
 - *(Planned, optional)* **`gd-world-backdrop-3d`** (`Backdrop3D.gd`): 2.5D look: a visual-only 3D scene drawn behind the 2D game, with a `Camera3D` matched to the current `Camera2D` (position, zoom, shake). Gameplay, physics, and HUD stay 2D; only for games that need what parallax cannot do.
 
 ## Camera (`features/scripts/camera/`)
-- *(Planned)* **`gd-camera-follow`** (`CameraFollow.gd`): Camera2D follow with smoothing, look-ahead, dead zone, and per-room limits. Shake stays in the core `JuiceManager`.
+- **`gd-camera-follow`** (`CameraFollow.gd` + `CameraRoom.gd`): Camera2D follow with smoothing, dead zone, velocity look-ahead, platformer vertical mode (ignores jumps), smooth zoom, and a temporary focus on a boss or door; `CameraRoom` zones give per-room limits and zoom with a glide between rooms. Shake stays in the core `JuiceManager`.
 
 ## Audio (`features/scripts/audio/`)
 - **`gd-audio-sound-component`** (`SoundComponent.gd`): Positional, polyphonic sounds for any entity, driven by `state_changed` / `action_triggered` like animations; hearing range presets NEAR / LOCAL / FAR; realistic distance (inverse-distance loudness, air absorption) and echo in AcousticZones.
