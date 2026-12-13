@@ -33,11 +33,7 @@ func is_in_any_group(groups: Array[StringName]) -> bool:
 
 ## Called by Hitbox. Returns true if damage was applied (false while dead or invulnerable).
 func receive_hit(hitbox: Hitbox) -> bool:
-	var knockback := Vector2.ZERO
-	if hitbox.knockback_force > 0.0:
-		var from := hitbox.global_position
-		var to := body.global_position if body else global_position
-		knockback = from.direction_to(to) * hitbox.knockback_force
+	var knockback := hitbox.get_knockback(body.global_position if body else global_position)
 	var applied := true
 	if health_component:
 		applied = health_component.take_damage(hitbox.damage, knockback, hitbox.source)

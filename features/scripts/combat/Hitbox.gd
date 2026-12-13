@@ -63,6 +63,10 @@ func activate_for(seconds: float) -> void:
 	if my_window == _window_id:
 		active = false
 
+## Push for a target at `target_position`: away from this hitbox.
+func get_knockback(target_position: Vector2) -> Vector2:
+	return global_position.direction_to(target_position) * knockback_force
+
 func _can_hit(hurtbox: Hurtbox) -> bool:
 	if source and hurtbox.body == source:
 		return false

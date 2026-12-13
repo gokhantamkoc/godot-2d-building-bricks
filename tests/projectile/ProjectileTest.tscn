@@ -1,0 +1,381 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/projectile/ProjectileTest.gd" id="test"]
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="mover"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://features/scripts/combat/ProjectileShooter.gd" id="shooter"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatPoolComponent.gd" id="pool"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffectsComponent.gd" id="effects"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffect.gd" id="effect"]
+[ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="sound"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/hit_protection.tres" id="hit_protection"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/boss_protection.tres" id="boss_protection"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/gun_shot.ogg" id="shot"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/ui_button_click.ogg" id="click"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/AdvancedHud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/HudStatBar.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Bullet.tscn" id="Bullet"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Pellet.tscn" id="Pellet"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Arrow.tscn" id="Arrow"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Grenade.tscn" id="Grenade"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Missile.tscn" id="Missile"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/Ricochet.tscn" id="Ricochet"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/ChargeBolt.tscn" id="ChargeBolt"]
+[ext_resource type="PackedScene" path="res://tests/projectile/samples/EnemyShot.tscn" id="EnemyShot"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(1120, 20)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(20, 440)
+
+[sub_resource type="RectangleShape2D" id="pillar"]
+size = Vector2(40, 110)
+
+[node name="ProjectileTest" type="Node2D"]
+script = ExtResource("test")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 130)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+shape = SubResource("wall_h")
+
+[node name="Floor" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Floor"]
+shape = SubResource("wall_h")
+
+[node name="Left" type="StaticBody2D" parent="Walls"]
+position = Vector2(26, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left"]
+shape = SubResource("wall_v")
+
+[node name="Right" type="StaticBody2D" parent="Walls"]
+position = Vector2(1126, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right"]
+shape = SubResource("wall_v")
+
+[node name="Pillar" type="StaticBody2D" parent="Walls"]
+position = Vector2(560, 290)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Pillar"]
+shape = SubResource("pillar")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(180, 400)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("health")
+max_health = 100.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Player/Components"]
+script = ExtResource("effects")
+starting_effects = Array[ExtResource("effect")]([ExtResource("hit_protection")])
+
+[node name="TopDownMover" type="Node" parent="Player/Components"]
+script = ExtResource("mover")
+move_speed = 220.0
+four_way_only = false
+
+[node name="Ammo" type="Node" parent="Player/Components"]
+script = ExtResource("pool")
+stat = &"ammo"
+max_value = 90.0
+regen_per_second = 0.0
+
+[node name="Mana" type="Node" parent="Player/Components"]
+script = ExtResource("pool")
+regen_per_second = 15.0
+
+[node name="Gun" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Bullet")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+fire_rate = 10.0
+inaccuracy_degrees = 5.0
+cost_stat = &"ammo"
+magazine_size = 24
+
+[node name="Shotgun" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Pellet")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 1.5
+projectiles_per_shot = 8
+spread_degrees = 24.0
+inaccuracy_degrees = 4.0
+hold_to_fire = false
+
+[node name="BurstRifle" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Bullet")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 2.5
+burst_count = 3
+
+[node name="ChargeGun" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("ChargeBolt")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+charge_time = 0.8
+
+[node name="Missiles" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Missile")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 2.0
+projectiles_per_shot = 3
+spread_degrees = 70.0
+cost_stat = &"mana"
+cost_per_shot = 20.0
+
+[node name="RicochetGun" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Ricochet")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 3.0
+
+[node name="Bow" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Arrow")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 2.0
+hold_to_fire = false
+
+[node name="Grenades" type="Node" parent="Player/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("Grenade")
+muzzle_distance = 20.0
+target_groups = Array[StringName]([&"enemy"])
+fire_action = &"test_fire"
+reload_action = &"test_reload"
+aim_mode = 1
+enabled = false
+fire_rate = 1.5
+hold_to_fire = false
+
+[node name="SoundComponent" type="Node" parent="Player/Components"]
+script = ExtResource("sound")
+sounds = Dictionary[StringName, AudioStream]({
+&"empty": ExtResource("click"),
+&"reload_end": ExtResource("click"),
+&"reload_start": ExtResource("click"),
+&"shoot": ExtResource("shot")
+})
+volume_db = -12.0
+
+[node name="Grunt" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(760, 210)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt"]
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="Grunt"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Components" type="Node" parent="Grunt"]
+
+[node name="HealthComponent" type="Node" parent="Grunt/Components"]
+script = ExtResource("health")
+max_health = 100.0
+
+[node name="Grunt2" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(760, 470)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt2"]
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="Grunt2"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt2/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Components" type="Node" parent="Grunt2"]
+
+[node name="HealthComponent" type="Node" parent="Grunt2/Components"]
+script = ExtResource("health")
+max_health = 100.0
+
+[node name="Boss" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(980, 340)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="Boss"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Components" type="Node" parent="Boss"]
+
+[node name="HealthComponent" type="Node" parent="Boss/Components"]
+script = ExtResource("health")
+max_health = 400.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Boss/Components"]
+script = ExtResource("effects")
+starting_effects = Array[ExtResource("effect")]([ExtResource("boss_protection")])
+
+[node name="Turret" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(640, 400)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Turret"]
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="Turret"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Turret/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Components" type="Node" parent="Turret"]
+
+[node name="HealthComponent" type="Node" parent="Turret/Components"]
+script = ExtResource("health")
+max_health = 150.0
+
+[node name="ProjectileShooter" type="Node" parent="Turret/Components"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("EnemyShot")
+target_groups = Array[StringName]([&"player"])
+trigger = 1
+aim_mode = 2
+target_range = 420.0
+fire_rate = 0.6
+burst_count = 3
+burst_interval = 0.15
+
+[node name="Trap" type="Node2D" parent="."]
+position = Vector2(300, 220)
+
+[node name="ProjectileShooter" type="Node" parent="Trap"]
+script = ExtResource("shooter")
+projectile_scene = ExtResource("EnemyShot")
+trigger = 1
+aim_mode = 3
+fire_rate = 0.4
+projectiles_per_shot = 12
+spread_degrees = 360.0
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="AdvancedHud" parent="UILayer" instance=ExtResource("hud")]
+
+[node name="MagazineBar" parent="UILayer/AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("bar")]
+custom_minimum_size = Vector2(160, 20)
+layout_mode = 2
+stat = &"magazine"
+
+[node name="AmmoBar" parent="UILayer/AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("bar")]
+custom_minimum_size = Vector2(160, 20)
+layout_mode = 2
+stat = &"ammo"
+
+[node name="ManaBar" parent="UILayer/AdvancedHud/MarginContainer/VBox/Bars" instance=ExtResource("bar")]
+custom_minimum_size = Vector2(160, 20)
+layout_mode = 2
+stat = &"mana"
+
+[node name="Help" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 330.0
+offset_top = 12.0
+offset_right = 1140.0
+offset_bottom = 110.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
+
+[node name="Status" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 572.0
+offset_right = 1128.0
+offset_bottom = 640.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
+
+[editable path="UILayer/AdvancedHud"]

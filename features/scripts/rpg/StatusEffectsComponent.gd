@@ -32,7 +32,9 @@ static func find_on(body: Node) -> StatusEffectsComponent:
 	for parent: Node in [body.get_node_or_null(^"Components"), body]:
 		if parent:
 			for child in parent.get_children():
-				if child is StatusEffectsComponent:
+				# Not `child is StatusEffectsComponent`: a script that tests for its own class can crash
+				# Godot 4.6.1 while the game closes.
+				if child.has_signal(&"invulnerability_changed"):
 					return child
 	return null
 

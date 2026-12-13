@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/combat/Projectile.gd" id="projectile"]
+[ext_resource type="Script" path="res://tests/projectile/samples/BulletArt.gd" id="art"]
+[ext_resource type="Script" path="res://features/scripts/vfx/GenericParticles2D.gd" id="particles"]
+[ext_resource type="Script" path="res://features/scripts/audio/SoundComponent.gd" id="sound"]
+[ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/impactMining_000.ogg" id="impact"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 4.0
+
+[node name="Arrow" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("projectile")
+speed = 650.0
+fall_gravity = 500.0
+damage = 15.0
+
+[node name="Art" type="Sprite2D" parent="."]
+script = ExtResource("art")
+radius = 4.0
+color = Color(0.8, 0.6, 0.4, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="SoundComponent" type="Node" parent="."]
+script = ExtResource("sound")
+sounds = Dictionary[StringName, AudioStream]({&"impact": ExtResource("impact")})
+realistic_distance = false
