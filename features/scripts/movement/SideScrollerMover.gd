@@ -135,6 +135,11 @@ func _ready() -> void:
 	auto_run_speed = run_speed
 	_floor_snap = _body.floor_snap_length
 
+# Paused by a StateMachine or by death: the rest of the dash is lost, not continued later.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and _is_dashing:
+		_end_dash()
+
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	var stick := Vector2.ZERO

@@ -59,5 +59,5 @@
 - *(Planned)* **`gd-vfx-squash-stretch`** (`vfx/SquashStretch.gd`): Squash-and-stretch scale punches on a sprite, triggered by `action_triggered` / `state_changed` (jump, land, hit). Screen shake and hitstop are in the core `JuiceManager`.
 
 ## AI & Behaviour (`features/scripts/ai/`)
-- *(Planned)* **`gd-ai-state-machine`** (`StateMachine.gd`): Generic finite state machine for players, enemies, and bosses; states emit `state_changed` so animations and sounds follow.
+- **`gd-ai-state-machine`** (`StateMachine.gd` + `State.gd` / `StateResource.gd`): Finite state machine for players, enemies, and bosses. States are shared `.tres` files for simple actors or child nodes for complex ones (the skill says when to use which); they end by time, by a component's action (hurt -> stunned), or from code. Each state lets the mover run or pauses it, and its id is the animation and sound name.
 - *(Planned)* **`gd-ai-enemy`** (`EnemyAI.gd`): Perception-driven enemy/NPC brain. Hearing: ray-traced check of footsteps and noises (blocked by walls). Vision: ray-traced sight while patrolling, spotting the player or other NPCs. Tracking: shortest-path pursuit. Engages by catching or hitting from distance; when the target leaves range it returns to its previous task or position. Difficulty modifiers scale perception, reaction, and aggression. For Stealth and 2D RTS games.

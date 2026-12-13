@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/state_machine/StateMachineTest.gd" id="test"]
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="mover"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://features/scripts/ai/StateMachine.gd" id="machine"]
+[ext_resource type="Script" path="res://features/scripts/ai/State.gd" id="state"]
+[ext_resource type="Script" path="res://features/scripts/ai/StateResource.gd" id="state_resource"]
+[ext_resource type="Script" path="res://tests/state_machine/samples/PlayerFree.gd" id="PlayerFree"]
+[ext_resource type="Script" path="res://tests/state_machine/samples/PlayerAttack.gd" id="PlayerAttack"]
+[ext_resource type="Script" path="res://tests/state_machine/samples/BossIdle.gd" id="BossIdle"]
+[ext_resource type="Script" path="res://tests/state_machine/samples/BossCharge.gd" id="BossCharge"]
+[ext_resource type="Resource" path="res://tests/state_machine/samples/grunt_rest.tres" id="grunt_rest"]
+[ext_resource type="Resource" path="res://tests/state_machine/samples/grunt_hop.tres" id="grunt_hop"]
+[ext_resource type="Resource" path="res://tests/state_machine/samples/grunt_stunned.tres" id="grunt_stunned"]
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="boss_shape"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="grunt_shape"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="sword_shape"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="h_wall"]
+size = Vector2(1152, 24)
+
+[sub_resource type="RectangleShape2D" id="v_wall"]
+size = Vector2(24, 540)
+
+[node name="StateMachineTest" type="Node2D"]
+script = ExtResource("test")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(576, 12)
+shape = SubResource("h_wall")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(576, 540)
+shape = SubResource("h_wall")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(12, 270)
+shape = SubResource("v_wall")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1140, 270)
+shape = SubResource("v_wall")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(250, 280)
+collision_layer = 2
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("health")
+max_health = 100.0
+
+[node name="TopDownMover" type="Node" parent="Player/Components"]
+script = ExtResource("mover")
+move_speed = 220.0
+four_way_only = false
+
+[node name="StateMachine" type="Node" parent="Player/Components"]
+script = ExtResource("machine")
+on_action = Dictionary[StringName, StringName]({
+&"hurt": &"stunned"
+})
+
+[node name="Free" type="Node" parent="Player/Components/StateMachine"]
+script = ExtResource("PlayerFree")
+movers_active = true
+
+[node name="Attack" type="Node" parent="Player/Components/StateMachine" node_paths=PackedStringArray("sword")]
+script = ExtResource("PlayerAttack")
+sword = NodePath("../../../Sword")
+duration = 0.25
+
+[node name="Stunned" type="Node" parent="Player/Components/StateMachine"]
+script = ExtResource("state")
+duration = 0.8
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("player_shape")
+
+[node name="Sword" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("hitbox")
+damage = 20.0
+target_groups = Array[StringName]([&"enemy"])
+active = false
+rehit_delay = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword"]
+shape = SubResource("sword_shape")
+
+[node name="Boss" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(850, 280)
+collision_layer = 2
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+shape = SubResource("boss_shape")
+
+[node name="Components" type="Node" parent="Boss"]
+
+[node name="HealthComponent" type="Node" parent="Boss/Components"]
+script = ExtResource("health")
+max_health = 200.0
+knockback_resistance = 1.0
+
+[node name="StateMachine" type="Node" parent="Boss/Components"]
+script = ExtResource("machine")
+
+[node name="Idle" type="Node" parent="Boss/Components/StateMachine" node_paths=PackedStringArray("health")]
+script = ExtResource("BossIdle")
+health = NodePath("../../HealthComponent")
+duration = 1.2
+next_state = &"telegraph"
+
+[node name="Telegraph" type="Node" parent="Boss/Components/StateMachine"]
+script = ExtResource("state")
+duration = 0.6
+next_state = &"charge"
+
+[node name="Charge" type="Node" parent="Boss/Components/StateMachine" node_paths=PackedStringArray("contact")]
+script = ExtResource("BossCharge")
+contact = NodePath("../../../Contact")
+
+[node name="Dizzy" type="Node" parent="Boss/Components/StateMachine"]
+script = ExtResource("state")
+duration = 1.6
+
+[node name="Roar" type="Node" parent="Boss/Components/StateMachine"]
+script = ExtResource("state")
+duration = 1.0
+next_state = &"charge"
+
+[node name="Hurtbox" type="Area2D" parent="Boss"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Hurtbox"]
+shape = SubResource("boss_shape")
+
+[node name="Contact" type="Area2D" parent="Boss"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("hitbox")
+damage = 15.0
+target_groups = Array[StringName]([&"player"])
+active = false
+rehit_delay = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Contact"]
+shape = SubResource("boss_shape")
+
+[node name="Grunt1" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(450, 130)
+collision_layer = 2
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt1"]
+shape = SubResource("grunt_shape")
+
+[node name="Components" type="Node" parent="Grunt1"]
+
+[node name="HealthComponent" type="Node" parent="Grunt1/Components"]
+script = ExtResource("health")
+max_health = 60.0
+
+[node name="StateMachine" type="Node" parent="Grunt1/Components"]
+script = ExtResource("machine")
+states = Array[ExtResource("state_resource")]([ExtResource("grunt_rest"), ExtResource("grunt_hop"), ExtResource("grunt_stunned")])
+on_action = Dictionary[StringName, StringName]({
+&"hurt": &"stunned"
+})
+
+[node name="Hurtbox" type="Area2D" parent="Grunt1"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt1/Hurtbox"]
+shape = SubResource("grunt_shape")
+
+[node name="Grunt2" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(576, 430)
+collision_layer = 2
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt2"]
+shape = SubResource("grunt_shape")
+
+[node name="Components" type="Node" parent="Grunt2"]
+
+[node name="HealthComponent" type="Node" parent="Grunt2/Components"]
+script = ExtResource("health")
+max_health = 60.0
+
+[node name="StateMachine" type="Node" parent="Grunt2/Components"]
+script = ExtResource("machine")
+states = Array[ExtResource("state_resource")]([ExtResource("grunt_rest"), ExtResource("grunt_hop"), ExtResource("grunt_stunned")])
+on_action = Dictionary[StringName, StringName]({
+&"hurt": &"stunned"
+})
+
+[node name="Hurtbox" type="Area2D" parent="Grunt2"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt2/Hurtbox"]
+shape = SubResource("grunt_shape")
+
+[node name="Grunt3" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(700, 130)
+collision_layer = 2
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt3"]
+shape = SubResource("grunt_shape")
+
+[node name="Components" type="Node" parent="Grunt3"]
+
+[node name="HealthComponent" type="Node" parent="Grunt3/Components"]
+script = ExtResource("health")
+max_health = 60.0
+
+[node name="StateMachine" type="Node" parent="Grunt3/Components"]
+script = ExtResource("machine")
+states = Array[ExtResource("state_resource")]([ExtResource("grunt_rest"), ExtResource("grunt_hop"), ExtResource("grunt_stunned")])
+on_action = Dictionary[StringName, StringName]({
+&"hurt": &"stunned"
+})
+
+[node name="Hurtbox" type="Area2D" parent="Grunt3"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt3/Hurtbox"]
+shape = SubResource("grunt_shape")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 566.0
+offset_right = 1128.0
+offset_bottom = 630.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

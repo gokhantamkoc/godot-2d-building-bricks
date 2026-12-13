@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://tests/state_machine/samples/GruntHop.gd" id="hop"]
+
+[resource]
+script = ExtResource("hop")
+id = &"hop"
+duration = 0.5
+next_state = &"rest"
