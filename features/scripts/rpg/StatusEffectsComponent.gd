@@ -26,6 +26,7 @@ var is_player: bool = false
 var _active: Dictionary[StringName, ActiveEffect] = {}
 var _health: HealthComponent
 var _invulnerable: bool = false
+var _was_loaded: bool = false  # a save was loaded: it already contains the starting effects
 
 ## The StatusEffectsComponent of `body` (under its Components node or directly under it), or null.
 static func find_on(body: Node) -> StatusEffectsComponent:
@@ -118,7 +119,47 @@ func get_stacks(id: StringName) -> int:
 func is_invulnerable() -> bool:
 	return _invulnerable
 
+func save_state() -> Dictionary:
+	var saved := []
+	for id: StringName in _active:
+		var entry: ActiveEffect = _active[id]
+		saved.append({"id": str(id), "path": entry.effect.resource_path, "stacks": entry.stacks,
+				"time_left": entry.time_left, "hits": entry.hits, "protection_left": entry.protection_left})
+	return {"effects": saved}
+
+func load_state(data: Dictionary) -> void:
+	clear()
+	_was_loaded = true
+	for saved: Dictionary in data.get("effects", []):
+		var effect := _find_effect(saved["id"], saved["path"])
+		if effect == null:
+			push_warning("StatusEffectsComponent: \"%s\" is not in starting_effects and has no .tres file, so it cannot be loaded." % saved["id"])
+			continue
+		var entry := ActiveEffect.new()
+		entry.effect = effect
+		entry.stacks = saved["stacks"]
+		entry.time_left = saved["time_left"]
+		entry.hits = saved["hits"]
+		entry.protection_left = saved["protection_left"]
+		_active[effect.id] = entry
+		effect_applied.emit(effect, entry.stacks)
+		if is_player and effect.show_in_hud:
+			SignalBus.status_applied.emit(effect.id, effect.display_name, effect.icon, entry.time_left,
+					entry.stacks, effect.is_debuff)
+	_update_invulnerability()
+
+func _find_effect(id: String, path: String) -> StatusEffect:
+	for effect in starting_effects:
+		if effect and effect.id == StringName(id):
+			return effect
+	# Only files of the game; "::" marks a resource inside a scene, which has no file.
+	if path.begins_with("res://") and not path.contains("::") and ResourceLoader.exists(path):
+		return load(path) as StatusEffect
+	return null
+
 func _apply_starting_effects() -> void:
+	if _was_loaded:
+		return
 	for effect in starting_effects:
 		apply(effect)
 

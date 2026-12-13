@@ -14,7 +14,7 @@ One `UiFeel` node per menu enhances **every** `BaseButton` (Button, TextureButto
 - Controls are collected once, when the menu is ready.
 
 ## UiFeelProfile (Resource)
-All settings live in a profile so menus share them. `scenes/ui_core/UiFeelProfile.tres` is used by every `ui_core` menu (`MainMenu`, `PauseOverlay`, `GameOverOverlay`, `SettingsPanel`): fill it once and they all change. **Everything is off by default** (scales 1.0, no sounds).
+All settings live in a profile so menus share them. `scenes/ui_core/UiFeelProfile.tres` is used by every `ui_core` menu (`MainMenu`, `PauseOverlay`, `GameOverOverlay`, `SettingsPanel`, `SaveSlotPanel`): fill it once and they all change. **Everything is off by default** (scales 1.0, no sounds).
 
 | Field | Default | Purpose |
 |---|---|---|

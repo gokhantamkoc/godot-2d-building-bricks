@@ -14,3 +14,6 @@ description: Generates a procedural grid maze onto a TileMapLayer and emits star
 ## TileSet Mapping (For Developer Art Pass)
 - `floor_atlas_coords` (Default `Vector2i(0, 0)`): Walkable path tiles.
 - `wall_atlas_coords` (Default `Vector2i(1, 0)`): Solid wall tiles (ensure physics collision layer is painted on this tile in the `TileSet`).
+
+## Saving
+A `Saveable` directly under the `MazeGenerator` (`gd-core-save`) keeps its size and seed, so loading builds the same maze again, also with `seed_value = 0`.

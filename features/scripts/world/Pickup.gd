@@ -181,6 +181,10 @@ static func spawn_drop(scene: PackedScene, at_global: Vector2, parent: Node, cou
 		drops.append(pickup)
 	return drops
 
+## Collected: it does not come back when a save is loaded (Saveable), unless it respawns.
+func is_gone() -> bool:
+	return not is_collectable and respawn_time <= 0.0
+
 func _update_drop(delta: float) -> void:
 	_drop_t += delta / drop_time
 	var t := minf(_drop_t, 1.0)

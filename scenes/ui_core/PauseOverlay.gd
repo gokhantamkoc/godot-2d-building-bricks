@@ -3,9 +3,13 @@ extends Control
 
 @export_file("*.tscn") var main_menu_scene_path: String = "res://scenes/ui_core/MainMenu.tscn"
 
+## Lets the player save at any time. Off for games that save by themselves or only at checkpoints.
+@export var show_save_button: bool = false
+
 @export_group("UI Controls")
 @export var resume_button: Button
 @export var restart_button: Button
+@export var save_button: Button
 @export var settings_button: Button
 @export var main_menu_button: Button
 @export var settings_panel: Control
@@ -30,6 +34,9 @@ func _ready() -> void:
 	if restart_button:
 		restart_button.text = "Restart"
 		restart_button.pressed.connect(SignalBus.restart_requested.emit)
+	if save_button:
+		save_button.visible = show_save_button
+		save_button.pressed.connect(_on_save_pressed)
 	if settings_button:
 		settings_button.text = "Settings"
 		settings_button.pressed.connect(_on_settings_pressed)
@@ -40,12 +47,18 @@ func _ready() -> void:
 func _on_game_paused(is_paused: bool) -> void:
 	visible = is_paused
 	if is_paused:
+		if save_button:
+			save_button.text = "Save Game"
+			save_button.disabled = not SaveManager.can_save()
 		if settings_panel:
 			settings_panel.hide()
 		if menu_column:
 			menu_column.show()
 		if resume_button:
 			resume_button.grab_focus()
+
+func _on_save_pressed() -> void:
+	save_button.text = "Saved" if SaveManager.save_game() else "Saving Failed"
 
 func _on_settings_pressed() -> void:
 	if settings_panel:

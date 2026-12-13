@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/ui/SaveSlotEntry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://features/scripts/ui/ArtButton.gd" id="art_button"]
+[ext_resource type="Script" path="res://features/scripts/ui/UiFeel.gd" id="ui_feel"]
+[ext_resource type="Resource" path="res://scenes/ui_core/UiFeelProfile.tres" id="ui_feel_profile"]
+
+[node name="SaveSlotEntry" type="HBoxContainer" node_paths=PackedStringArray("slot_button", "delete_button")]
+script = ExtResource("1_entry")
+slot_button = NodePath("SlotButton")
+delete_button = NodePath("DeleteButton")
+
+[node name="SlotButton" type="Button" parent="."]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+script = ExtResource("art_button")
+
+[node name="DeleteButton" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+script = ExtResource("art_button")
+
+[node name="UiFeel" type="Node" parent="."]
+script = ExtResource("ui_feel")
+profile = ExtResource("ui_feel_profile")

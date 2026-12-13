@@ -89,6 +89,7 @@ func exit(_machine: StateMachine) -> void:
 ## Code API
 - `change_state(id) -> bool`: false for an unknown id (with an error listing the valid ones) or a dead actor. From a spell or a trap: `body.get_node("Components/StateMachine").change_state(&"stunned")`.
 - `body`, `current_state`, `time_in_state`, `data`.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `state_changed(StringName)`: the animation to play. The state's id, or the mover's own state while movers run.

@@ -37,6 +37,7 @@ description: Timed spawning (Spawner) of weighted random scenes at Marker2D poin
 ## Code API
 - `start()`, `stop()`, `is_running()`, `spawn_now(scene_index := -1, point := null) -> Node` (ignores limits), `get_points()`.
 - Read: `spawn_count`, `alive`.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - `spawned(node, point)`.

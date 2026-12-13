@@ -94,6 +94,7 @@ Two scripts: `ProjectileShooter` is the weapon (a node on the body), `Projectile
 - Read: `aim_direction`, `target`, `rounds`, `is_reloading`, `charge` (0..1), `is_charging`.
 - **Projectile without a shooter:** add it to the tree, then `launch(from, direction, shooter_body)`. `detonate()` ends it now.
 - Inside `body_entered` / `area_entered` callbacks use `shooter.fire.call_deferred()`; new nodes cannot be added there.
+- `save_state()` / `load_state(data)`: called by a `Saveable` on the object (`gd-core-save`).
 
 ## Emitted Signals
 - **Shooter:** `fired(projectile)`, `aim_changed(direction)`, `ammo_changed(rounds, magazine_size)`, `reload_started(seconds)`, `reload_finished`.

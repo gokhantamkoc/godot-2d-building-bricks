@@ -87,6 +87,10 @@ func _process_grid_movement(input_dir: Vector2, delta: float) -> void:
 			_body.global_position = _grid_target
 			_is_moving_grid = false
 
+## Saved between two grid cells: the cell it is heading for, so it never ends up off the grid.
+func get_save_position() -> Vector2:
+	return _grid_target if _is_moving_grid else _body.global_position
+
 func _start_dash(dir: Vector2) -> void:
 	_update_facing(dir)
 	_is_dashing = true

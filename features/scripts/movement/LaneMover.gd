@@ -106,6 +106,18 @@ func jump() -> bool:
 func get_lane_offset(lane: int) -> Vector2:
 	return lane_spacing * float(lane - (start_lane if start_lane >= 0 else lane_count / 2))
 
+func save_state() -> Dictionary:
+	return {"lane": current_lane}
+
+func load_state(data: Dictionary) -> void:
+	set_lane(data.get("lane", current_lane), true)
+
+## Saved during a slide: the place in the lane it is heading for.
+func get_save_position() -> Vector2:
+	var parent := _body.get_parent() as Node2D
+	var goal := _body.position + lane_spacing * (current_lane - _offset)
+	return parent.to_global(goal) if parent else goal
+
 func _step(dir: int) -> void:
 	var target := current_lane + dir
 	if target < 0 or target >= lane_count:

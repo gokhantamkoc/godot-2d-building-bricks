@@ -40,6 +40,7 @@ var _states: Dictionary = {}  # id -> State or StateResource
 var _current: Object          # State or StateResource: same members, no common class
 var _movers: Array[Node] = []
 var _movers_running: bool = false
+var _loaded_state: StringName = &""  # from a save: entered instead of the initial state
 var _mover_state: StringName = &""  # what the movers last asked for, shown again when they resume
 
 # Before any _ready, so the first state_changed of a mover is not missed.
@@ -118,7 +119,16 @@ func _start() -> void:
 	if initial_state == &"":
 		initial_state = _states.keys()[0]
 	if current_state == &"":
-		change_state(initial_state)
+		change_state(_loaded_state if _states.has(_loaded_state) else initial_state)
+
+## The running state starts over after loading. `data` and the variables of State nodes are not included.
+func save_state() -> Dictionary:
+	return {"state": str(current_state)}
+
+func load_state(saved: Dictionary) -> void:
+	_loaded_state = StringName(saved.get("state", ""))
+	if _current != null and _states.has(_loaded_state):
+		change_state(_loaded_state)
 
 func _add_state(id: StringName, state: Object) -> void:
 	if id == &"" or _states.has(id):

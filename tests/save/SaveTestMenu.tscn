@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui_core/MainMenu.tscn" id="menu"]
+[ext_resource type="Script" path="res://tests/save/SaveTestMenu.gd" id="script"]
+
+[node name="MainMenu" instance=ExtResource("menu")]
+script = ExtResource("script")
+gameplay_scene_path = "res://tests/save/SaveTest.tscn"
+
+[node name="TitleLabel" parent="CenterContainer/MenuPanel/VBoxContainer" index="0"]
+text = "Save Test"

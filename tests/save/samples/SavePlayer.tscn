@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="mover"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatPoolComponent.gd" id="pool"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffectsComponent.gd" id="effects"]
+[ext_resource type="Script" path="res://features/scripts/core/Saveable.gd" id="saveable"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 16.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Components" type="Node" parent="."]
+
+[node name="TopDownMover" type="Node" parent="Components"]
+script = ExtResource("mover")
+move_speed = 240.0
+four_way_only = false
+enable_dash = false
+
+[node name="HealthComponent" type="Node" parent="Components"]
+script = ExtResource("health")
+
+[node name="Mana" type="Node" parent="Components"]
+script = ExtResource("pool")
+regen_per_second = 0.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Components"]
+script = ExtResource("effects")
+
+[node name="Saveable" type="Node" parent="Components"]
+script = ExtResource("saveable")

@@ -71,8 +71,7 @@ func spawn_now(scene_index: int = -1, point: Node2D = null) -> Node:
 	if node is Node2D:
 		(node as Node2D).global_position = point.global_position if point else global_position
 	spawn_count += 1
-	alive.append(node)
-	node.tree_exiting.connect(func() -> void: alive.erase(node))
+	_track(node)
 	spawned.emit(node, point)
 	return node
 
@@ -85,6 +84,30 @@ func get_points() -> Array[Node2D]:
 		if child is Marker2D:
 			markers.append(child)
 	return markers
+
+func save_state() -> Dictionary:
+	var paths := []
+	for node in alive:
+		paths.append(str(get_path_to(node)))
+	return {"count": spawn_count, "running": is_running(), "time_left": _timer.time_left, "alive": paths}
+
+func load_state(data: Dictionary) -> void:
+	spawn_count = data.get("count", 0)
+	_timer.stop()
+	if data.get("running", false):
+		_timer.start(maxf(data.get("time_left", 0.0), 0.05))
+	_adopt.call_deferred(data.get("alive", []))  # once SaveManager has created them again
+
+## Counts restored nodes as its own again, for max_alive. `spawned` is not emitted for them.
+func _adopt(paths: Array) -> void:
+	for path: String in paths:
+		var node := get_node_or_null(path)
+		if node and not node in alive:
+			_track(node)
+
+func _track(node: Node) -> void:
+	alive.append(node)
+	node.tree_exiting.connect(func() -> void: alive.erase(node))
 
 func _on_timeout() -> void:
 	if max_total > 0 and spawn_count >= max_total:
