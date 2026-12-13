@@ -19,6 +19,7 @@ description: Area2D collectibles (coins, keys, potions, mana orbs, ammo, loot dr
    - **Key:** `add_to_inventory = true`; doors check `GameState.has_item(&"key")` / `spend_item(&"key")`; `accept_magnets = false`, `collect_effect = FLY_UP`
    - **Health potion:** `heal_amount = 25`; arena health pack: `respawn_time = 10`
    - **Mana orb / ammo box:** `restore_stat = &"mana"` (the `stat` of a `StatPoolComponent`, `gd-rpg-stat-pool`), `restore_amount = 30`
+   - **Shield / buff potion:** `status_effect` = a `StatusEffect` resource (`gd-rpg-status-effects`)
    - **Enemy loot:** `despawn_time = 8`, `blink_time = 2`; spawn with `Pickup.spawn_drop()` (below)
 3. Custom actions: connect the pickup's `collected` signal in the inspector (Node > Signals) or from code, or listen to `SignalBus.item_collected` anywhere.
 4. **Player magnet (optional):** add `PickupMagnet` (`res://features/scripts/world/PickupMagnet.gd`) under `Player/Components`, set `radius` (grow it for a magnet power-up; 0 or `enabled = false` turns it off). Pickups with `accept_magnets` use the larger of their own `magnet_radius` and the magnet's `radius`.
@@ -32,6 +33,7 @@ description: Area2D collectibles (coins, keys, potions, mana orbs, ammo, loot dr
 | Effects | `score_value` | `0` | `GameState.add_score` (0 = off). |
 | Effects | `heal_amount` | `0` | `heal()` on the collector's `HealthComponent` (0 = off). |
 | Effects | `restore_stat`, `restore_amount` | `&""`, `0` | `restore()` on the collector's `StatPoolComponent` with that stat. |
+| Effects | `status_effect` | empty | Buff or debuff applied to the collector's `StatusEffectsComponent`. |
 | Effects | `add_to_inventory` | `false` | `GameState.add_item(item_id, amount)`. |
 | Magnet | `magnet_radius` | `0` | Own pull radius (0 = off). |
 | Magnet | `accept_magnets` | `true` | Also pulled by `PickupMagnet` nodes. |

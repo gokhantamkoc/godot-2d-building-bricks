@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/status_effects/StatusEffectsTest.gd" id="test"]
+[ext_resource type="Script" path="res://features/scripts/movement/TopDownMover.gd" id="mover"]
+[ext_resource type="Script" path="res://features/scripts/combat/HealthComponent.gd" id="health"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://features/scripts/combat/Hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffectsComponent.gd" id="effects"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffect.gd" id="effect"]
+[ext_resource type="Script" path="res://features/scripts/world/Pickup.gd" id="pickup"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/hit_protection.tres" id="hit_protection"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/boss_protection.tres" id="boss_protection"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/shield.tres" id="shield"]
+[ext_resource type="Resource" path="res://tests/status_effects/samples/divine.tres" id="divine"]
+[ext_resource type="PackedScene" path="res://scenes/ui_core/AdvancedHud.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="hurt_shape"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="sword_shape"]
+size = Vector2(30, 40)
+
+[sub_resource type="RectangleShape2D" id="spike_shape"]
+size = Vector2(180, 36)
+
+[node name="StatusEffectsTest" type="Node2D"]
+script = ExtResource("test")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Spikes" type="Area2D" parent="."]
+position = Vector2(300, 520)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("hitbox")
+damage = 5.0
+knockback_force = 0.0
+rehit_delay = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes"]
+shape = SubResource("spike_shape")
+
+[node name="ShieldPotion" type="Area2D" parent="."]
+position = Vector2(300, 220)
+script = ExtResource("pickup")
+item_id = &"shield_potion"
+status_effect = ExtResource("shield")
+respawn_time = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldPotion"]
+shape = SubResource("body_shape")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(300, 350)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Player"]
+
+[node name="TopDownMover" type="Node" parent="Player/Components"]
+script = ExtResource("mover")
+move_speed = 220.0
+four_way_only = false
+
+[node name="HealthComponent" type="Node" parent="Player/Components"]
+script = ExtResource("health")
+max_health = 100.0
+knockback_resistance = 1.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Player/Components"]
+script = ExtResource("effects")
+starting_effects = Array[ExtResource("effect")]([ExtResource("hit_protection")])
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Sword" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("hitbox")
+target_groups = Array[StringName]([&"enemy", &"npc"])
+active = false
+rehit_delay = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword"]
+shape = SubResource("sword_shape")
+
+[node name="Grunt" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(620, 220)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Grunt"]
+
+[node name="HealthComponent" type="Node" parent="Grunt/Components"]
+script = ExtResource("health")
+max_health = 100.0
+knockback_resistance = 1.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Grunt/Components"]
+script = ExtResource("effects")
+
+[node name="Hurtbox" type="Area2D" parent="Grunt"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grunt/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Boss" type="CharacterBody2D" parent="." groups=["enemy"]]
+position = Vector2(620, 350)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Boss"]
+
+[node name="HealthComponent" type="Node" parent="Boss/Components"]
+script = ExtResource("health")
+max_health = 200.0
+knockback_resistance = 1.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Boss/Components"]
+script = ExtResource("effects")
+starting_effects = Array[ExtResource("effect")]([ExtResource("boss_protection")])
+
+[node name="Hurtbox" type="Area2D" parent="Boss"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Guide" type="CharacterBody2D" parent="." groups=["npc"]]
+position = Vector2(620, 480)
+motion_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Guide"]
+shape = SubResource("body_shape")
+
+[node name="Components" type="Node" parent="Guide"]
+
+[node name="HealthComponent" type="Node" parent="Guide/Components"]
+script = ExtResource("health")
+max_health = 50.0
+knockback_resistance = 1.0
+
+[node name="StatusEffectsComponent" type="Node" parent="Guide/Components"]
+script = ExtResource("effects")
+starting_effects = Array[ExtResource("effect")]([ExtResource("divine")])
+
+[node name="Hurtbox" type="Area2D" parent="Guide"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Guide/Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="AdvancedHud" parent="UILayer" instance=ExtResource("hud")]
+
+[node name="Help" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 560.0
+offset_right = 1128.0
+offset_bottom = 610.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Status" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 616.0
+offset_right = 1128.0
+offset_bottom = 640.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

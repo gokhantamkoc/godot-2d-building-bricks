@@ -26,6 +26,8 @@ enum CollectEffect { NONE, POP, FLY_UP }
 ## StatPoolComponent on the collector with this stat gets restore_amount (empty = off).
 @export var restore_stat: StringName = &""
 @export var restore_amount: float = 0.0
+## Buff or debuff given to the collector's StatusEffectsComponent (empty = off).
+@export var status_effect: StatusEffect
 ## GameState.add_item(item_id, amount): the per-run tally for keys, coins...
 @export var add_to_inventory: bool = false
 
@@ -262,6 +264,10 @@ func _apply_effects(collector: Node2D) -> void:
 			return n is StatPoolComponent and n.stat == restore_stat) as StatPoolComponent
 		if pool:
 			pool.restore(restore_amount)
+	if status_effect:
+		var effects := StatusEffectsComponent.find_on(collector)
+		if effects:
+			effects.apply(status_effect)
 	if add_to_inventory:
 		GameState.add_item(item_id, amount)
 

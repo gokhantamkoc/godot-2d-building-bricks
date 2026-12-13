@@ -13,12 +13,21 @@
 [ext_resource type="PackedScene" path="res://scenes/ui_core/GameOverOverlay.tscn" id="11_gameover"]
 [ext_resource type="PackedScene" path="res://scenes/ui_core/PauseOverlay.tscn" id="12_pause"]
 [ext_resource type="Script" path="res://features/scripts/ui/HudIconBar.gd" id="13_icons"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffectsComponent.gd" id="90_effects"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffect.gd" id="91_effect"]
 
 [sub_resource type="CircleShape2D" id="body_shape"]
 radius = 16.0
 
 [sub_resource type="CircleShape2D" id="hurt_shape"]
 radius = 14.0
+
+[sub_resource type="Resource" id="hit_protection"]
+script = ExtResource("91_effect")
+id = &"hit_protection"
+show_in_hud = false
+invulnerability = 2
+trigger_seconds = 1.0
 
 [node name="LaneRunnerTest" type="Node2D"]
 script = ExtResource("1_test")
@@ -56,8 +65,11 @@ airborne_disabled_areas = [NodePath("../../Hurtbox")]
 [node name="HealthComponent" type="Node" parent="Player/Components"]
 script = ExtResource("3_health")
 max_health = 3.0
-invulnerability_time = 1.0
 hit_shake_intensity = 0.4
+
+[node name="StatusEffectsComponent" type="Node" parent="Player/Components"]
+script = ExtResource("90_effects")
+starting_effects = Array[ExtResource("91_effect")]([SubResource("hit_protection")])
 
 [node name="RockSpawner" type="Node2D" parent="."]
 script = ExtResource("6_spawner")

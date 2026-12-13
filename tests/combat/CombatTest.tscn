@@ -9,6 +9,8 @@
 [ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/impactMining_000.ogg" id="7_hurt"]
 [ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/bear_roar.ogg" id="8_die"]
 [ext_resource type="AudioStream" path="res://tests/audio/samples/sfx/swing_or_dash.ogg" id="9_swing"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffectsComponent.gd" id="90_effects"]
+[ext_resource type="Script" path="res://features/scripts/rpg/StatusEffect.gd" id="91_effect"]
 
 [sub_resource type="CircleShape2D" id="body_shape"]
 radius = 16.0
@@ -33,6 +35,13 @@ size = Vector2(20, 520)
 
 [sub_resource type="RectangleShape2D" id="pillar_shape"]
 size = Vector2(60, 60)
+
+[sub_resource type="Resource" id="hit_protection"]
+script = ExtResource("91_effect")
+id = &"hit_protection"
+show_in_hud = false
+invulnerability = 2
+trigger_seconds = 0.8
 
 [node name="CombatTest" type="Node2D"]
 script = ExtResource("1_test")
@@ -99,10 +108,13 @@ four_way_only = false
 
 [node name="HealthComponent" type="Node" parent="Player/Components"]
 script = ExtResource("3_health")
-invulnerability_time = 0.8
 hit_shake_intensity = 0.5
 hit_shake_duration = 0.3
 hit_hitstop = 0.08
+
+[node name="StatusEffectsComponent" type="Node" parent="Player/Components"]
+script = ExtResource("90_effects")
+starting_effects = Array[ExtResource("91_effect")]([SubResource("hit_protection")])
 
 [node name="SoundComponent" type="Node" parent="Player/Components"]
 script = ExtResource("6_sound")
@@ -146,7 +158,6 @@ shape = SubResource("body_shape")
 [node name="HealthComponent" type="Node" parent="Dummy/Components"]
 script = ExtResource("3_health")
 max_health = 50.0
-invulnerability_time = 0.2
 death_action = 2
 free_delay = 0.4
 
@@ -176,7 +187,6 @@ shape = SubResource("body_shape")
 [node name="HealthComponent" type="Node" parent="Brute/Components"]
 script = ExtResource("3_health")
 max_health = 75.0
-invulnerability_time = 0.2
 death_action = 2
 free_delay = 0.4
 
@@ -216,7 +226,6 @@ shape = SubResource("body_shape")
 [node name="HealthComponent" type="Node" parent="Tank/Components"]
 script = ExtResource("3_health")
 max_health = 150.0
-invulnerability_time = 0.2
 knockback_resistance = 1.0
 death_action = 2
 free_delay = 0.4

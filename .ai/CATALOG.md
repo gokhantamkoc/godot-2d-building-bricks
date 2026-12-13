@@ -24,7 +24,7 @@
 ## World & Level Generation (`features/scripts/world/`)
 - **`gd-world-maze-generator`** (`MazeGenerator.gd`): Procedural DFS grid maze generator onto a `TileMapLayer` with start and exit coordinates.
 - *(Planned)* **`gd-world-chunk-spawner`** (`ChunkSpawner2D.gd`): Infinite horizontal platform, obstacle, and loot chunk recycler.
-- **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
+- **`gd-world-pickup`** (`Pickup.gd` + `PickupMagnet.gd`): Area2D collectible (coins, keys, potions, mana, ammo, loot) that emits `collected` and `SignalBus.item_collected`; optional score, heal, stat restore, buff, and inventory tally; pickup-side and player-side magnet; collect pop + SoundComponent sound; idle bob, despawn blink, respawn, and `spawn_drop()` pop-out, each switchable.
 - **`gd-world-spawner`** (`Spawner.gd`): Timed spawning of weighted random scenes at Marker2D points (interval range, alive/total limits, no-repeat points, `spawned` signal) for runner obstacles and collectibles, arena trickles, falling objects. *(Planned: wave lists.)*
 - **`gd-world-parallax`** (`ParallaxBackdrop.gd` + `BackdropLayer.gd`): Layered 2D depth from far sky to foreground: one `depth` per layer sets scroll speed, draw order, and size while zooming; endless repeat, drift (clouds, fog), depth haze and blur, foreground that fades while it covers the player, and `fade_in()` / `fade_out()` between backdrops, each switchable. Follows the current `Camera2D` by itself.
 - *(Planned, optional)* **`gd-world-backdrop-3d`** (`Backdrop3D.gd`): 2.5D look: a visual-only 3D scene drawn behind the 2D game, with a `Camera3D` matched to the current `Camera2D` (position, zoom, shake). Gameplay, physics, and HUD stay 2D; only for games that need what parallax cannot do.
@@ -40,7 +40,7 @@
 
 ## RPG & Progression (`features/scripts/rpg/`)
 - **`gd-rpg-stat-pool`** (`StatPoolComponent.gd`): Spendable, regenerating resource (mana, energy, stamina, ammo) with `spend()` / `restore()` and regen delay; the player's pools emit `SignalBus.player_stat_changed` for the HUD.
-- *(Planned)* **`gd-rpg-status-effects`** (`StatusEffectsComponent.gd`): Resource-defined buffs/debuffs (duration, stacks, tick damage/heal, stat and speed modifiers) that run on an entity and emit `SignalBus.status_applied` / `status_removed` for the HUD.
+- **`gd-rpg-status-effects`** (`StatusEffectsComponent.gd` + `StatusEffect.gd`): Timed or permanent buffs/debuffs as resources for any actor, from the start, a `Pickup`, or code; stacks, and HUD display through `SignalBus.status_applied` / `status_removed`. Provides all invulnerability: while active (shield, dodge, respawn) or after every N hits (player, boss). *(Planned: tick damage/heal, stat and speed modifiers.)*
 - *(Planned)* **`gd-rpg-progression`** (`ProgressionComponent.gd`): XP tracking, level-up curves, and stat scaling.
 - *(Planned)* **`gd-rpg-skill-tree`** (`SkillTreeComponent.gd`): Resource-driven unlockable passives and abilities.
 
@@ -51,7 +51,7 @@
 - **`gd-ui-advanced-hud`** (`AdvancedHud.gd` extends `BasicHud`, `HudStatBar.gd`, `HudStatusRow.gd`, `HudStatusEntry.gd`): HUD where the developer drops in `HudIconBar`s (hearts / lives as icons) and `HudStatBar`s (health, mana, energy, any stat: smooth fill, damage trail, value text, low-value pulse) and `HudStatusRow`s (buffs/debuffs as Label, Icon + Label, or Icon, with countdown and stacks), fed from `SignalBus`. The same bar works as an enemy/boss world bar bound to a `HealthComponent`.
 
 ## Combat & Game Feel (`features/scripts/combat/` & `features/scripts/vfx/`)
-- **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, invulnerability frames, knockback (moves the body itself, any mover keeps working), hit shake/hitstop requests, and configurable death (`die` state, disable collisions or free); the player's copy emits `SignalBus.player_health_changed` / `player_died`.
+- **`gd-combat-health`** (`combat/HealthComponent.gd`): Hit points, knockback (moves the body itself, any mover keeps working), hit shake/hitstop requests, and configurable death (`die` state, disable collisions or free); invulnerability comes from `gd-rpg-status-effects`; the player's copy emits `SignalBus.player_health_changed` / `player_died`.
 - **`gd-combat-hitbox`** (`combat/Hitbox.gd` + `combat/Hurtbox.gd`): Area2D pair carrying damage and knockback; targets picked by physics layers + groups (`target_groups`); contact damage with re-hit delay or attack windows (`activate_for`); the hurtbox forwards hits to `HealthComponent`.
 - *(Planned)* **`gd-combat-projectile`** (`combat/ProjectileShooter.gd`): Fire rate, spread, pierce, lifetime, and pooled projectiles for shooters and ranged enemies.
 - **`gd-vfx-shatter`** (`vfx/ShatterComponent.gd`): Splits a sprite or TileMapLayer tile into 2..10 random UV-mapped polygon pieces that fly apart (no particles), for mining rocks/ore, breaking walls, cracking ice.

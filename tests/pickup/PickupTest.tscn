@@ -80,7 +80,6 @@ enable_dash = false
 
 [node name="HealthComponent" type="Node" parent="Player/Components"]
 script = ExtResource("3_health")
-invulnerability_time = 0.0
 death_action = 0
 stop_state_drivers_on_death = false
 
