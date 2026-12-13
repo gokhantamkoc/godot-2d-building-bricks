@@ -1,6 +1,6 @@
 ---
 name: gd-combat-hitbox
-description: Area2D pair for dealing and receiving damage. Hitbox carries damage and knockback and picks targets by physics layers and groups; Hurtbox forwards hits to HealthComponent. Invoke for melee attacks, contact damage, spikes and hazards, and later projectiles.
+description: Area2D pair for dealing and receiving damage. Hitbox carries damage and knockback and picks targets by physics layers and groups; Hurtbox forwards hits to HealthComponent. Invoke for melee attacks, contact damage, and spikes and hazards. Projectiles have their own brick (gd-combat-projectile).
 ---
 
 # Hitbox / Hurtbox Brick
@@ -14,7 +14,7 @@ description: Area2D pair for dealing and receiving damage. Hitbox carries damage
 3. **Who hits whom = physics layers + groups:**
    - Layers do the cheap pre-filter: put every Hurtbox on a "hurtbox" layer (`collision_mask = 0`) and give every Hitbox that layer in its `collision_mask` (`collision_layer = 0`). Use separate layers (e.g. "player hurtbox", "enemy hurtbox") if you want to skip group checks entirely.
    - Groups pick the targets: `target_groups` lists groups of the hurtbox's body (or of the hurtbox itself, e.g. a `weak_spot` group). The player is in `player`; put enemies in `enemy`, allies in `ally`, breakables in `breakable`...
-   - A hitbox never hits its own `source` (defaults to its parent; set it from code for projectiles).
+   - A hitbox never hits its own `source` (defaults to its parent).
 
 ## Exports
 **Hitbox:** `damage = 10`, `knockback_force = 250` px/s (pushed away from the hitbox position), `target_groups: Array[StringName] = []` (empty = everyone but the source), `active = true` (off = no damage, monitoring stops), `rehit_delay = 0.5` s (same hurtbox again while it stays inside; `0` = once per activation).
@@ -27,11 +27,11 @@ description: Area2D pair for dealing and receiving damage. Hitbox carries damage
 - The Hurtbox does not monitor (`monitoring = false`); a dead body's hurtboxes are switched off by `HealthComponent`.
 
 ## Code API
-- `Hitbox.activate_for(seconds)`, `Hitbox.active`, `Hitbox.source`.
+- `Hitbox.activate_for(seconds)`, `Hitbox.active`, `Hitbox.source`, `Hitbox.get_knockback(target_position)` (override it in a subclass for another push direction; `Projectile` does).
 - `Hurtbox.receive_hit(hitbox) -> bool`, `Hurtbox.is_in_any_group(groups)`, `Hurtbox.body`.
 
 ## Emitted Signals
-- `Hitbox.hit(hurtbox)`: after damage was applied (play a hit spark, count combos, free a projectile).
+- `Hitbox.hit(hurtbox)`: after damage was applied (play a hit spark, count combos).
 - `Hurtbox.hurt(hitbox, applied)`: every hit attempt, also when invulnerable (`applied = false`) or without a HealthComponent.
 
 ## Blueprint
